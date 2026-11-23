@@ -1,0 +1,1 @@
+{"name":"Local: anagram","url":"c:\\Users\\HP.MLT\\Desktop\\KarunamFoundation\\anagram.cpp","tests":[{"id":1795364776942,"input":"5\nlisten\nsilent\nhello\nohell\nlisten\n","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\HP.MLT\\Desktop\\KarunamFoundation\\anagram.cpp","group":"local","local":true}

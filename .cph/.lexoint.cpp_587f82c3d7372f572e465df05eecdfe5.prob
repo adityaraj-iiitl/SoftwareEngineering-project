@@ -1,0 +1,1 @@
+{"name":"Local: lexoint","url":"c:\\Users\\HP.MLT\\Desktop\\KarunamFoundation\\lexoint.cpp","tests":[{"id":1795365080410,"input":"3\n1 3\n2 4\n2 4\n","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\HP.MLT\\Desktop\\KarunamFoundation\\lexoint.cpp","group":"local","local":true}
