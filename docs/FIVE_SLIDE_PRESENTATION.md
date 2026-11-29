@@ -11,7 +11,7 @@
 ## Slide 2 — Existing assessment and solution scope
 
 - Existing React/Flask application had counseling, AI, community, donation, and admin workflows.
-- Strengths: persistent SQLite data, OpenRouter integration, RAG, receipt, and admin features.
+- Strengths: persistent SQLite data, Gemini integration, RAG, receipts, and admin features.
 - Weaknesses: generic product framing, hardcoded environment examples, broad CORS, and weakly connected journeys.
 - Scope: prioritize confidential youth support while retaining supporting community functions.
 
@@ -20,7 +20,7 @@
 - React frontend
 - Flask API and modular route blueprints
 - SQLAlchemy persistent models
-- OpenRouter free-model router, RAG, and crisis fallback
+- Gemini conversational responses, RAG grounding, and crisis guidance
 - JWT-protected admin portal
 
 ## Slide 4 — Core implementation

@@ -43,8 +43,8 @@ export default function Footer({ onNavigate, onOpenDonate }) {
 
       {/* Pre-footer Call to Action Banner */}
       <div className="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-sm py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div className="max-w-2xl text-center lg:text-left">
+        <div className="max-w-[1440px] mx-auto flex flex-col xl:flex-row items-center justify-between gap-8">
+          <div className="max-w-2xl text-center xl:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 mb-3">
               <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />
               Tax Benefits Under Section 80G
@@ -76,11 +76,11 @@ export default function Footer({ onNavigate, onOpenDonate }) {
       </div>
 
       {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-10">
           
           {/* Col 1: Brand & Mission */}
-          <div className="lg:col-span-4 space-y-5">
+          <div className="xl:col-span-4 space-y-5">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-amber-500 flex items-center justify-center shadow-md shadow-indigo-500/20">
                 <Heart className="w-5 h-5 text-white fill-white/20" />
@@ -145,7 +145,7 @@ export default function Footer({ onNavigate, onOpenDonate }) {
           </div>
 
           {/* Col 2: Navigation Links */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="xl:col-span-2 space-y-4">
             <h4 className="text-sm font-bold text-white uppercase tracking-wider">
               Quick Links
             </h4>
@@ -210,7 +210,7 @@ export default function Footer({ onNavigate, onOpenDonate }) {
           </div>
 
           {/* Col 3: The 4 Quotients (Core Pillars) */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="xl:col-span-3 space-y-4">
             <h4 className="text-sm font-bold text-white uppercase tracking-wider">
               Our 4 Pillars
             </h4>
@@ -259,7 +259,7 @@ export default function Footer({ onNavigate, onOpenDonate }) {
           </div>
 
           {/* Col 4: Registered Address & Newsletter */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="xl:col-span-3 space-y-4">
             <h4 className="text-sm font-bold text-white uppercase tracking-wider">
               Headquarters
             </h4>

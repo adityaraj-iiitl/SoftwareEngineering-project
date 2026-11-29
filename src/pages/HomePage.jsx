@@ -57,21 +57,21 @@ export default function HomePage({ onNavigate, onOpenDonate, onOpenCounseling })
 
       {/* About Us High-Level Summary */}
       <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
               About Karunam
             </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+            <h2 className="mt-3 text-3xl sm:text-4xl xl:text-5xl font-black text-slate-900 tracking-tight leading-tight">
               We&apos;re on a mission to solve the problems that stay invisible
             </h2>
             <p className="mt-3 text-sm font-semibold text-amber-700">
               Your support is really powerful.
             </p>
-            <p className="mt-4 text-slate-600 leading-relaxed text-sm sm:text-base">
+            <p className="mt-4 text-slate-600 leading-relaxed text-base xl:text-lg">
               Founded by passionate alumni of IIT BHU (Varanasi) and MNNIT Allahabad, Karunam was born out of a deep concern for the growing challenges faced by today&apos;s society — rising stress and depression among youth, alarming suicide rates, widespread poverty, and an increasing number of unskilled people struggling to find direction.
             </p>
-            <p className="mt-4 text-slate-600 leading-relaxed text-sm sm:text-base">
+            <p className="mt-4 text-slate-600 leading-relaxed text-base xl:text-lg">
               Our work is a movement to build a society where every individual is valued, skilled, and emotionally strong, capable of leading a life filled with purpose, dignity, and compassion.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -112,17 +112,17 @@ export default function HomePage({ onNavigate, onOpenDonate, onOpenCounseling })
 
       {/* Vision & Mission Banner */}
       <section className="py-16 bg-gradient-to-r from-indigo-950 via-slate-950 to-indigo-950 text-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <span className="text-xs font-bold uppercase tracking-widest text-indigo-300 bg-white/10 px-3 py-1 rounded-full border border-white/15">
             Vision and Mission
           </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-black tracking-tight max-w-3xl leading-tight">
+          <h2 className="mt-3 text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight max-w-4xl leading-tight">
             No young soul left unheard, unseen, or unsupported
           </h2>
-          <p className="mt-4 max-w-3xl text-indigo-100 leading-relaxed text-sm sm:text-base">
+          <p className="mt-4 max-w-4xl text-indigo-100 leading-relaxed text-base xl:text-lg">
             We recognize the silent struggles of 1 in 5 young people facing depression, anxiety, or emotional distress. Our mission is hope, healing, and empowerment — through safe support, nutritious food, skill centres, and career workshops. Beyond mental wellness we run Fight Hunger and winter relief drives, women&apos;s empowerment in rural areas, and value-based education.
           </p>
-          <p className="mt-4 max-w-3xl text-indigo-200/90 leading-relaxed text-sm">
+          <p className="mt-4 max-w-4xl text-indigo-200/90 leading-relaxed text-base">
             We fill the invisible gaps — the ones less spoken about but deeply felt — because real change begins where others often stop looking.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
@@ -157,13 +157,13 @@ export default function HomePage({ onNavigate, onOpenDonate, onOpenCounseling })
 
       {/* Active Crowdfunding Campaigns */}
       <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
                 Direct Relief Drives
               </span>
-              <h2 className="mt-2 text-3xl font-black text-slate-900">Where your rupee goes this season</h2>
+              <h2 className="mt-2 text-3xl xl:text-4xl font-black text-slate-900">Where your rupee goes this season</h2>
             </div>
             <button
               type="button"
@@ -187,7 +187,7 @@ export default function HomePage({ onNavigate, onOpenDonate, onOpenCounseling })
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
                     <h3 className="font-extrabold text-slate-900 text-base">{campaign.title}</h3>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed">{campaign.tagline}</p>
+                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">{campaign.tagline}</p>
                     <div className="mt-4">
                       <div className="flex justify-between text-xs font-semibold text-slate-500 mb-1">
                         <span>₹{campaign.raisedAmount.toLocaleString('en-IN')} raised</span>
@@ -220,14 +220,14 @@ export default function HomePage({ onNavigate, onOpenDonate, onOpenCounseling })
 
       {/* Interactive 80G Tax Calculator Section */}
       <section className="py-12 bg-slate-100/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <TaxCalculator onOpenDonate={onOpenDonate} />
         </div>
       </section>
 
       {/* Testimonials */}
       <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-bold uppercase tracking-widest text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
               Community Voices
@@ -258,7 +258,7 @@ export default function HomePage({ onNavigate, onOpenDonate, onOpenCounseling })
 
       {/* Chapters & Questions Grid */}
       <section className="py-20 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
               Where we work

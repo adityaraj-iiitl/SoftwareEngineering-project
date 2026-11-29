@@ -65,7 +65,7 @@ export default function Navbar({
     <header className="sticky top-0 z-50 w-full transition-all duration-300">
       {/* Top Notification / Crisis & 80G Bar */}
       <div className="bg-gradient-to-r from-indigo-900 via-indigo-950 to-slate-900 text-white text-xs py-2 px-4 shadow-sm border-b border-indigo-800/40">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+        <div className="max-w-[1440px] mx-auto flex flex-col xl:flex-row justify-between items-center gap-2">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               <ShieldCheck className="w-3 h-3 mr-1 text-emerald-400" />
@@ -109,7 +109,7 @@ export default function Navbar({
             : 'bg-white/90 backdrop-blur-sm py-4 border-b border-slate-200/50'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Logo Brand */}
           <div 
             onClick={() => handleNavClick('home')} 
@@ -120,10 +120,10 @@ export default function Navbar({
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
-                <span className="text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-indigo-700 transition-colors">
+                <span className="text-2xl font-extrabold tracking-tight text-slate-900 group-hover:text-indigo-700 transition-colors">
                   Karunam
                 </span>
-                <span className="text-xs uppercase tracking-wider font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200/60">
+                <span className="hidden sm:inline-flex text-xs uppercase tracking-wider font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200/60">
                   Foundation
                 </span>
               </div>
@@ -134,7 +134,7 @@ export default function Navbar({
           </div>
 
           {/* Desktop Nav Items */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-1">
             {navItems.map((item) => (
               <div 
                 key={item.label}
@@ -144,7 +144,7 @@ export default function Navbar({
               >
                 <button
                   onClick={() => handleNavClick(item.route)}
-                  className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-150 flex items-center gap-1.5 ${
+                  className={`px-3 py-2 rounded-xl text-base font-semibold transition-all duration-150 flex items-center gap-1.5 ${
                     activeRoute === item.route
                       ? 'bg-indigo-50 text-indigo-700 font-bold'
                       : 'text-slate-700 hover:text-indigo-600 hover:bg-slate-100/70'
@@ -183,7 +183,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onOpenMemberModal}
-                className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-all cursor-pointer"
+                className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-all cursor-pointer"
                 title={currentMember ? `Signed in as ${currentMember.name}` : "Member Sign In / Registration"}
               >
                 {currentMember ? (
@@ -204,7 +204,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onOpenAiChat}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100/90 border border-indigo-200 transition-all cursor-pointer shadow-2xs group"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm xl:text-base font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100/90 border border-indigo-200 transition-all cursor-pointer shadow-2xs group"
                 title="Open Karunam AI Assistant"
               >
                 <Sparkles className="w-4 h-4 text-amber-500 fill-amber-400 group-hover:rotate-12 transition-transform" />
@@ -214,10 +214,11 @@ export default function Navbar({
 
             <button
               onClick={onOpenDonate}
-              className="relative inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 hover:from-indigo-500 hover:to-purple-600 shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
+              aria-label="Donate Now (80G Eligible)"
+              className="relative inline-flex items-center justify-center gap-2 px-3 sm:px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 hover:from-indigo-500 hover:to-purple-600 shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
             >
               <Heart className="w-4 h-4 text-rose-300 fill-rose-300 animate-pulse" />
-              <span>Donate Now</span>
+              <span className="hidden sm:inline">Donate Now</span>
               <span className="hidden sm:inline-block text-[10px] bg-white/20 px-1.5 py-0.5 rounded font-mono uppercase tracking-wider">
                 80G
               </span>
@@ -226,7 +227,7 @@ export default function Navbar({
             {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"
+              className="xl:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"
               aria-label="Toggle navigation menu"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -236,7 +237,7 @@ export default function Navbar({
 
         {/* Mobile Slide-down Menu */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 shadow-xl animate-fadeIn">
+          <div className="xl:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 shadow-xl animate-fadeIn">
             <div className="flex flex-col space-y-1">
               <button
                 onClick={() => handleNavClick('home')}

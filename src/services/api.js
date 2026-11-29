@@ -4,7 +4,8 @@
  * Provides fallback simulated responses if the backend is temporarily unreachable.
  */
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+const API_BASE = import.meta.env.VITE_API_BASE_URL
+  || (import.meta.env.PROD ? 'https://karunam-foundation-api.onrender.com/api' : '/api');
 
 async function request(endpoint, options = {}) {
   const url = `${API_BASE}${endpoint}`;
@@ -18,13 +19,39 @@ async function request(endpoint, options = {}) {
       ...options,
       headers: { ...defaultHeaders, ...options.headers },
     });
+    const rawBody = await res.text();
+    const contentType = res.headers.get('content-type') || 'unknown';
+    let responseData = null;
 
-    if (!res.ok) {
-      const errorData = await res.json().catch(() => ({}));
-      throw new Error(errorData.message || `Request failed with status ${res.status}`);
+    try {
+      if (rawBody.trim()) {
+        responseData = JSON.parse(rawBody);
+      }
+    } catch {
+      // Report the response status and format below instead of leaking a JSON parse error.
     }
 
-    return await res.json();
+    if (!res.ok) {
+      const errorData = responseData && typeof responseData === 'object' ? responseData : {};
+      const responseFormat = responseData ? '' : ` (empty or invalid JSON response; content-type: ${contentType})`;
+      const error = new Error(
+        errorData.message || `Request failed with status ${res.status}${responseFormat}`
+      );
+      error.code = errorData.error_code;
+      error.requestId = errorData.request_id;
+      throw error;
+    }
+
+    if (!responseData || typeof responseData !== 'object' || Array.isArray(responseData)) {
+      const responseState = rawBody.trim() ? 'invalid JSON' : 'empty';
+      const error = new Error(
+        `The server returned an ${responseState} response (HTTP ${res.status}, content-type: ${contentType}).`
+      );
+      error.code = responseState === 'empty' ? 'empty_response' : 'invalid_response';
+      throw error;
+    }
+
+    return responseData;
   } catch (error) {
     console.info(`[API ${endpoint}] Notice: Backend fetch attempted:`, error.message);
     throw error;

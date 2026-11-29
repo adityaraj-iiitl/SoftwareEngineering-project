@@ -59,7 +59,7 @@ export default function MentorPage() {
   return (
     <main className="min-h-screen bg-slate-50">
       <section className="border-b border-slate-200 bg-gradient-to-br from-white via-indigo-50/40 to-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white px-3 py-1 text-xs font-bold text-indigo-700">
               <Sparkles className="h-3.5 w-3.5" /> AI mentor matching
@@ -74,7 +74,7 @@ export default function MentorPage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid lg:grid-cols-[380px_1fr] gap-8">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 grid lg:grid-cols-[380px_minmax(0,1fr)] gap-8">
         <aside className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm h-fit">
           <div className="flex items-center gap-3 border-b border-slate-100 pb-5">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">

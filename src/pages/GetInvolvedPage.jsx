@@ -102,7 +102,7 @@ export default function GetInvolvedPage({ onOpenDonate }) {
       />
 
       <section className="py-16 bg-stone-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           {/* 4 Pillars to Get Involved */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -118,7 +118,7 @@ export default function GetInvolvedPage({ onOpenDonate }) {
                     </span>
                   </div>
                   <h3 className="font-extrabold text-slate-900 text-base">{way.title}</h3>
-                  <p className="mt-2 text-xs text-slate-600 leading-relaxed">{way.text}</p>
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{way.text}</p>
                 </div>
               </div>
             ))}

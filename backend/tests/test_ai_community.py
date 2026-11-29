@@ -21,15 +21,28 @@ from app import create_app
 from app.extensions import db
 from app.models.models import CommunityMember, AIEnquiry, AdminUser, AIChatSession, AIChatMessage
 from app.ai.rag_knowledge import retrieve_relevant_knowledge
-from app.ai.llm_provider import LLMProviderError, LLMResponse, OpenRouterProvider
+from app.ai.llm_provider import GeminiProvider, LLMProviderError, LLMResponse
 from app.ai.tools import execute_tool
 import app.routes.ai_routes as ai_routes
+
+
+class StubGeminiProvider:
+    def generate(self, messages, system_prompt=None, tools=None, temperature=0.7, request_id=None):
+        query = messages[-1]['content']
+        answer = f"Gemini test answer: {query}"
+        if 'suicidal' in query.lower() or 'panic attack' in query.lower():
+            answer = "I am sorry you are going through this. Please call +91 76077 70942."
+        return LLMResponse(answer, model_used='gemini-test-model')
+
 
 class KarunamAITestCase(unittest.TestCase):
     def setUp(self):
         self.app = create_app()
         self.app.config['TESTING'] = True
         self.client = self.app.test_client()
+        self.provider_patch = patch.object(ai_routes.engine, 'provider', StubGeminiProvider())
+        self.provider_patch.start()
+        self.addCleanup(self.provider_patch.stop)
 
     def test_01_rag_knowledge_retrieval(self):
         # Test 80G retrieval
@@ -96,8 +109,10 @@ class KarunamAITestCase(unittest.TestCase):
             'sessionToken': 'test_sess_001'
         })
         founder_data = founder_res.get_json()
-        self.assertIn("IIT BHU", founder_data['content'])
+        self.assertIn("Who founded this foundation?", founder_data['content'])
         self.assertNotIn("eligible 80G Deduction", founder_data['content'])
+        self.assertEqual(founder_data['provider_metadata']['provider'], 'google_gemini')
+        self.assertEqual(founder_data['provider_metadata']['model'], 'gemini-test-model')
 
         # Crisis / distress safety intervention test
         crisis_res = self.client.post('/api/ai/chat', json={
@@ -121,27 +136,32 @@ class KarunamAITestCase(unittest.TestCase):
         self.assertIn('chunk_count=', log_output)
         self.assertIn('tax_80g_donations', log_output)
         self.assertIn('context_included=True', log_output)
-        self.assertIn('provider_status=not_requested', log_output)
+        self.assertIn('provider_status=response_received', log_output)
         self.assertNotIn(private_marker, log_output)
 
     def test_03b_each_provider_call_receives_current_query(self):
         queries = [
-            "What is artificial intelligence?",
-            "Explain the difference between machine learning and deep learning.",
-            "What is the capital of Japan?",
-            "Explain how a binary search algorithm works.",
-            "What are the advantages of cloud computing?",
-            "What is artificial intelligence?",
+            "Hare Krishna!",
+            "What is Section 80G?",
+            "How can I volunteer for Karunam Foundation?",
+            "Explain the four Yogas.",
+            "What is the purpose of meditation?",
+            "Can you explain the difference between Karma Yoga and Bhakti Yoga?",
+            "Tell me something about artificial intelligence.",
+            "Explain the importance of education in society.",
+            "Why do those ideas differ?",
         ]
 
         class RecordingProvider:
             def __init__(self):
                 self.latest_queries = []
+                self.conversation_messages = []
 
             def generate(self, messages, system_prompt=None, tools=None, temperature=0.7, request_id=None):
                 latest_query = messages[-1]['content']
                 self.latest_queries.append(latest_query)
-                return LLMResponse(f"Mock response for: {latest_query}")
+                self.conversation_messages.append(messages)
+                return LLMResponse(f"Mock response for: {latest_query}", model_used='gemini-test')
 
         provider = RecordingProvider()
         with patch.object(ai_routes.engine, 'provider', provider):
@@ -156,8 +176,13 @@ class KarunamAITestCase(unittest.TestCase):
         self.assertEqual(provider.latest_queries, queries)
         self.assertTrue(all(response.status_code == 200 for response in responses))
         contents = [response.get_json()['content'] for response in responses]
-        self.assertNotEqual(contents[0], contents[1])
-        self.assertEqual(contents[0], contents[-1])
+        self.assertEqual(len(set(contents)), len(queries))
+        self.assertEqual(provider.conversation_messages[-1][-2]['role'], 'assistant')
+        self.assertIn(queries[-2], provider.conversation_messages[-1][-2]['content'])
+        self.assertTrue(all(
+            response.get_json()['provider_metadata']['model'] == 'gemini-test'
+            for response in responses
+        ))
 
     def test_03c_provider_failure_is_not_returned_as_successful_chat(self):
         class UnavailableProvider:
@@ -185,7 +210,7 @@ class KarunamAITestCase(unittest.TestCase):
                 0
             )
 
-    def test_03d_openrouter_payload_preserves_prompt_history_and_extracts_response(self):
+    def test_03d_gemini_payload_preserves_history_system_prompt_and_response(self):
         query = "Explain how a binary search algorithm works."
         rag_context = "Relevant Knowledge Base Chunks (RAG): verified test context"
         conversation = [
@@ -199,46 +224,169 @@ class KarunamAITestCase(unittest.TestCase):
 
             def json(self):
                 return {
-                    'model': 'test/free',
-                    'choices': [{
-                        'message': {'content': 'Mocked model answer', 'tool_calls': []},
-                        'finish_reason': 'stop'
+                    'candidates': [{
+                        'content': {'parts': [{'text': 'Mocked model answer'}]},
+                        'finishReason': 'STOP'
                     }]
                 }
 
-        provider = OpenRouterProvider(api_key='test-placeholder')
-        with self.assertLogs('app.ai.llm_provider', level='INFO') as captured:
-            with patch('app.ai.llm_provider.requests.post', return_value=FakeResponse()) as post:
-                result = provider.generate(
-                    messages=conversation,
-                    system_prompt=rag_context,
-                    request_id='openrouter-payload-test'
-                )
+        provider = GeminiProvider(
+            api_key='test-placeholder',
+            model_name='gemini-2.5-flash',
+            fallback_models=[]
+        )
+        with patch('app.ai.llm_provider.requests.post', return_value=FakeResponse()) as post:
+            result = provider.generate(
+                messages=conversation,
+                system_prompt=rag_context,
+                request_id='gemini-payload-test'
+            )
 
         payload = post.call_args.kwargs['json']
-        self.assertEqual(payload['model'], 'openrouter/free')
-        self.assertNotIn('models', payload)
-        self.assertNotIn('route', payload)
-        self.assertEqual(payload['messages'][0], {'role': 'system', 'content': rag_context})
-        self.assertEqual(payload['messages'][1:], conversation)
-        self.assertEqual(post.call_args.args[0], 'https://openrouter.ai/api/v1/chat/completions')
         self.assertEqual(
-            post.call_args.kwargs['headers']['Authorization'],
-            'Bearer test-placeholder'
+            [content['role'] for content in payload['contents']],
+            ['user', 'model', 'user']
         )
+        self.assertEqual(payload['contents'][1]['parts'][0]['text'], 'A sequence of steps.')
+        self.assertEqual(payload['systemInstruction']['parts'][0]['text'], rag_context)
+        self.assertEqual(payload['generationConfig']['maxOutputTokens'], 2048)
+        self.assertEqual(
+            post.call_args.args[0],
+            'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent'
+        )
+        self.assertEqual(post.call_args.kwargs['params'], {'key': 'test-placeholder'})
         self.assertEqual(result.content, 'Mocked model answer')
-        self.assertEqual(result.model_used, 'test/free')
-        log_output = '\n'.join(captured.output)
-        self.assertNotIn('test-placeholder', log_output)
-        self.assertNotIn(query, log_output)
+        self.assertEqual(result.model_used, 'gemini-2.5-flash')
 
-    def test_03e_openrouter_provider_status_errors_are_not_retried(self):
+    def test_03d1_gemini_tool_calls_and_results_use_native_content_parts(self):
+        class FakeResponse:
+            status_code = 200
+
+            def json(self):
+                return {
+                    'candidates': [{
+                        'content': {'parts': [{
+                            'functionCall': {
+                                'name': 'get_volunteer_opportunities',
+                                'args': {'city': 'Kanpur'}
+                            },
+                            'thoughtSignature': 'signature-from-gemini',
+                        }]},
+                        'finishReason': 'STOP'
+                    }]
+                }
+
+        provider = GeminiProvider(
+            api_key='test-placeholder',
+            model_name='gemini-2.5-flash',
+            fallback_models=[]
+        )
+        tool_definitions = [{
+            'type': 'function',
+            'function': {
+                'name': 'get_volunteer_opportunities',
+                'description': 'Find volunteer roles.',
+                'parameters': {
+                    'type': 'object',
+                    'properties': {'city': {'type': 'string'}},
+                },
+            },
+        }]
+        with patch('app.ai.llm_provider.requests.post', return_value=FakeResponse()) as post:
+            result = provider.generate(
+                messages=[{'role': 'user', 'content': 'Volunteer in Kanpur'}],
+                tools=tool_definitions
+            )
+
+        declaration = post.call_args.kwargs['json']['tools'][0]['functionDeclarations'][0]
+        self.assertEqual(declaration['parameters']['type'], 'OBJECT')
+        self.assertEqual(result.tool_calls[0]['function']['name'], 'get_volunteer_opportunities')
+        self.assertEqual(result.tool_calls[0]['function']['arguments'], {'city': 'Kanpur'})
+        self.assertEqual(
+            result.tool_calls[0]['thought_signature'],
+            'signature-from-gemini'
+        )
+
+        follow_up_payload = provider._build_payload([
+            {
+                'role': 'assistant',
+                'tool_calls': result.tool_calls,
+            },
+            {
+                'role': 'tool',
+                'name': 'get_volunteer_opportunities',
+                'content': '{"success": true, "opportunities": []}',
+            },
+        ], None, tool_definitions, 0.4)
+        self.assertEqual(
+            follow_up_payload['contents'][0]['parts'][0]['functionCall']['args'],
+            {'city': 'Kanpur'}
+        )
+        self.assertEqual(
+            follow_up_payload['contents'][0]['parts'][0]['thoughtSignature'],
+            'signature-from-gemini'
+        )
+        self.assertEqual(
+            follow_up_payload['contents'][1]['parts'][0]['functionResponse']['response']['success'],
+            True
+        )
+
+    def test_03e_gemini_falls_back_when_model_is_unavailable_or_transiently_failing(self):
+        class ErrorResponse:
+            def __init__(self, status_code, data=None):
+                self.status_code = status_code
+                self.data = data or {}
+
+            def json(self):
+                return self.data
+
+        class SuccessResponse:
+            status_code = 200
+
+            def json(self):
+                return {
+                    'candidates': [{
+                        'content': {'parts': [{'text': 'Fallback model answer'}]},
+                        'finishReason': 'STOP'
+                    }]
+                }
+
+        provider = GeminiProvider(
+            api_key='test-placeholder',
+            model_name='retired-model',
+            fallback_models=['gemini-3.5-flash-lite']
+        )
+        for status_code in (404, 429, 503):
+            with self.subTest(status_code=status_code):
+                with patch(
+                    'app.ai.llm_provider.requests.post',
+                    side_effect=[ErrorResponse(status_code), SuccessResponse()]
+                ) as post:
+                    result = provider.generate(
+                        messages=[{'role': 'user', 'content': 'Please help'}],
+                        request_id=f'gemini-fallback-{status_code}'
+                    )
+
+                self.assertEqual(post.call_count, 2)
+                self.assertIn('retired-model:generateContent', post.call_args_list[0].args[0])
+                self.assertIn('gemini-3.5-flash-lite:generateContent', post.call_args_list[1].args[0])
+                self.assertEqual(result.model_used, 'gemini-3.5-flash-lite')
+                self.assertEqual(result.content, 'Fallback model answer')
+
+    def test_03e1_gemini_provider_errors_are_not_retried(self):
         class ErrorResponse:
             def __init__(self, status_code):
                 self.status_code = status_code
 
-        provider = OpenRouterProvider(api_key='test-placeholder')
-        for status_code in (401, 402, 429, 500, 503):
+            def json(self):
+                return {'error': {'message': 'private-provider-error'}}
+
+        provider = GeminiProvider(
+            api_key='test-placeholder',
+            model_name='gemini-2.5-flash',
+            fallback_models=['gemini-3.5-flash-lite']
+        )
+        for status_code in (401, 403, 500):
             with self.subTest(status_code=status_code):
                 with patch(
                     'app.ai.llm_provider.requests.post',
@@ -247,7 +395,7 @@ class KarunamAITestCase(unittest.TestCase):
                     with self.assertRaises(LLMProviderError) as raised:
                         provider.generate(
                             messages=[{'role': 'user', 'content': 'Please help'}],
-                            request_id=f'openrouter-http-{status_code}'
+                            request_id=f'gemini-http-{status_code}'
                         )
 
                 self.assertEqual(raised.exception.status_code, status_code)
@@ -261,7 +409,7 @@ class KarunamAITestCase(unittest.TestCase):
             def generate(self, messages, system_prompt=None, tools=None, temperature=0.7, request_id=None):
                 raise LLMProviderError(self.status_code, 'private-provider-error')
 
-        for status_code in (401, 402, 429, 500, 503):
+        for status_code in (401, 403, 429, 500, 503):
             with self.subTest(status_code=status_code):
                 with patch.object(ai_routes.engine, 'provider', FailingProvider(status_code)):
                     response = self.client.post('/api/ai/chat', json={

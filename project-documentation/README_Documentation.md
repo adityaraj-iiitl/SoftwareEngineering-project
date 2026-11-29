@@ -15,7 +15,7 @@ This directory contains revised academic deliverables based on the current imple
 
 - React 19 and Vite frontend.
 - Flask, Flask-SQLAlchemy, and SQLite backend.
-- OpenRouter `openrouter/free` for the primary Karunam AI assistant.
+- Google Gemini for the primary Karunam AI assistant.
 - Curated in-memory RAG retrieval for the main assistant.
 - JWT-protected administration and public form workflows.
 - Optional Razorpay and SMTP integrations.

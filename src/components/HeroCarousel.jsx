@@ -99,8 +99,8 @@ export default function HeroCarousel({ onNavigate, onOpenDonate, onOpenCounselin
       ))}
 
       {/* Hero Foreground Content */}
-      <div className="relative z-20 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
-        <div className="max-w-3xl space-y-6">
+      <div className="relative z-20 max-w-[1440px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
+        <div className="max-w-4xl space-y-6">
           
           {/* Top Tag & Floating Trust Badge */}
           <div className="flex flex-wrap items-center gap-3">
@@ -116,12 +116,12 @@ export default function HeroCarousel({ onNavigate, onOpenDonate, onOpenCounselin
           </div>
 
           {/* Main Hero Headline */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12]">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-white tracking-tight leading-[1.12]">
             {slide.title}
           </h1>
 
           {/* Subtitle / Mission Statement */}
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed font-normal">
+          <p className="text-base sm:text-lg xl:text-xl text-slate-300 max-w-3xl leading-relaxed font-normal">
             {slide.subtitle}
           </p>
 

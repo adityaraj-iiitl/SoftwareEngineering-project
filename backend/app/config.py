@@ -40,10 +40,18 @@ class Config:
     SMTP_FROM = os.getenv('SMTP_FROM', 'contact@karunamfoundation.org')
     ENABLE_EMAIL_SENDING = os.getenv('ENABLE_EMAIL_SENDING', 'false').lower() in ('true', '1', 'yes')
 
-    # OpenRouter credentials are only consumed by the backend provider.
-    OPENROUTER_API_KEY = os.getenv('OPENROUTER_API_KEY', '')
     GEMINI_API_KEY = os.getenv('GEMINI_API_KEY', '')
-    GEMINI_CHAT_MODEL = os.getenv('GEMINI_CHAT_MODEL', 'gemini-2.0-flash')
+    GEMINI_MODEL = (
+        os.getenv('GEMINI_MODEL')
+        or os.getenv('GEMINI_CHAT_MODEL')
+        or 'gemini-2.5-flash'
+    )
+    GEMINI_CHAT_MODEL = GEMINI_MODEL
+    GEMINI_FALLBACK_MODELS = [
+        model.strip()
+        for model in os.getenv('GEMINI_FALLBACK_MODELS', '').split(',')
+        if model.strip()
+    ]
     GEMINI_EMBEDDING_MODEL = os.getenv('GEMINI_EMBEDDING_MODEL', 'text-embedding-004')
 
     # Default Super Admin credentials for initial setup

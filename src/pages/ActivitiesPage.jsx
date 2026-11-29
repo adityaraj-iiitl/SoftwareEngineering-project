@@ -56,7 +56,7 @@ export default function ActivitiesPage({ onOpenDonate }) {
       />
 
       <section className="py-16 bg-stone-50 space-y-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           
           {/* Filter & Search Bar */}
           <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
@@ -141,7 +141,7 @@ export default function ActivitiesPage({ onOpenDonate }) {
                     <h3 className="font-extrabold text-base text-slate-900 group-hover:text-indigo-700 transition-colors">
                       {init.title}
                     </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                    <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">
                       {init.summary}
                     </p>
                   </div>

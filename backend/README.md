@@ -7,7 +7,7 @@ A production-ready Flask RESTful backend service and **Karunam AI – Intelligen
 ## 🌟 Key Capabilities & Architecture
 
 ### 1. Karunam AI – Intelligent Community Engagement Manager
-- **Multi-Turn Grounded Chat**: Powered by OpenRouter's `openrouter/free` router through its Chat Completions API, with recent conversation history and RAG context.
+- **Multi-Turn Grounded Chat**: Powered by Google Gemini through the `generateContent` API, with recent conversation history and relevant RAG context.
 - **Retrieval-Augmented Generation (RAG)**: Answers questions using verified Karunam information (founders, 4 Quotients, 80G tax rules, Annakshetra, helpline).
 - **Approved Function Calling Tools**:
   - `get_foundation_info(topic)`
@@ -47,8 +47,10 @@ Backend configuration is loaded from `.env`. **Never commit `.env` to GitHub.**
 Refer to `.env.example`:
 
 ```env
-# OpenRouter AI Configuration. `openrouter/free` only routes to free models.
-OPENROUTER_API_KEY=your_openrouter_api_key_here
+# Google Gemini AI Configuration (backend only)
+GEMINI_API_KEY=your_google_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
+GEMINI_FALLBACK_MODELS=gemini-2.5-flash-lite
 
 # Application Secrets & JWT
 SECRET_KEY=your_flask_secret_key_here
@@ -64,7 +66,7 @@ ADMIN_PASSWORD=replace_with_a_strong_admin_password
 ADMIN_NAME=Karunam Administrator
 ```
 
-Set `OPENROUTER_API_KEY` in `backend/.env`; never commit that file. The backend uses only OpenRouter's `openrouter/free` router and does not configure a paid model or a paid fallback. Free models may have availability and rate limits. Missing credentials or provider failures return an API error rather than a fabricated model response.
+Set `GEMINI_API_KEY` in `backend/.env`; never commit that file or expose the key in frontend code. `GEMINI_MODEL` selects the primary model and comma-separated `GEMINI_FALLBACK_MODELS` are tried only when a model is unavailable. Provider failures return an API error; the chat endpoint does not substitute canned answers.
 
 ---
 

@@ -13,7 +13,7 @@ export default function QuotientsSection({ onOpenDonate, onNavigate, onOpenDetai
 
   return (
     <section className="py-20 bg-slate-50 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
@@ -124,7 +124,7 @@ export default function QuotientsSection({ onOpenDonate, onNavigate, onOpenDetai
                     >
                       {init.title}
                     </h4>
-                    <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                    <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">
                       {init.summary}
                     </p>
                   </div>

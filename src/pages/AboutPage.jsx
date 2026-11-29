@@ -40,7 +40,7 @@ export default function AboutPage({ subTab, onOpenDonate }) {
 
       {/* Sticky Tab Navigation */}
       <div className="bg-white border-b border-slate-200 sticky top-[96px] sm:top-[104px] z-30 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-2 overflow-x-auto py-3">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex gap-2 overflow-x-auto py-3">
           {TABS.map((item) => (
             <button
               key={item.id}
@@ -59,7 +59,7 @@ export default function AboutPage({ subTab, onOpenDonate }) {
       </div>
 
       <section className="py-16 bg-stone-50">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* TAB 1: STORY */}
           {tab === 'story' && (
@@ -68,7 +68,7 @@ export default function AboutPage({ subTab, onOpenDonate }) {
                 <span className="text-xs font-bold uppercase tracking-widest text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
                   Our Origin Story
                 </span>
-                <h2 className="text-3xl font-black text-slate-900 mt-3">
+                <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3">
                   Solving the problems that stay invisible
                 </h2>
                 <p className="text-sm font-semibold text-amber-700 mt-1">
@@ -76,7 +76,7 @@ export default function AboutPage({ subTab, onOpenDonate }) {
                 </p>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed text-sm sm:text-base">
+              <div className="space-y-4 text-slate-700 leading-relaxed text-base sm:text-lg">
                 <p>
                   Founded by passionate alumni of IIT BHU (Varanasi) and MNNIT Allahabad, Karunam Welfare Foundation was born out of a deep concern for the growing challenges faced by today&apos;s youth and society — rising stress, depression among youth, alarming suicide rates, widespread poverty, and an increasing number of unskilled individuals struggling to find direction and purpose.
                 </p>
@@ -97,7 +97,7 @@ export default function AboutPage({ subTab, onOpenDonate }) {
                   <div key={card.title} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
                     <card.icon className="w-6 h-6 text-indigo-600" />
                     <h3 className="mt-3 font-bold text-slate-900 text-sm">{card.title}</h3>
-                    <p className="mt-1 text-xs text-slate-600 leading-relaxed">{card.text}</p>
+                    <p className="mt-1 text-sm text-slate-600 leading-relaxed">{card.text}</p>
                   </div>
                 ))}
               </div>

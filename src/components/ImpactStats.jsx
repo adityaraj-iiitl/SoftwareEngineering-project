@@ -36,7 +36,7 @@ export default function ImpactStats() {
     return () => { isMounted = false; };
   }, []);
   return (
-    <div className="relative -mt-10 z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="relative -mt-10 z-30 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* Top Trust Pillars Card */}
       <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 backdrop-blur-lg">
         
@@ -47,10 +47,10 @@ export default function ImpactStats() {
               <Building className="w-6 h-6" />
             </div>
             <div>
-              <h4 className="text-sm font-extrabold text-slate-900 tracking-tight">
+              <h4 className="text-base font-extrabold text-slate-900 tracking-tight">
                 IIT BHU & MNNIT Founded
               </h4>
-              <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+              <p className="text-sm text-slate-500 mt-0.5 leading-relaxed">
                 Spearheaded by premier tech institute alumni bringing engineering rigor and accountability to social welfare.
               </p>
             </div>
@@ -61,10 +61,10 @@ export default function ImpactStats() {
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
-              <h4 className="text-sm font-extrabold text-slate-900 tracking-tight">
+              <h4 className="text-base font-extrabold text-slate-900 tracking-tight">
                 Section 80G Tax Exemption
               </h4>
-              <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+              <p className="text-sm text-slate-500 mt-0.5 leading-relaxed">
                 All donations are eligible for 50% tax deductions under the Income Tax Act with instant digital receipts.
               </p>
             </div>
@@ -75,10 +75,10 @@ export default function ImpactStats() {
               <TrendingUp className="w-6 h-6" />
             </div>
             <div>
-              <h4 className="text-sm font-extrabold text-slate-900 tracking-tight">
+              <h4 className="text-base font-extrabold text-slate-900 tracking-tight">
                 100% Transparent Ground Execution
               </h4>
-              <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+              <p className="text-sm text-slate-500 mt-0.5 leading-relaxed">
                 Direct on-ground deployment in Uttar Pradesh: Bithoor, Kanpur, Varanasi, and Prayagraj communities.
               </p>
             </div>
@@ -91,7 +91,7 @@ export default function ImpactStats() {
             <span className="text-xs font-bold uppercase tracking-widest text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
               Measurable Human Impact
             </span>
-            <h3 className="text-xl sm:text-2xl font-black text-slate-900 mt-2">
+            <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
               Transforming Lives Through Compassion
             </h3>
           </div>
@@ -107,13 +107,13 @@ export default function ImpactStats() {
                   <div className="w-10 h-10 rounded-xl bg-white shadow-sm border border-slate-200 flex items-center justify-center text-indigo-600 group-hover:scale-110 group-hover:text-indigo-700 transition-transform mb-3">
                     <IconComponent className="w-5 h-5" />
                   </div>
-                  <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <div className="text-2xl sm:text-3xl xl:text-4xl font-black text-slate-900 tracking-tight">
                     {metric.value.toLocaleString('en-IN')}{metric.suffix}
                   </div>
-                  <div className="text-[11px] font-semibold text-slate-600 mt-1 leading-snug">
+                  <div className="text-xs sm:text-sm font-semibold text-slate-600 mt-1 leading-snug">
                     {metric.label}
                   </div>
-                  <span className="text-[9px] font-medium text-indigo-700/80 bg-indigo-50/70 px-1.5 py-0.5 rounded mt-2">
+                  <span className="text-[10px] sm:text-xs font-medium text-indigo-700/80 bg-indigo-50/70 px-1.5 py-0.5 rounded mt-2">
                     {metric.category}
                   </span>
                 </div>

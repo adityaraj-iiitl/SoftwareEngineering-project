@@ -19,7 +19,7 @@ This is a full-stack React and Flask application. Donations support the mission 
 - Frontend: React 19, Vite, Tailwind CSS, and Lucide icons
 - Backend: Flask, Flask-SQLAlchemy, and Flask-CORS
 - Database: SQLite locally; configurable SQLAlchemy database URL in production
-- AI: OpenRouter `openrouter/free` via the Chat Completions API, with RAG knowledge retrieval and approved tools
+- AI: Google Gemini via the `generateContent` API, with relevant RAG knowledge retrieval and approved tools
 - Authentication: JWT for the admin portal
 - Payments: Razorpay-compatible order and signature flow with sandbox fallback
 
@@ -47,7 +47,7 @@ python run.py
 
 The API runs at `http://127.0.0.1:5000`.
 
-Set `OPENROUTER_API_KEY` in `backend/.env`; never commit that file. Use [backend/.env.example](backend/.env.example) as the environment template. Requests use OpenRouter's free-model router without a paid-model fallback.
+Set `GEMINI_API_KEY` in `backend/.env`; never commit that file or expose it in frontend code. Use [backend/.env.example](backend/.env.example) as the environment template. Configure the primary and optional fallback model with `GEMINI_MODEL` and `GEMINI_FALLBACK_MODELS` (the current fallback is `gemini-3.5-flash-lite`).
 
 Set `ADMIN_PASSWORD` before the first startup. The seeded admin username is `admin`, unless `ADMIN_EMAIL` is used to sign in.
 
@@ -58,6 +58,12 @@ The mentor recommendation route is available at `/#/mentors`. It includes demo m
 Set `GEMINI_API_KEY` in `backend/.env` to enable Gemini profiling, explanations, and embedding generation. Without it, the API remains usable and returns a clear missing-key error for Gemini chat/extraction calls, while ranking uses a deterministic local fallback for testability.
 
 ChromaDB is optional. Install it separately on a supported Python version with `pip install chromadb`; otherwise retrieval falls back to ranked database candidates and the application logs the vector-store limitation.
+
+## Render deployment
+
+[`render.yaml`](./render.yaml) defines the Flask API service only; it does not replace or create a frontend site. Supply `GEMINI_API_KEY`, a persistent `DATABASE_URL`, and a strong `ADMIN_PASSWORD` when creating the service. The production frontend defaults to `https://karunam-foundation-api.onrender.com/api`; set `VITE_API_BASE_URL` only if the API service uses a different domain. The API's `CORS_ORIGINS` must match the frontend's exact public origin.
+
+The current published site returns 404 for `/api/health`; the API service and frontend environment change must be deployed in Render before the hosted chatbot can use Gemini. SQLite on a Render web instance is ephemeral, so configure a persistent database URL for production.
 
 ## Tests
 

@@ -17,11 +17,21 @@ engine = KarunamAIEngine()
 logger = logging.getLogger(__name__)
 
 PROVIDER_ERROR_MESSAGES = {
+    400: 'The AI request could not be processed. Please rephrase your message and try again.',
     401: 'The AI service could not authenticate. Please contact support.',
-    402: 'The AI service is currently unable to process requests. Please try again later.',
+    403: 'The AI service is not authorized. Please contact support.',
     429: 'The AI service is receiving too many requests. Please wait a moment and try again.',
     500: 'The AI service encountered an internal error. Please try again later.',
+    502: 'The AI service encountered an upstream error. Please try again later.',
+    504: 'The AI service took too long to respond. Please try again.',
     503: 'The AI assistant is temporarily unavailable. Please try again later or use the counseling helpline.'
+}
+SAFE_PROVIDER_ERROR_CODES = {
+    'missing_api_key', 'authentication_error', 'permission_denied', 'rate_limited',
+    'invalid_request', 'invalid_response', 'network_error', 'timeout',
+    'upstream_request_failed', 'upstream_server_error', 'upstream_unavailable',
+    'empty_response', 'empty_follow_up_response', 'empty_final_response',
+    'follow_up_failed', 'model_unavailable'
 }
 
 @ai_bp.route('/ai/chat', methods=['POST'])
@@ -55,7 +65,7 @@ def chat():
         diagnostic_id,
         bool(message),
         len(message),
-        'openrouter/free'
+        getattr(engine.provider, 'model_name', 'unknown')
     )
 
     if not message:
@@ -74,10 +84,12 @@ def chat():
         )
         logger.info(
             "AI chat response request_id=%s status=200 response_success=%s "
-            "response_length=%d provider_status=%s elapsed_ms=%d",
+            "response_length=%d provider=%s model=%s provider_status=%s elapsed_ms=%d",
             diagnostic_id,
             response.get('success', False),
             len(response.get('content', '')),
+            response.get('provider', 'unknown'),
+            response.get('provider_metadata', {}).get('model', 'unknown'),
             response.get('provider_status', 'unknown'),
             round((time.monotonic() - started) * 1000)
         )
@@ -92,7 +104,13 @@ def chat():
         )
         return jsonify({
             'success': False,
-            'message': PROVIDER_ERROR_MESSAGES[status_code]
+            'message': PROVIDER_ERROR_MESSAGES[status_code],
+            'error_code': (
+                error.category
+                if error.category in SAFE_PROVIDER_ERROR_CODES
+                else 'provider_error'
+            ),
+            'request_id': diagnostic_id
         }), status_code
     except Exception as e:
         logger.error(

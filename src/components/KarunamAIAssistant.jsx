@@ -93,10 +93,19 @@ export default function KarunamAIAssistant({
         context: { isReturning: Boolean(currentMember) }
       });
 
+      if (!res?.success || typeof res.content !== 'string' || !res.content.trim()) {
+        throw new Error(res?.message || 'The AI service returned no response. Please try again.');
+      }
+
+      if (res.session_token) {
+        setSessionToken(res.session_token);
+        localStorage.setItem('karunam_ai_session', res.session_token);
+      }
+
       const assistantMsg = {
         id: `ai_${Date.now()}`,
         sender: 'assistant',
-        text: res.content || 'I am here to support you. How else can I help?',
+        text: res.content,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         citations: res.citations || [],
         actions: res.actions || [],
@@ -118,12 +127,14 @@ export default function KarunamAIAssistant({
         }
       }
     } catch (error) {
+      const errorCode = error?.code ? ` [${error.code}]` : '';
+      const requestReference = error?.requestId ? ` (Reference: ${error.requestId})` : '';
       setMessages((prev) => [
         ...prev,
         {
           id: `err_${Date.now()}`,
           sender: 'assistant',
-          text: `I could not complete that request. ${error?.message || 'Please check that the backend is running and try again.'}`,
+          text: `I could not complete that request. ${error?.message || 'Please check that the backend is running and try again.'}${errorCode}${requestReference}`,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         }
       ]);
@@ -156,7 +167,7 @@ export default function KarunamAIAssistant({
       if (line.startsWith('- ') || line.startsWith('* ')) {
         const itemText = line.substring(2);
         return (
-          <li key={idx} className="ml-4 list-disc text-slate-700 leading-relaxed text-xs sm:text-sm">
+          <li key={idx} className="ml-4 list-disc text-slate-700 leading-relaxed text-sm sm:text-base">
             {formatInline(itemText)}
           </li>
         );
@@ -165,7 +176,7 @@ export default function KarunamAIAssistant({
       const numMatch = line.match(/^(\d+)\.\s+(.*)/);
       if (numMatch) {
         return (
-          <li key={idx} className="ml-4 list-decimal text-slate-700 leading-relaxed text-xs sm:text-sm">
+          <li key={idx} className="ml-4 list-decimal text-slate-700 leading-relaxed text-sm sm:text-base">
             {formatInline(numMatch[2])}
           </li>
         );
@@ -175,7 +186,7 @@ export default function KarunamAIAssistant({
         return <div key={idx} className="h-1.5" />;
       }
       return (
-        <p key={idx} className="text-slate-800 leading-relaxed text-xs sm:text-sm my-0.5">
+        <p key={idx} className="text-slate-800 leading-relaxed text-sm sm:text-base my-0.5">
           {formatInline(line)}
         </p>
       );
@@ -202,7 +213,7 @@ export default function KarunamAIAssistant({
       className={`fixed z-50 transition-all duration-300 shadow-2xl flex flex-col bg-white border border-slate-200 overflow-hidden ${
         isExpanded
           ? 'inset-3 sm:inset-6 sm:rounded-3xl'
-          : 'bottom-4 right-4 sm:bottom-6 sm:right-6 w-[94vw] sm:w-[440px] h-[640px] max-h-[88vh] rounded-3xl'
+          : 'bottom-4 left-4 right-4 sm:bottom-6 sm:left-auto sm:right-6 sm:w-[500px] h-[680px] max-h-[90vh] rounded-3xl'
       }`}
     >
       {/* Header */}
@@ -301,7 +312,7 @@ export default function KarunamAIAssistant({
               }`}
             >
               {msg.sender === 'user' ? (
-                <p className="text-xs sm:text-sm font-medium leading-relaxed whitespace-pre-wrap">{msg.text}</p>
+                <p className="text-sm sm:text-base font-medium leading-relaxed whitespace-pre-wrap">{msg.text}</p>
               ) : (
                 <div className="space-y-1">
                   {renderFormattedText(msg.text)}
@@ -309,12 +320,12 @@ export default function KarunamAIAssistant({
                   {/* RAG Citations */}
                   {msg.citations && msg.citations.length > 0 && (
                     <div className="mt-3 pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
-                      <span className="text-[10px] font-bold text-slate-400 flex items-center gap-1">
+                      <span className="text-[11px] font-bold text-slate-400 flex items-center gap-1">
                         <BookOpen className="w-3 h-3 text-indigo-500" />
                         Verified Source:
                       </span>
                       {msg.citations.map((c, i) => (
-                        <span key={i} className="text-[10px] bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full font-medium border border-indigo-100">
+                        <span key={i} className="text-[11px] bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full font-medium border border-indigo-100">
                           {c.title}
                         </span>
                       ))}
@@ -390,14 +401,14 @@ export default function KarunamAIAssistant({
       {/* Suggestion Chips */}
       {suggestions.length > 0 && (
         <div className="px-4 py-2 bg-white border-t border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <span className="text-[11px] font-bold text-slate-400 whitespace-nowrap">Suggested:</span>
+          <span className="text-xs font-bold text-slate-400 whitespace-nowrap">Suggested:</span>
           {suggestions.slice(0, 4).map((s) => (
             <button
               key={s.id}
               type="button"
               onClick={() => handleSend(s.query)}
               disabled={loading}
-              className="text-[11px] whitespace-nowrap px-3 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 font-medium transition-colors border border-slate-200/60 cursor-pointer"
+              className="text-xs whitespace-nowrap px-3 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 font-medium transition-colors border border-slate-200/60 cursor-pointer"
             >
               {s.label}
             </button>
@@ -413,7 +424,7 @@ export default function KarunamAIAssistant({
           onKeyDown={handleKeyDown}
           placeholder="Ask anything about 80G, volunteering, 4 Quotients, or donation..."
           rows={1}
-          className="flex-1 resize-none bg-slate-50 border border-slate-300 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all max-h-24"
+          className="flex-1 resize-none bg-slate-50 border border-slate-300 rounded-2xl px-4 py-2.5 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all max-h-24"
         />
 
         <button
