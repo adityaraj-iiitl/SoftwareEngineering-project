@@ -1,23 +1,39 @@
 import { useState } from 'react';
+import SelectField from '../components/SelectField';
+import { colleges, branches, careerGoals, years, techSkills, interests, industries, mentorshipNeeds } from '../constants/mentorOptions';
 import { ArrowRight, Bookmark, BriefcaseBusiness, CheckCircle2, Heart, Sparkles, UserRound } from 'lucide-react';
 import { apiService } from '../services/api';
 
 const blankProfile = {
   name: '',
   college: '',
-  branch: 'CSE',
+  branch: '',
+  career_goal: '',
   year: 2,
-  skills: ['C++', 'DSA', 'JavaScript'],
-  interests: ['Software Engineering'],
-  career_goal: 'Software Engineering Internship',
-  target_industries: ['IT', 'Software'],
-  target_companies: [],
-  challenges: ['Interview preparation'],
+  skills: [],
+  interests: [],
+  target_industries: [],
+  mentorship_needs: [],
+  challenges: [],
   projects: [],
   internships: [],
-  mentorship_needs: ['Internship Preparation', 'Career Planning'],
-  preferred_mentor_experience: ['Software engineering'],
+  target_companies: [],
 };
+  name: '',
+  college: [],
+  branch: [],
+  career_goal: [],
+  year: 2,
+  skills: [],
+  interests: [],
+  target_industries: [],
+  mentorship_needs: [],
+  challenges: [],
+  projects: [],
+  internships: [],
+  target_companies: [],
+};
+
 
 export default function MentorPage() {
   const [profile, setProfile] = useState(blankProfile);
@@ -26,7 +42,7 @@ export default function MentorPage() {
   const [error, setError] = useState('');
   const [saved, setSaved] = useState([]);
 
-  const setList = (field, value) => {
+
     setProfile((current) => ({ ...current, [field]: value.split(',').map((item) => item.trim()).filter(Boolean) }));
   };
 
@@ -86,6 +102,96 @@ export default function MentorPage() {
             </div>
           </div>
           <div className="mt-5 space-y-4">
+        {/* Name (optional) */}
+        <label className="block">
+          <span className="mb-1.5 block text-xs font-bold text-slate-600">Name (optional)</span>
+          <input
+            type="text"
+            value={profile.name}
+            onChange={e => setProfile(p => ({ ...p, name: e.target.value }))}
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+          />
+        </label>
+        {/* College */}
+        <SelectField
+          label="College / Institution"
+          options={colleges}
+          isMulti={false}
+          value={profile.college}
+          onChange={val => setProfile(p => ({ ...p, college: val }))}
+          placeholder="Select college"
+          allowOther={true}
+        />
+        {/* Branch */}
+        <SelectField
+          label="Branch"
+          options={branches}
+          isMulti={false}
+          value={profile.branch}
+          onChange={val => setProfile(p => ({ ...p, branch: val }))}
+          placeholder="Select branch"
+          allowOther={true}
+        />
+        {/* Career Goal */}
+        <SelectField
+          label="Career Goal"
+          options={careerGoals}
+          isMulti={false}
+          value={profile.career_goal}
+          onChange={val => setProfile(p => ({ ...p, career_goal: val }))}
+          placeholder="Select career goal"
+          allowOther={true}
+        />
+        {/* Year */}
+        <SelectField
+          label="Year"
+          options={years}
+          isMulti={false}
+          value={profile.year}
+          onChange={val => setProfile(p => ({ ...p, year: Number(val) }))}
+          placeholder="Select year"
+        />
+        {/* Technical Skills */}
+        <SelectField
+          label="Technical Skills"
+          options={techSkills}
+          isMulti={true}
+          value={profile.skills}
+          onChange={val => setProfile(p => ({ ...p, skills: val }))}
+          placeholder="Select skills"
+          allowOther={true}
+        />
+        {/* Interests */}
+        <SelectField
+          label="Interests"
+          options={interests}
+          isMulti={true}
+          value={profile.interests}
+          onChange={val => setProfile(p => ({ ...p, interests: val }))}
+          placeholder="Select interests"
+          allowOther={true}
+        />
+        {/* Target Industries */}
+        <SelectField
+          label="Target Industries"
+          options={industries}
+          isMulti={true}
+          value={profile.target_industries}
+          onChange={val => setProfile(p => ({ ...p, target_industries: val }))}
+          placeholder="Select industries"
+          allowOther={true}
+        />
+        {/* Mentorship Needs */}
+        <SelectField
+          label="Mentorship Needs"
+          options={mentorshipNeeds}
+          isMulti={true}
+          value={profile.mentorship_needs}
+          onChange={val => setProfile(p => ({ ...p, mentorship_needs: val }))}
+          placeholder="Select mentorship needs"
+          allowOther={true}
+        />
+      </div>
             {[
               ['Name (optional)', 'name', 'text'],
               ['College', 'college', 'text'],
