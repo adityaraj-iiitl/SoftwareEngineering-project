@@ -5,7 +5,7 @@
  */
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL
-  || (import.meta.env.PROD ? 'https://karunam-foundation-api.onrender.com/api' : '/api');
+  || (import.meta.env.PROD ? 'https://softwareengineering-projectbackendkarunam.onrender.com/api' : '/api');
 
 async function request(endpoint, options = {}) {
   const url = `${API_BASE}${endpoint}`;
