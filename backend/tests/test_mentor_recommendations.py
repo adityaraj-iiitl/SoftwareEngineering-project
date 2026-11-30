@@ -81,6 +81,20 @@ class MentorRecommendationTests(unittest.TestCase):
         self.assertEqual(response.status_code, 201)
         self.assertEqual(response.get_json()["profile"], profile)
 
+    def test_production_frontend_cors_preflight_is_allowed(self):
+        response = self.client.options(
+            "/api/student-profiles",
+            headers={
+                "Origin": "https://softwareengineering-project.onrender.com",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+        self.assertEqual(
+            response.headers.get("Access-Control-Allow-Origin"),
+            "https://softwareengineering-project.onrender.com",
+        )
+
     def test_gemini_rate_limit_is_returned_as_provider_error(self):
         with patch.object(
             mentor_routes, "generate_gemini_text",

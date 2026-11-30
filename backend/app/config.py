@@ -18,14 +18,17 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     
     # CORS
-    CORS_ORIGINS = [
+    _configured_cors_origins = [
         origin.strip()
-        for origin in os.getenv(
-            'CORS_ORIGINS',
-            'http://localhost:5173,http://127.0.0.1:5173',
-        ).split(',')
+        for origin in os.getenv('CORS_ORIGINS', '').split(',')
         if origin.strip()
     ]
+    CORS_ORIGINS = list(dict.fromkeys(
+        (_configured_cors_origins or [
+            'http://localhost:5173',
+            'http://127.0.0.1:5173',
+        ]) + ['https://softwareengineering-project.onrender.com']
+    ))
     
     # Razorpay Settings (default test/sandbox mode if not specified)
     RAZORPAY_KEY_ID = os.getenv('RAZORPAY_KEY_ID', '')
