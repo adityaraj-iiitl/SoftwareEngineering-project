@@ -13,14 +13,15 @@ export default function SelectField({
   const transformed = options.map(o => ({ value: o, label: o }));
 
   const handleChange = selected => {
-    // If "Other" selected, prompt for custom value
-    if (allowOther && selected?.some(s => s.value === '__other__')) {
+    const otherSelected = isMulti
+      ? selected?.some(option => option.value === '__other__')
+      : selected?.value === '__other__';
+    if (allowOther && otherSelected) {
       const other = prompt('Enter custom value');
       if (other) {
-        const newOption = { value: other, label: other };
         if (isMulti) {
-          const filtered = selected.filter(s => s.value !== '__other__');
-          onChange([...filtered.map(s => s.value), other]);
+          const filtered = selected.filter(option => option.value !== '__other__');
+          onChange([...filtered.map(option => option.value), other]);
         } else {
           onChange(other);
         }

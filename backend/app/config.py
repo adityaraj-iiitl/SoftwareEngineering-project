@@ -18,8 +18,14 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     
     # CORS
-    # Allow all origins during troubleshooting – will be narrowed later
-    CORS_ORIGINS = ['*']
+    CORS_ORIGINS = [
+        origin.strip()
+        for origin in os.getenv(
+            'CORS_ORIGINS',
+            'http://localhost:5173,http://127.0.0.1:5173',
+        ).split(',')
+        if origin.strip()
+    ]
     
     # Razorpay Settings (default test/sandbox mode if not specified)
     RAZORPAY_KEY_ID = os.getenv('RAZORPAY_KEY_ID', '')

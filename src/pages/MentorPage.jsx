@@ -19,20 +19,6 @@ const blankProfile = {
   internships: [],
   target_companies: [],
 };
-  name: '',
-  college: [],
-  branch: [],
-  career_goal: [],
-  year: 2,
-  skills: [],
-  interests: [],
-  target_industries: [],
-  mentorship_needs: [],
-  challenges: [],
-  projects: [],
-  internships: [],
-  target_companies: [],
-};
 
 
 export default function MentorPage() {
@@ -41,10 +27,7 @@ export default function MentorPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [saved, setSaved] = useState([]);
-
-
-    setProfile((current) => ({ ...current, [field]: value.split(',').map((item) => item.trim()).filter(Boolean) }));
-  };
+  const [requested, setRequested] = useState([]);
 
   const findMentors = async () => {
     setLoading(true);
@@ -64,12 +47,32 @@ export default function MentorPage() {
   const toggleSaved = async (mentor) => {
     const isSaved = saved.includes(mentor.id);
     setSaved((current) => isSaved ? current.filter((id) => id !== mentor.id) : [...current, mentor.id]);
-    await apiService.submitMentorFeedback({
-      mentor_id: mentor.id,
-      saved: !isSaved,
-      useful: true,
-      status: 'saved',
-    }).catch(() => {});
+    try {
+      await apiService.submitMentorFeedback({
+        mentor_id: mentor.id,
+        saved: !isSaved,
+        useful: true,
+        status: 'saved',
+      });
+      setError('');
+    } catch (requestError) {
+      setSaved((current) => isSaved ? [...current, mentor.id] : current.filter((id) => id !== mentor.id));
+      setError(requestError.message || 'Unable to save this mentor.');
+    }
+  };
+
+  const requestMentorship = async (mentor) => {
+    try {
+      await apiService.submitMentorFeedback({
+        mentor_id: mentor.id,
+        useful: true,
+        status: 'requested',
+      });
+      setRequested((current) => current.includes(mentor.id) ? current : [...current, mentor.id]);
+      setError('');
+    } catch (requestError) {
+      setError(requestError.message || 'Unable to submit your mentorship request.');
+    }
   };
 
   return (
@@ -192,50 +195,10 @@ export default function MentorPage() {
           allowOther={true}
         />
       </div>
-            {[
-              ['Name (optional)', 'name', 'text'],
-              ['College', 'college', 'text'],
-              ['Branch', 'branch', 'text'],
-              ['Career goal', 'career_goal', 'text'],
-            ].map(([label, field, type]) => (
-              <label key={field} className="block">
-                <span className="mb-1.5 block text-xs font-bold text-slate-600">{label}</span>
-                <input
-                  type={type}
-                  value={profile[field]}
-                  onChange={(event) => setProfile((current) => ({ ...current, [field]: event.target.value }))}
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
-                />
-              </label>
-            ))}
-            <label className="block">
-              <span className="mb-1.5 block text-xs font-bold text-slate-600">Year</span>
-              <select value={profile.year} onChange={(event) => setProfile((current) => ({ ...current, year: Number(event.target.value) }))}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm">
-                {[1, 2, 3, 4, 5].map((year) => <option key={year} value={year}>Year {year}</option>)}
-              </select>
-            </label>
-            {[
-              ['Technical skills', 'skills'],
-              ['Interests', 'interests'],
-              ['Target industries', 'target_industries'],
-              ['Mentorship needs', 'mentorship_needs'],
-            ].map(([label, field]) => (
-              <label key={field} className="block">
-                <span className="mb-1.5 block text-xs font-bold text-slate-600">{label}</span>
-                <input
-                  value={profile[field].join(', ')}
-                  onChange={(event) => setList(field, event.target.value)}
-                  placeholder="Separate with commas"
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
-                />
-              </label>
-            ))}
-            <button onClick={findMentors} disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-200 disabled:opacity-60">
-              {loading ? 'Finding matches...' : 'Find my mentors'} <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
+          <button onClick={findMentors} disabled={loading}
+            className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-200 disabled:opacity-60">
+            {loading ? 'Finding matches...' : 'Find my mentors'} <ArrowRight className="h-4 w-4" />
+          </button>
         </aside>
 
         <div>
@@ -293,6 +256,13 @@ export default function MentorPage() {
                     className={`mt-5 inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-bold ${isSaved ? 'border-indigo-200 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-700 hover:bg-slate-50'}`}>
                     {isSaved ? <Heart className="h-4 w-4 fill-current" /> : <Bookmark className="h-4 w-4" />}
                     {isSaved ? 'Saved' : 'Save mentor'}
+                  </button>
+                  <button
+                    onClick={() => requestMentorship(mentor)}
+                    disabled={requested.includes(mentor.id)}
+                    className="ml-2 mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-4 py-2 text-xs font-bold text-white disabled:cursor-default disabled:bg-emerald-700"
+                  >
+                    {requested.includes(mentor.id) ? 'Request recorded' : 'Request mentorship'}
                   </button>
                 </article>
               );

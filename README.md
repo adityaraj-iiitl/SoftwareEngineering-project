@@ -61,9 +61,9 @@ ChromaDB is optional. Install it separately on a supported Python version with `
 
 ## Render deployment
 
-[`render.yaml`](./render.yaml) defines the Flask API service only; it does not replace or create a frontend site. Supply `GEMINI_API_KEY`, a persistent `DATABASE_URL`, and a strong `ADMIN_PASSWORD` when creating the service. The production frontend defaults to `https://karunam-foundation-api.onrender.com/api`; set `VITE_API_BASE_URL` only if the API service uses a different domain. The API's `CORS_ORIGINS` must match the frontend's exact public origin.
+[`render.yaml`](./render.yaml) defines the existing Flask API service only; the frontend static site is configured separately in Render. Supply `GEMINI_API_KEY`, a persistent `DATABASE_URL`, and a strong `ADMIN_PASSWORD` in the API service environment. The production frontend defaults to `https://softwareengineering-projectbackendkarunam.onrender.com/api`; set `VITE_API_BASE_URL` only if the API service uses a different domain. The API's `CORS_ORIGINS` must match the frontend's exact public origin.
 
-The current published site returns 404 for `/api/health`; the API service and frontend environment change must be deployed in Render before the hosted chatbot can use Gemini. SQLite on a Render web instance is ephemeral, so configure a persistent database URL for production.
+SQLite on a Render web instance is ephemeral, so configure a persistent PostgreSQL database URL for production.
 
 ## Tests
 

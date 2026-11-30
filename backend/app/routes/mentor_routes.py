@@ -5,8 +5,8 @@ from flask import Blueprint, current_app, jsonify, request
 
 from app.extensions import db
 from app.models.models import Mentor, StudentProfile, MentorshipFeedback
+from app.ai.llm_provider import LLMProviderError
 from app.services.mentor_service import (
-    GeminiUnavailable,
     generate_gemini_text,
     rank_mentors,
     retrieve_mentors,
@@ -66,9 +66,6 @@ def create_mentor():
     )
     db.session.add(mentor)
     db.session.commit()
-    sync_mentor_vectors(Mentor.query.filter_by(is_active=True).all(),
-                        current_app.config["GEMINI_API_KEY"],
-                        current_app.config["GEMINI_EMBEDDING_MODEL"])
     return jsonify({"success": True, "mentor": mentor.to_dict()}), 201
 
 
@@ -99,9 +96,6 @@ def update_mentor(mentor_id):
     if "is_active" in payload:
         mentor.is_active = bool(payload["is_active"])
     db.session.commit()
-    sync_mentor_vectors(Mentor.query.filter_by(is_active=True).all(),
-                        current_app.config["GEMINI_API_KEY"],
-                        current_app.config["GEMINI_EMBEDDING_MODEL"])
     return jsonify({"success": True, "mentor": mentor.to_dict()}), 200
 
 
@@ -112,9 +106,6 @@ def delete_mentor(mentor_id):
         return jsonify({"success": False, "message": "Mentor not found."}), 404
     mentor.is_active = False
     db.session.commit()
-    sync_mentor_vectors(Mentor.query.filter_by(is_active=True).all(),
-                        current_app.config["GEMINI_API_KEY"],
-                        current_app.config["GEMINI_EMBEDDING_MODEL"])
     return jsonify({"success": True, "message": "Mentor deleted."}), 200
 
 
@@ -172,7 +163,7 @@ def mentor_chat():
     api_key = current_app.config["GEMINI_API_KEY"]
     try:
         reply = generate_gemini_text(prompt, api_key, current_app.config["GEMINI_CHAT_MODEL"])
-    except GeminiUnavailable as error:
+    except LLMProviderError as error:
         return jsonify({
             "success": False,
             "message": "Gemini is unavailable.",
@@ -201,7 +192,7 @@ def extract_profile():
         response = generate_gemini_text(prompt, current_app.config["GEMINI_API_KEY"],
                                         current_app.config["GEMINI_CHAT_MODEL"])
         profile = json.loads(response.strip().strip("`").removeprefix("json").strip())
-    except GeminiUnavailable as error:
+    except LLMProviderError as error:
         return jsonify({"success": False, "message": "Gemini profile extraction unavailable.",
                         "category": error.category}), error.status_code
     except (json.JSONDecodeError, AttributeError):
@@ -216,18 +207,29 @@ def recommendations():
     if not isinstance(profile, dict):
         return jsonify({"success": False, "message": "Structured student profile is required."}), 400
     mentors = Mentor.query.filter_by(is_active=True).all()
-    sync_mentor_vectors(mentors, current_app.config["GEMINI_API_KEY"],
-                        current_app.config["GEMINI_EMBEDDING_MODEL"])
-    candidates, similarity_scores = retrieve_mentors(
-        profile, mentors, top_k=12,
-        api_key=current_app.config["GEMINI_API_KEY"],
-        embedding_model=current_app.config["GEMINI_EMBEDDING_MODEL"],
-    )
+    api_key = current_app.config["GEMINI_API_KEY"]
+    vectors_available = bool(api_key)
+    try:
+        sync_mentor_vectors(
+            mentors, api_key, current_app.config["GEMINI_EMBEDDING_MODEL"]
+        )
+        candidates, similarity_scores = retrieve_mentors(
+            profile, mentors, top_k=12,
+            api_key=api_key,
+            embedding_model=current_app.config["GEMINI_EMBEDDING_MODEL"],
+        )
+    except LLMProviderError as error:
+        logger.warning(
+            "Gemini mentor retrieval unavailable category=%s; using database-based ranking",
+            error.category,
+        )
+        candidates, similarity_scores = mentors, {}
+        vectors_available = False
     ranked = rank_mentors(profile, candidates, similarity_scores)[:5]
 
     for item in ranked:
         mentor = item["mentor"]
-        if current_app.config["GEMINI_API_KEY"]:
+        if vectors_available:
             prompt = (
                 "Write a concise personalized mentor match summary using only this verified mentor "
                 "data and student requirements. Do not invent credentials or achievements.\n"
@@ -237,14 +239,21 @@ def recommendations():
             )
             try:
                 item["explanation"] = generate_gemini_text(
-                    prompt, current_app.config["GEMINI_API_KEY"],
+                    prompt, api_key,
                     current_app.config["GEMINI_CHAT_MODEL"])
-            except GeminiUnavailable:
+            except LLMProviderError as error:
                 item["explanation"] = None
-                logger.warning("Final mentor explanation unavailable for mentor_id=%s", mentor["id"])
+                vectors_available = False
+                logger.warning(
+                    "Final mentor explanation unavailable category=%s mentor_id=%s",
+                    error.category, mentor["id"],
+                )
         else:
             item["explanation"] = None
-            logger.info("Gemini explanation skipped: missing_api_key mentor_id=%s", mentor["id"])
+            logger.info(
+                "Gemini explanation skipped mentor_id=%s reason=%s",
+                mentor["id"], "missing_api_key" if not api_key else "provider_unavailable",
+            )
     logger.info("Retrieved mentor IDs and ranking returned: %s",
                 [item["mentor"]["id"] for item in ranked])
     return jsonify({"success": True, "recommendations": ranked}), 200

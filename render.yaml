@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: karunam-foundation-api
+    name: softwareengineering-projectbackendkarunam
     runtime: python
     rootDir: backend
     buildCommand: pip install -r requirements.txt
