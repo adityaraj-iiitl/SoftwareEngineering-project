@@ -1,0 +1,38 @@
+erDiagram
+    community_members ||--o{ ai_chat_sessions : "optional member_id"
+    community_members ||--o{ ai_enquiries : "optional member_id"
+    ai_chat_sessions ||--|{ ai_chat_messages : "session_id (cascade)"
+
+    community_members {
+        int id PK
+        string member_ref UK
+        string email UK
+        string name
+    }
+    ai_chat_sessions {
+        int id PK
+        string session_token UK
+        int member_id FK
+        string topic
+    }
+    ai_chat_messages {
+        int id PK
+        int session_id FK
+        string sender
+        text content
+    }
+    ai_enquiries {
+        int id PK
+        string enquiry_ref UK
+        int member_id FK
+        string category
+        string urgency
+        string status
+    }
+    counseling_bookings {
+        int id PK
+        string booking_ref UK
+        string phone
+        bool urgent_help_needed
+        string status
+    }

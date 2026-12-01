@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="960" viewBox="0 0 1420 960">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+<marker id="arrow_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E6091"/></marker>
+<marker id="arrow_red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/></marker>
+<marker id="arrow_muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/></marker>
+<marker id="open_arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="#334155" stroke-width="1.6"/></marker>
+<marker id="inherit" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 1 1 L 12 7 L 1 13 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/></marker>
+<marker id="diamond_fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="10" orient="auto"><path d="M 1 6 L 8 1 L 15 6 L 8 11 z" fill="#334155"/></marker>
+</defs>
+<rect x="0" y="0" width="1420" height="960" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1420" height="46" fill="#0F3D5E"/>
+<text x="24" y="29" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">12. System Architecture &amp; Component Diagram — Layered Full-Stack Overview</text>
+<rect x="35" y="68" width="1350" height="170" rx="10" fill="#EFF6FF" stroke="#1E6091" stroke-width="1.8"/>
+<text x="220" y="92.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E6091" text-anchor="middle">TIER 1 — PRESENTATION LAYER (React 19 SPA, Vite 6, Tailwind CSS)</text>
+<rect x="60" y="112" width="300" height="100" rx="8" fill="#FFFFFF" stroke="#1E6091" stroke-width="1.6"/>
+<text x="210.0" y="150.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Public Portal &amp; Self-Help</text>
+<text x="210.0" y="165.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Hero, Programs, Campaigns, Contact,</text>
+<text x="210.0" y="180.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">CounselingModal (Book/Breathe/Helplines)</text>
+<rect x="395" y="112" width="300" height="100" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+<text x="545.0" y="150.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Donation &amp; Community Modals</text>
+<text x="545.0" y="165.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">DonationModal (UPI/Bank/Razorpay),</text>
+<text x="545.0" y="180.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Printable 80G HTML, Community Profiles</text>
+<rect x="730" y="112" width="300" height="100" rx="8" fill="#FFFFFF" stroke="#0F3D5E" stroke-width="1.6"/>
+<text x="880.0" y="150.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">KarunamAIAssistant Widget</text>
+<text x="880.0" y="165.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Multi-turn Chat, Suggestions,</text>
+<text x="880.0" y="180.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Citation Chips &amp; UI Nav Triggers</text>
+<rect x="1065" y="112" width="295" height="100" rx="8" fill="#FFFFFF" stroke="#5B21B6" stroke-width="1.6"/>
+<text x="1212.5" y="150.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Admin Console (AdminPage)</text>
+<text x="1212.5" y="165.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">JWT Auth, Chart.js Analytics,</text>
+<text x="1212.5" y="180.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Enquiry Triage &amp; Member List</text>
+<rect x="35" y="285" width="1350" height="225" rx="10" fill="#F8FAFC" stroke="#0F3D5E" stroke-width="1.8"/>
+<text x="235" y="309.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F3D5E" text-anchor="middle">TIER 2 — APPLICATION LAYER (Python / Flask 3.1 REST API — /api/*)</text>
+<rect x="60" y="326" width="1300" height="38" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.6"/>
+<text x="710.0" y="348.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Cross-Cutting Middleware: CORS Policy  |  Request/Error Handlers  |  @admin_required JWT Auth Guard  |  Input Validators &amp; Sanitizers</text>
+<rect x="60" y="382" width="410" height="105" rx="8" fill="#FFFFFF" stroke="#1E6091" stroke-width="1.6"/>
+<text x="265.0" y="423.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Support, Community &amp; Public Blueprints</text>
+<text x="265.0" y="438.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">counseling_bp, donation_bp, volunteer_bp,</text>
+<text x="265.0" y="453.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">contact_bp, newsletter_bp, community_bp, public_bp</text>
+<rect x="500" y="382" width="405" height="105" rx="8" fill="#FFFFFF" stroke="#0F3D5E" stroke-width="1.6"/>
+<text x="702.5" y="423.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">AI &amp; Operations Blueprints</text>
+<text x="702.5" y="438.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">ai_bp (/chat, /suggestions, /rag-search, /enquire),</text>
+<text x="702.5" y="453.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">admin_bp (/login, /stats, /enquiries, /export CSV)</text>
+<rect x="935" y="382" width="425" height="105" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+<text x="1147.5" y="423.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Domain Services Layer</text>
+<text x="1147.5" y="438.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">email_service (SMTP + Dev Simulation Fallback),</text>
+<text x="1147.5" y="453.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">payment_service (Razorpay Optional), receipt_generator (80G HTML)</text>
+<rect x="35" y="550" width="860" height="175" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+<text x="235" y="574.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F766E" text-anchor="middle">TIER 3 — AI ORCHESTRATION SUBSYSTEM (backend/app/ai/)</text>
+<rect x="55" y="592" width="200" height="108" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+<text x="155.0" y="635.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">KarunamAIEngine</text>
+<text x="155.0" y="649.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Session Persistence,</text>
+<text x="155.0" y="664.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Last-5 History &amp; Safety Rules</text>
+<rect x="275" y="592" width="190" height="108" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+<text x="370.0" y="635.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">RAG Knowledge</text>
+<text x="370.0" y="649.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">rag_knowledge.py</text>
+<text x="370.0" y="664.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Top-3 Verified Chunks</text>
+<rect x="485" y="592" width="190" height="108" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+<text x="580.0" y="635.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Tool Registry (tools.py)</text>
+<text x="580.0" y="649.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">11 Approved Tools</text>
+<text x="580.0" y="664.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">(80G, Enquiry, Nav, etc.)</text>
+<rect x="695" y="592" width="180" height="108" rx="8" fill="#FFFFFF" stroke="#1E6091" stroke-width="1.6"/>
+<text x="785.0" y="635.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">GeminiProvider</text>
+<text x="785.0" y="649.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Model Selection &amp;</text>
+<text x="785.0" y="664.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Fallback Chain</text>
+<rect x="920" y="550" width="465" height="175" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+<text x="1090" y="574.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B45309" text-anchor="middle">TIER 4A — DATA PERSISTENCE</text>
+<rect x="945" y="595" width="415" height="105" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+<text x="1152.5" y="636.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">SQLAlchemy ORM + SQLite (instance/karunam.db)</text>
+<text x="1152.5" y="651.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">14 Youth-Support Entities (CounselingBooking, DonationReceipt,</text>
+<text x="1152.5" y="665.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">CommunityMember, AIEnquiry, AIChatSession, AIChatMessage, etc.)</text>
+<rect x="35" y="765" width="1350" height="165" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.8"/>
+<text x="220" y="789.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#991B1B" text-anchor="middle">TIER 4B — EXTERNAL CLOUD SERVICES &amp; CRISIS REFERRALS</text>
+<rect x="60" y="810" width="305" height="95" rx="8" fill="#FFFFFF" stroke="#1E6091" stroke-width="1.6"/>
+<text x="212.5" y="846.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Google Gemini API</text>
+<text x="212.5" y="861.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">generativelanguage.googleapis.com</text>
+<text x="212.5" y="876.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">(Primary LLM Inference)</text>
+<rect x="395" y="810" width="305" height="95" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="547.5" y="846.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">SMTP Email Server (Optional)</text>
+<text x="547.5" y="861.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">TLS/STARTTLS Outreach</text>
+<text x="547.5" y="876.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">(Simulates in Log if Unconfigured)</text>
+<rect x="730" y="810" width="305" height="95" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="882.5" y="846.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Razorpay Gateway (Optional)</text>
+<text x="882.5" y="861.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Orders API &amp; HMAC Verify</text>
+<text x="882.5" y="876.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">(Only Active When Keys Present)</text>
+<rect x="1065" y="810" width="295" height="95" rx="8" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="1212.5" y="846.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">National Crisis Helplines</text>
+<text x="1212.5" y="861.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Tele-MANAS 14416, KIRAN,</text>
+<text x="1212.5" y="876.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Emergency 112 (Read-only Links)</text>
+<line x1="710" y1="238" x2="710" y2="285" stroke="#0F3D5E" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="742.38" y="252.25" width="145.24" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="815" y="264.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F3D5E" text-anchor="middle">HTTPS / JSON REST Calls</text>
+<line x1="620" y1="487" x2="620" y2="550" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="632.96" y="516.25" width="104.08000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="685" y="528.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">AI Orchestration</text>
+<line x1="1150" y1="487" x2="1150" y2="550" stroke="#B45309" stroke-width="1.8" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="1172.66" y="516.25" width="74.68" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="1210" y="528.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">ORM Queries</text>
+<line x1="895" y1="650" x2="945" y2="650" stroke="#B45309" stroke-width="1.6" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<polyline points="785,700 785,745 212,745 212,810" fill="none" stroke="#1E6091" stroke-width="1.6" marker-end="url(#arrow_blue)" marker-start="url(#arrow_blue)"/>
+<polyline points="980,487 980,525 904,525 904,742 547,742 547,810" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<polyline points="1310,487 1310,525 912,525 912,750 882,750 882,810" fill="none" stroke="#B45309" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+</svg>

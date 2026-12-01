@@ -1,6 +1,7 @@
 import sys
 import unittest
 from pathlib import Path
+import io
 
 # Add backend directory to path
 backend_dir = Path(__file__).resolve().parent.parent
@@ -163,6 +164,93 @@ class KarunamApiTestCase(unittest.TestCase):
         self.assertEqual(export_res.status_code, 200)
         self.assertIn(b"Receipt No", export_res.data)
         self.assertIn(b"Dr. Vikram Malhotra", export_res.data)
+
+    def test_09_assistance_food_document_crisis_workflows(self):
+        login_res = self.client.post('/api/admin/login', json={
+            'username': 'admin',
+            'password': 'change-me-now'
+        })
+        self.assertEqual(login_res.status_code, 200)
+        token = login_res.get_json()['token']
+        headers = {'Authorization': f"Bearer {token}"}
+
+        request_res = self.client.post('/api/assistance-requests', json={
+            'name': 'Test Beneficiary',
+            'email': 'beneficiary@example.com',
+            'phone': '9000000000',
+            'category': 'Food assistance',
+            'description': 'A family needs emergency food support for the next week.',
+            'city': 'Kanpur',
+            'area': 'Civil Lines',
+            'urgency': 'high',
+            'latitude': 26.4499,
+            'longitude': 80.3319,
+        })
+        self.assertEqual(request_res.status_code, 201)
+        request_data = request_res.get_json()['request']
+        self.assertEqual(request_data['status'], 'Submitted')
+        self.assertIn('history', request_data)
+
+        track_res = self.client.get(
+            f"/api/assistance-requests/track?ref={request_data['requestRef']}"
+        )
+        self.assertEqual(track_res.status_code, 200)
+
+        status_res = self.client.patch(
+            f"/api/assistance-requests/{request_data['id']}/status",
+            json={'status': 'Approved', 'notes': 'Verified through a phone call.'},
+            headers=headers,
+        )
+        self.assertEqual(status_res.status_code, 200)
+        self.assertEqual(status_res.get_json()['request']['status'], 'Approved')
+
+        donation_res = self.client.post('/api/food/donations', json={
+            'donorName': 'Community Kitchen',
+            'contact': 'kitchen@example.com',
+            'foodCategory': 'Cooked meals',
+            'quantity': 100,
+            'unit': 'packs',
+            'pickupLocation': 'Kanpur',
+            'latitude': 26.45,
+            'longitude': 80.33,
+            'safeUseUntil': '2027-01-01T12:00:00Z',
+        }, headers=headers)
+        self.assertEqual(donation_res.status_code, 201)
+
+        demand_res = self.client.post('/api/food/demands', json={
+            'centreName': 'Civil Lines Centre',
+            'requiredQuantity': 50,
+            'unit': 'packs',
+            'beneficiaryCount': 40,
+            'location': 'Civil Lines',
+            'latitude': 26.449,
+            'longitude': 80.332,
+            'priority': 'high',
+        }, headers=headers)
+        self.assertEqual(demand_res.status_code, 201)
+
+        suggestions_res = self.client.get('/api/food/allocations/suggest', headers=headers)
+        self.assertEqual(suggestions_res.status_code, 200)
+        self.assertGreaterEqual(len(suggestions_res.get_json()['suggestions']), 1)
+
+        document_res = self.client.post(
+            '/api/documents',
+            data={
+                'applicantName': 'Test Beneficiary',
+                'documentCategory': 'Income Certificate',
+                'requestId': str(request_data['id']),
+                'file': (io.BytesIO(b'%PDF-1.4\nTest document'), 'income.pdf'),
+            },
+            content_type='multipart/form-data',
+            headers=headers,
+        )
+        self.assertEqual(document_res.status_code, 201)
+        document = document_res.get_json()['document']
+        self.assertIn(document['verificationStatus'], ('Pending Review', 'Potential Duplicate'))
+
+        map_res = self.client.get('/api/impact-map', headers=headers)
+        self.assertEqual(map_res.status_code, 200)
+        self.assertIn('assistanceRequests', map_res.get_json()['map'])
 
 if __name__ == '__main__':
     unittest.main()

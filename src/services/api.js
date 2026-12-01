@@ -9,10 +9,13 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL
 
 async function request(endpoint, options = {}) {
   const url = `${API_BASE}${endpoint}`;
-  const defaultHeaders = {
-    'Content-Type': 'application/json',
-    Accept: 'application/json',
-  };
+  const isMultipart = typeof FormData !== 'undefined' && options.body instanceof FormData;
+  const defaultHeaders = isMultipart
+    ? { Accept: 'application/json' }
+    : {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      };
 
   try {
     const res = await fetch(url, {
@@ -317,6 +320,283 @@ export const apiService = {
 
   async getAdminSubscribers(token) {
     return await request('/admin/subscribers', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+
+  // ==========================================
+  // Social Assistance, Food, Documents & Crisis
+  // ==========================================
+  async submitAssistanceRequest(data) {
+    return await request('/assistance-requests', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+
+  async trackAssistanceRequest(requestRef) {
+    return await request(`/assistance-requests/track?ref=${encodeURIComponent(requestRef)}`);
+  },
+
+  async getAssistanceRequests(token, params = {}) {
+    const query = new URLSearchParams(params).toString();
+    return await request(`/assistance-requests${query ? `?${query}` : ''}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+
+  async updateAssistanceStatus(token, requestId, data) {
+    return await request(`/assistance-requests/${requestId}/status`, {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+  },
+
+  async getVolunteerRecommendations(token, requestId) {
+    return await request(`/assistance-requests/${requestId}/volunteers`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+
+  async assignVolunteer(token, requestId, data) {
+    return await request(`/assistance-requests/${requestId}/assign`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+  },
+
+  async getFoodDonations(token) {
+    return await request('/food/donations', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+
+  async getFoodDemands(token) {
+    return await request('/food/demands', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+
+  async registerFoodDonation(token, data) {
+    return await request('/food/donations', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+  },
+
+  async registerFoodDemand(token, data) {
+    return await request('/food/demands', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+  },
+
+  async getFoodAllocationSuggestions(token) {
+    return await request('/food/allocations/suggest', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+
+  async createFoodAllocation(token, data) {
+    return await request('/food/allocations', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+  },
+
+  async uploadDocument(token, formData) {
+    return await request('/documents', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: formData,
+      // request() adds application/json automatically; remove it for multipart uploads.
+    });
+  },
+
+  async getDocuments(token) {
+    return await request('/documents', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+
+  async reviewDocument(token, documentId, data) {
+    return await request(`/documents/${documentId}/review`, {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+  },
+
+  async detectCrises(token) {
+    return await request('/crisis-alerts/detect', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+
+  async getCrisisAlerts(token) {
+    return await request('/crisis-alerts', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+
+  async reviewCrisisAlert(token, alertId, data) {
+    return await request(`/crisis-alerts/${alertId}/review`, {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+  },
+
+  async getImpactMap(token) {
+    return await request('/impact-map', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+  async getImpactAnalytics(token) {
+    return await request('/admin/impact-analytics', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+  async submitAssistanceFeedback(requestId, data) {
+    return await request(`/assistance-requests/${requestId}/feedback`, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+  async confirmAssistanceDelivery(requestId, data) {
+    return await request(`/assistance-requests/${requestId}/delivery-confirmation`, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+  async respondVolunteerAssignment(assignmentId, data) {
+    return await request(`/volunteer-assignments/${assignmentId}/response`, {
+      method: 'PATCH',
+      body: JSON.stringify(data),
+    });
+  },
+  async updateFoodAllocationTracking(token, allocationId, data) {
+    return await request(`/food/allocations/${allocationId}/tracking`, {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+  },
+  async createCrisisResponse(token, data) {
+    return await request('/crisis-responses', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+  },
+  async getCrisisResponses(token) {
+    return await request('/crisis-responses', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+  async updateCrisisResponse(token, operationId, data) {
+    return await request(`/crisis-responses/${operationId}`, {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+  },
+
+  // ==========================================
+  // User Account Authentication (Karunam ID)
+  // ==========================================
+  async authRegister(data) {
+    return await request('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+  async authLogin(data) {
+    return await request('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+  async authMe(token) {
+    return await request('/auth/me', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+  async authLogout(token) {
+    return await request('/auth/logout', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+  async requestPasswordReset(email) {
+    return await request('/auth/password-reset/request', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    });
+  },
+  async confirmPasswordReset(token, password) {
+    return await request('/auth/password-reset/reset', {
+      method: 'POST',
+      body: JSON.stringify({ token, password, confirmPassword: password }),
+    });
+  },
+
+  // ==========================================
+  // Protected AI Solutions Endpoints
+  // ==========================================
+  async getAiSolutionsOverview(token) {
+    return await request('/ai-solutions/overview', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+  async getAiSolutionsAssistance(token) {
+    return await request('/ai-solutions/assistance', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+  async submitAiSolutionsAssistance(token, data) {
+    return await request('/ai-solutions/assistance', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+  },
+  async getAiSolutionsVolunteering(token, params = {}) {
+    const query = new URLSearchParams(params).toString();
+    return await request(`/ai-solutions/volunteering${query ? `?${query}` : ''}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+  async getAiSolutionsCrisis(token) {
+    return await request('/ai-solutions/crisis', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+  async getAiSolutionsDocuments(token) {
+    return await request('/ai-solutions/documents', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+  async uploadAiSolutionsDocument(token, formData) {
+    return await request('/ai-solutions/documents', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: formData,
+    });
+  },
+  async getAiSolutionsFood(token) {
+    return await request('/ai-solutions/food', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+  async getAiSolutionsAnalytics(token) {
+    return await request('/ai-solutions/analytics', {
       headers: { Authorization: `Bearer ${token}` },
     });
   },

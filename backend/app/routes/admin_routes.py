@@ -18,7 +18,14 @@ from app.models.models import (
     AIEnquiry,
     CommunityMember,
     AIChatSession,
-    AIChatMessage
+    AIChatMessage,
+    AssistanceRequest,
+    VolunteerAssignment,
+    FoodDonation,
+    FoodDemand,
+    FoodAllocation,
+    DocumentUpload,
+    CrisisAlert
 )
 
 admin_bp = Blueprint('admin', __name__)
@@ -117,6 +124,28 @@ def get_dashboard_stats():
     total_enquiries = AIEnquiry.query.count()
     unread_enquiries = AIEnquiry.query.filter_by(status='new').count()
 
+    assistance_total = AssistanceRequest.query.count()
+    assistance_pending = AssistanceRequest.query.filter(
+        AssistanceRequest.status.in_(['Submitted', 'Under Review', 'Additional Information Required'])
+    ).count()
+    assistance_delivered = AssistanceRequest.query.filter(
+        AssistanceRequest.status.in_(['Assistance Delivered', 'Closed'])
+    ).count()
+    active_assignments = VolunteerAssignment.query.filter(
+        VolunteerAssignment.status.in_(['Assigned', 'Accepted', 'In Progress'])
+    ).count()
+    food_available = db.session.query(db.func.sum(FoodDonation.quantity)).filter(
+        FoodDonation.status == 'Available'
+    ).scalar() or 0
+    food_demand_open = FoodDemand.query.filter_by(status='Open').count()
+    pending_documents = DocumentUpload.query.filter(
+        DocumentUpload.verification_status.in_(['Pending Review', 'Requires Manual Verification'])
+    ).count()
+    active_crises = CrisisAlert.query.filter(
+        CrisisAlert.status.in_(['Detected', 'Confirmed']),
+        CrisisAlert.dismissed.is_(False),
+    ).count()
+
     return jsonify({
         'success': True,
         'stats': {
@@ -126,7 +155,16 @@ def get_dashboard_stats():
             'donations': {'count': total_donations_count, 'totalRaised': total_amount_raised},
             'subscribers': {'total': total_subscribers},
             'communityMembers': {'total': total_members},
-            'aiEnquiries': {'total': total_enquiries, 'unread': unread_enquiries}
+            'aiEnquiries': {'total': total_enquiries, 'unread': unread_enquiries},
+            'assistance': {
+                'total': assistance_total,
+                'pending': assistance_pending,
+                'delivered': assistance_delivered,
+            },
+            'volunteerAssignments': {'active': active_assignments},
+            'food': {'availableQuantity': food_available, 'openDemands': food_demand_open},
+            'documents': {'pendingReview': pending_documents},
+            'crises': {'active': active_crises},
         }
     })
 
@@ -374,6 +412,68 @@ def list_community_members():
     return jsonify({
         'success': True,
         'members': [m.to_dict(include_history=True) for m in members]
+    })
+
+
+@admin_bp.route('/admin/impact-analytics', methods=['GET'])
+@admin_required
+def get_impact_analytics():
+    now = datetime.now(timezone.utc)
+    twelve_months = {}
+    for offset in range(11, -1, -1):
+        month = (now.replace(day=1) - timedelta(days=32 * offset)).replace(day=1)
+        twelve_months[f"{month.year}-{month.month:02d}"] = {'assistance': 0, 'donations': 0.0, 'volunteers': 0}
+    for item in AssistanceRequest.query.all():
+        if item.created_at:
+            key = f"{item.created_at.year}-{item.created_at.month:02d}"
+            if key in twelve_months:
+                twelve_months[key]['assistance'] += 1
+    for item in DonationReceipt.query.filter_by(payment_status='completed').all():
+        if item.created_at:
+            key = f"{item.created_at.year}-{item.created_at.month:02d}"
+            if key in twelve_months:
+                twelve_months[key]['donations'] += float(item.amount or 0)
+    for item in VolunteerApplication.query.all():
+        if item.created_at:
+            key = f"{item.created_at.year}-{item.created_at.month:02d}"
+            if key in twelve_months:
+                twelve_months[key]['volunteers'] += 1
+    category_counts = {}
+    for item in AssistanceRequest.query.all():
+        category_counts[item.category] = category_counts.get(item.category, 0) + 1
+    total_donations = sum(float(item.amount or 0) for item in DonationReceipt.query.filter_by(payment_status='completed').all())
+    delivered = AssistanceRequest.query.filter(
+        AssistanceRequest.status.in_(['Assistance Delivered', 'Closed'])
+    ).count()
+    approved = AssistanceRequest.query.filter(
+        AssistanceRequest.status.in_(['Approved', 'Volunteer Assigned', 'Assistance In Progress', 'Assistance Delivered', 'Closed'])
+    ).count()
+    food_allocated = db.session.query(db.func.sum(FoodAllocation.quantity)).filter(
+        FoodAllocation.status.in_(['Collected', 'In Transit', 'Delivered'])
+    ).scalar() or 0
+    return jsonify({
+        'success': True,
+        'analytics': {
+            'monthly': [{'month': key, **value} for key, value in twelve_months.items()],
+            'categories': category_counts,
+            'totals': {
+                'beneficiaries': CommunityMember.query.count(),
+                'peopleAssisted': delivered,
+                'pendingRequests': AssistanceRequest.query.filter(
+                    AssistanceRequest.status.in_(['Submitted', 'Under Review', 'Additional Information Required'])
+                ).count(),
+                'approvedRequests': approved,
+                'activeVolunteers': VolunteerApplication.query.filter(
+                    VolunteerApplication.status.in_(['approved', 'approved', 'active'])
+                ).count(),
+                'donationsReceived': total_donations,
+                'foodDistributed': int(food_allocated),
+                'activeCampaigns': Campaign.query.filter_by(is_active=True).count(),
+                'ongoingCrises': CrisisAlert.query.filter(
+                    CrisisAlert.status.in_(['Detected', 'Confirmed', 'Response Active'])
+                ).count(),
+            },
+        }
     })
 
 

@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> ChoiceUrgent : POST /api/counseling/book
+    state ChoiceUrgent <<choice>>
+    ChoiceUrgent --> pending : urgent_help_needed == false
+    ChoiceUrgent --> urgent : urgent_help_needed == true
+    pending --> urgent : Admin PATCH (escalation)
+    pending --> assigned_Proposed : Admin assigns counselor [Proposed]
+    urgent --> assigned_Proposed : Priority <=2h triage [Proposed]
+    assigned_Proposed --> in_progress_Proposed : Session started [Proposed]
+    in_progress_Proposed --> completed_Proposed : Session concluded [Proposed]
+    pending --> cancelled_Proposed : Request cancelled [Proposed]
+    assigned_Proposed --> cancelled_Proposed : Request cancelled [Proposed]
+    completed_Proposed --> [*]
+    cancelled_Proposed --> [*]

@@ -1,0 +1,20 @@
+flowchart TD
+    Start((Start)) --> OpenModal["Open CounselingModal"]
+    OpenModal --> TabChoice{"Selected Tab?"}
+    TabChoice -->|"Box Breathing"| Breathe["Run 4-4-4-4 Breathing Timer"] --> End1((End))
+    TabChoice -->|"Helplines"| Helplines["View Tele-MANAS 14416 / Emergency 112"] --> End1
+    TabChoice -->|"Book Session"| FillForm["Enter Name/Alias, Phone, Optional Email, Concern & Urgent Flag"]
+    FillForm --> PostAPI["POST /api/counseling/book"]
+    PostAPI --> Validate{"Valid name, phone
+& optional email?"}
+    Validate -->|"No"| Return400["Return HTTP 400 Error"] --> ShowToast["Display Error Toast"] --> FillForm
+    Validate -->|"Yes"| GenRef["Generate CARE-YYMMDD-XXXX
+Set status = 'urgent' or 'pending'"]
+    GenRef --> SaveDB["Insert & Commit CounselingBooking"]
+    SaveDB --> ForkStart["Fork"]
+    ForkStart --> EmailNotif["send_counseling_notification()
+(SMTP or Dev Log Simulation)"]
+    ForkStart --> BuildResp["Build 201 JSON (bookingRef, isUrgent)"]
+    EmailNotif --> JoinBar["Join"]
+    BuildResp --> JoinBar
+    JoinBar --> ShowConf["Display Booking Confirmation & CARE Ref"] --> End2((End))

@@ -1,0 +1,16 @@
+flowchart TD
+    Start((Start)) --> Login["Enter Username & Password in AdminPage"]
+    Login --> AuthAPI["POST /api/admin/login"]
+    AuthAPI --> ValidCred{"AdminUser valid
+& is_active?"}
+    ValidCred -->|"No"| Err401["Return HTTP 401"] --> Retry["Display Login Error"] --> Login
+    ValidCred -->|"Yes"| IssueJWT["Issue JWT Token & Update last_login"]
+    IssueJWT --> LoadDash["Fetch Stats, AI Analytics, Enquiries & Members"]
+    LoadDash --> FilterEnq["Filter AIEnquiries (category, status, urgency)"]
+    FilterEnq --> SelectEnq["Select Enquiry, Assign Admin, Notes & Reply"]
+    SelectEnq --> PatchEnq["PATCH /api/admin/enquiries/<id>"]
+    PatchEnq --> SaveEnq["Update Status & resolved_at (if resolved)"]
+    SaveEnq --> MoreWork{"Additional API
+Operations?"}
+    MoreWork -->|"Export CSV"| ExportCSV["GET /api/admin/export/<resource_type>"]
+    MoreWork -->|"Done"| End((End))

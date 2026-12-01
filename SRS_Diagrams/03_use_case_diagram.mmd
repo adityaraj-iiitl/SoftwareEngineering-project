@@ -1,0 +1,35 @@
+flowchart LR
+    subgraph System["Karunam Youth Emotional Support Platform"]
+        UC1(("Browse Programs & Impact"))
+        UC2(("Use Box Breathing Timer"))
+        UC3(("View Crisis Helplines"))
+        UC4(("Submit Contact Message"))
+        UC5(("Subscribe / Unsubscribe Newsletter"))
+        UC6(("Book Confidential Counseling"))
+        UC7(("Flag Urgent Support (2-Hr SLA)"))
+        UC8(("Send Automated Notification"))
+        UC9(("Chat with Karunam AI"))
+        UC10(("Retrieve Curated RAG Context"))
+        UC11(("Recognize Community Member"))
+        UC12(("Execute AI Tools / Navigation"))
+        UC13(("Submit AI Support Enquiry"))
+        UC14(("Register / Update Community Profile"))
+        UC15(("Register for Community Event"))
+        UC16(("Apply as Volunteer"))
+        UC17(("Donate & Generate 80G Receipt"))
+        UC18(("Verify Payment via Razorpay"))
+        UC19(("Verify Public 80G Receipt"))
+        UC20(("Admin JWT Login"))
+        UC21(("Manage Contacts, Volunteers & Counseling"))
+        UC22(("Manage AI Enquiries & Analytics"))
+        UC23(("Update Campaigns & Impact Metrics"))
+        UC24(("Export Operational CSV"))
+    end
+    UC6 -.->|"<<extend>>"| UC7
+    UC6 -.->|"<<include>>"| UC8
+    UC9 -.->|"<<include>>"| UC10
+    UC9 -.->|"<<extend>>"| UC11
+    UC9 -.->|"<<extend>>"| UC12
+    UC9 -.->|"<<extend>>"| UC13
+    UC17 -.->|"<<extend>>"| UC18
+    UC21 -.->|"<<extend>>"| UC24

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="920" viewBox="0 0 1280 920">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+<marker id="arrow_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E6091"/></marker>
+<marker id="arrow_red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/></marker>
+<marker id="arrow_muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/></marker>
+<marker id="open_arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="#334155" stroke-width="1.6"/></marker>
+<marker id="inherit" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 1 1 L 12 7 L 1 13 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/></marker>
+<marker id="diamond_fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="10" orient="auto"><path d="M 1 6 L 8 1 L 15 6 L 8 11 z" fill="#334155"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="920" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1280" height="46" fill="#0F3D5E"/>
+<text x="24" y="29" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">06. UML Activity Diagram C — Administrator Enquiry &amp; Operations Workflow</text>
+<rect x="30" y="66" width="390" height="825" rx="0" fill="#F1F5F9" stroke="#0F3D5E" stroke-width="1.6"/>
+<rect x="30" y="66" width="390" height="34" rx="0" fill="#0F3D5E" stroke="#0F3D5E" stroke-width="1.6"/>
+<text x="225.0" y="87.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Administrator (AdminPage React UI)</text>
+<rect x="420" y="66" width="450" height="825" rx="0" fill="#FFFFFF" stroke="#0F3D5E" stroke-width="1.6"/>
+<rect x="420" y="66" width="450" height="34" rx="0" fill="#0F3D5E" stroke="#0F3D5E" stroke-width="1.6"/>
+<text x="645.0" y="87.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Flask Admin API (@admin_required)</text>
+<rect x="870" y="66" width="380" height="825" rx="0" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+<rect x="870" y="66" width="380" height="34" rx="0" fill="#0F766E" stroke="#0F766E" stroke-width="1.6"/>
+<text x="1060.0" y="87.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">SQLite DB &amp; CSV Export Engine</text>
+<circle cx="225" cy="122" r="10" fill="#0F172A"/>
+<rect x="95" y="148" width="260" height="48" rx="14" fill="#FFFFFF" stroke="#0F3D5E" stroke-width="1.6"/>
+<text x="225.0" y="168.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Submit Admin Credentials</text>
+<text x="225.0" y="183.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">(POST /api/admin/login)</text>
+<line x1="225" y1="132" x2="225" y2="148" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="495" y="145" width="300" height="52" rx="14" fill="#F8FAFC" stroke="#0F3D5E" stroke-width="1.6"/>
+<text x="645.0" y="167.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Verify AdminUser.check_password()</text>
+<text x="645.0" y="182.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">&amp; Confirm is_active == True</text>
+<line x1="355" y1="172" x2="495" y2="172" stroke="#0F3D5E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polygon points="645,221.0 730.0,248 645,275.0 560.0,248" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<text x="645" y="245.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Credentials</text>
+<text x="645" y="258.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Valid?</text>
+<line x1="645" y1="197" x2="645" y2="221" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="95" y="225" width="260" height="46" rx="14" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.6"/>
+<text x="225.0" y="244.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Show 401 Invalid Credentials</text>
+<text x="225.0" y="259.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">&amp; Prompt Re-entry</text>
+<line x1="560" y1="248" x2="355" y2="248" stroke="#991B1B" stroke-width="1.5" marker-end="url(#arrow_red)"/>
+<rect x="433.24" y="226.25" width="33.52" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="450" y="238.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991B1B" text-anchor="middle">[No]</text>
+<polyline points="95,248 55,248 55,172 95,172" fill="none" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow_red)"/>
+<rect x="495" y="325" width="300" height="54" rx="14" fill="#F8FAFC" stroke="#0F3D5E" stroke-width="1.6"/>
+<text x="645.0" y="348.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Generate Signed JWT (24h)</text>
+<text x="645.0" y="363.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">&amp; Update AdminUser.last_login</text>
+<line x1="645" y1="275" x2="645" y2="325" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="650.3" y="291.25" width="39.400000000000006" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="670" y="303.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">[Yes]</text>
+<rect x="915" y="325" width="290" height="54" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+<text x="1060.0" y="348.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Persist last_login &amp; Query Stats,</text>
+<text x="1060.0" y="363.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">AI Analytics, Enquiries, Members</text>
+<line x1="795" y1="352" x2="915" y2="352" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="85" y="410" width="280" height="58" rx="14" fill="#FFFFFF" stroke="#0F3D5E" stroke-width="1.6"/>
+<text x="225.0" y="435.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Review Dashboard Charts &amp;</text>
+<text x="225.0" y="450.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Filter Enquiries (category, status, urgency)</text>
+<polyline points="1060,379 1060,439 365,439" fill="none" stroke="#0F3D5E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="85" y="505" width="280" height="62" rx="14" fill="#FFFFFF" stroke="#0F3D5E" stroke-width="1.6"/>
+<text x="225.0" y="525.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Select Enquiry, Assign Owner,</text>
+<text x="225.0" y="539.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Draft Notes / Reply &amp; New Status</text>
+<text x="225.0" y="554.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">(PATCH /api/admin/enquiries/&lt;id&gt;)</text>
+<line x1="225" y1="468" x2="225" y2="505" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="495" y="508" width="300" height="56" rx="14" fill="#F8FAFC" stroke="#0F3D5E" stroke-width="1.6"/>
+<text x="645.0" y="532.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Validate JWT &amp; Apply Updates</text>
+<text x="645.0" y="547.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">(status, assigned_admin, admin_reply)</text>
+<line x1="365" y1="536" x2="495" y2="536" stroke="#0F3D5E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="915" y="508" width="290" height="56" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+<text x="1060.0" y="532.4" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Commit AIEnquiry Record &amp;</text>
+<text x="1060.0" y="546.9" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Set resolved_at when status=&#x27;resolved&#x27;</text>
+<line x1="795" y1="536" x2="915" y2="536" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polygon points="645,607.0 742.5,635 645,663.0 547.5,635" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<text x="645" y="632.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Additional Admin</text>
+<text x="645" y="645.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Action?</text>
+<polyline points="1060,564 1060,635 742,635" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="905" y="705" width="310" height="66" rx="14" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<text x="1060.0" y="727.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">API-Only / Export Operations:</text>
+<text x="1060.0" y="741.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">GET /admin/export/&lt;type&gt; (CSV)</text>
+<text x="1060.0" y="756.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">PATCH counseling/volunteers | PUT metrics</text>
+<polyline points="645,663 645,738 905,738" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="710.02" y="716.25" width="109.96000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="765" y="728.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">[Export / Update]</text>
+<rect x="105" y="710" width="240" height="50" rx="14" fill="#FFFFFF" stroke="#0F3D5E" stroke-width="1.6"/>
+<text x="225.0" y="731.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Refresh Enquiry List / Logout</text>
+<text x="225.0" y="746.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">(Clear Local Admin JWT)</text>
+<polyline points="547,635 225,635 225,710" fill="none" stroke="#0F3D5E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="355.6" y="611.25" width="68.80000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="390" y="623.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F3D5E" text-anchor="middle">[Complete]</text>
+<polyline points="1060,771 1060,800 290,800 290,760" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+<circle cx="225" cy="832" r="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+<circle cx="225" cy="832" r="7" fill="#0F172A"/>
+<line x1="225" y1="760" x2="225" y2="820" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>

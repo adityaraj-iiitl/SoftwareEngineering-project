@@ -1,4 +1,6 @@
 import logging
+from pathlib import Path
+import sqlite3
 from flask import Flask, jsonify
 from app.config import Config
 from app.extensions import db, cors
@@ -35,6 +37,9 @@ def create_app(config_class=Config):
     from app.routes.ai_routes import ai_bp
     from app.routes.community_routes import community_bp
     from app.routes.mentor_routes import mentor_bp
+    from app.routes.assistance_routes import assistance_bp
+    from app.routes.auth_routes import auth_bp
+    from app.routes.ai_solutions_routes import ai_solutions_bp
 
     app.register_blueprint(contact_bp, url_prefix='/api')
     app.register_blueprint(volunteer_bp, url_prefix='/api')
@@ -47,6 +52,9 @@ def create_app(config_class=Config):
     app.register_blueprint(ai_bp, url_prefix='/api')
     app.register_blueprint(community_bp, url_prefix='/api')
     app.register_blueprint(mentor_bp, url_prefix='/api')
+    app.register_blueprint(assistance_bp, url_prefix='/api')
+    app.register_blueprint(auth_bp, url_prefix='/api')
+    app.register_blueprint(ai_solutions_bp, url_prefix='/api')
 
     # Root route
     @app.route('/')
@@ -76,6 +84,45 @@ def create_app(config_class=Config):
     # Auto create tables and seed default data on startup
     with app.app_context():
         db.create_all()
+        database_url = app.config['SQLALCHEMY_DATABASE_URI']
+        if database_url.startswith('sqlite:///'):
+            try:
+                def ensure_columns(table, columns):
+                    existing = {row[1] for row in db.session.execute(
+                        db.text(f"PRAGMA table_info({table})")
+                    ).fetchall()}
+                    for column, definition in columns.items():
+                        if column not in existing:
+                            db.session.execute(db.text(
+                                f"ALTER TABLE {table} ADD COLUMN {column} {definition}"
+                            ))
+
+                ensure_columns('volunteer_applications', {
+                        'skills_json': "TEXT DEFAULT '[]'",
+                        'latitude': 'FLOAT',
+                        'longitude': 'FLOAT',
+                        'experience_years': 'INTEGER DEFAULT 0',
+                        'workload_limit': 'INTEGER DEFAULT 5',
+                })
+                ensure_columns('assistance_requests', {
+                        'feedback_rating': 'INTEGER',
+                        'feedback_comment': 'TEXT',
+                        'delivered_at': 'DATETIME',
+                        'delivered_confirmed': 'BOOLEAN DEFAULT 0',
+                })
+                ensure_columns('food_allocations', {
+                        'volunteer_application_id': 'INTEGER',
+                        'collected_at': 'DATETIME',
+                        'delivered_at': 'DATETIME',
+                        'delivery_notes': 'TEXT',
+                })
+                ensure_columns('users', {
+                        'tokens_valid_after': 'DATETIME',
+                })
+                db.session.commit()
+            except Exception as migration_error:
+                db.session.rollback()
+                app.logger.warning(f"SQLite schema upgrade notice: {migration_error}")
         try:
             from app.utils.seed_data import seed_database
             seed_database()

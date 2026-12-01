@@ -106,7 +106,7 @@ export default function TransparencySection({ onOpenDonate }) {
 
         <button
           onClick={onOpenDonate}
-          className="px-6 py-3.5 rounded-2xl bg-white text-indigo-950 font-bold text-xs hover:bg-indigo-50 shadow-lg cursor-pointer shrink-0 transition-all"
+          className="px-6 py-3.5 rounded-xl bg-[#E87532] text-[#080909] font-bold text-xs hover:bg-[#F2A15C] shadow-lg cursor-pointer shrink-0 transition-all"
         >
           Support Our Transparent Work
         </button>

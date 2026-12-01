@@ -1,0 +1,32 @@
+sequenceDiagram
+    actor V as Youth Visitor
+    participant FE as CounselingModal (React)
+    participant API as Counseling API (/api/counseling/book)
+    participant DB as SQLAlchemy / SQLite DB
+    participant EM as Email Service (SMTP)
+
+    V->>FE: Fill confidential booking form & submit
+    FE->>API: POST /api/counseling/book (JSON)
+    API->>API: Sanitize & validate name, phone, optional email
+    alt Validation Fails
+        API-->>FE: 400 Bad Request {success: false, message}
+        FE-->>V: Display error toast
+    else Validation Succeeds
+        API->>API: Generate booking_ref (CARE-YYMMDD-XXXX) & set status ('urgent'/'pending')
+        API->>DB: INSERT CounselingBooking & COMMIT
+        alt Database Commit Failure
+            DB-->>API: Exception -> rollback()
+            API-->>FE: 500 Internal Server Error
+            FE-->>V: Show helpline fallback notice
+        else Database Commit Succeeds
+            DB-->>API: Committed row
+            API->>EM: send_counseling_notification(booking)
+            alt SMTP Enabled & Configured
+                EM-->>API: True (Team alert + optional user confirmation sent)
+            else Disabled / Missing Credentials / SMTP Error
+                EM-->>API: False (Logged in dev simulation / error swallowed safely)
+            end
+            API-->>FE: 201 Created {success: true, bookingRef, isUrgent}
+            FE-->>V: Display confirmation screen & CARE reference
+        end
+    end

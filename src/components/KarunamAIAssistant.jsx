@@ -217,9 +217,9 @@ export default function KarunamAIAssistant({
       }`}
     >
       {/* Header */}
-      <div className="bg-gradient-to-r from-indigo-900 via-indigo-950 to-purple-950 text-white px-5 py-3.5 flex items-center justify-between shadow-md">
+      <div className="bg-[#111313] border-b border-[#E87532]/30 text-white px-5 py-3.5 flex items-center justify-between shadow-md">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-400 to-rose-500 flex items-center justify-center shadow-md shadow-amber-500/20">
+          <div className="w-10 h-10 rounded-2xl bg-[#E87532] text-[#080909] flex items-center justify-center shadow-md shadow-[#E87532]/20">
             <Sparkles className="w-5 h-5 text-white animate-pulse" />
           </div>
           <div>
@@ -307,7 +307,7 @@ export default function KarunamAIAssistant({
             <div 
               className={`max-w-[88%] rounded-2xl px-4 py-3 shadow-xs ${
                 msg.sender === 'user'
-                  ? 'bg-gradient-to-r from-indigo-600 to-indigo-700 text-white rounded-tr-none'
+                  ? 'bg-[#E87532] text-[#080909] rounded-tr-none'
                   : 'bg-white border border-slate-200/80 text-slate-800 rounded-tl-none'
               }`}
             >
@@ -431,7 +431,7 @@ export default function KarunamAIAssistant({
           type="button"
           onClick={() => handleSend()}
           disabled={!input.trim() || loading}
-          className="w-10 h-10 rounded-2xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 disabled:opacity-40 text-white flex items-center justify-center shadow-md shadow-indigo-600/30 transition-transform active:scale-95 cursor-pointer disabled:cursor-not-allowed"
+          className="w-10 h-10 rounded-2xl bg-[#E87532] hover:bg-[#F2A15C] disabled:opacity-40 text-[#080909] flex items-center justify-center shadow-md shadow-[#E87532]/20 transition-transform active:scale-95 cursor-pointer disabled:cursor-not-allowed"
           title="Send Message"
         >
           <Send className="w-4 h-4" />

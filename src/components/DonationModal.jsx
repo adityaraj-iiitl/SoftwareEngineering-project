@@ -122,7 +122,7 @@ export default function DonationModal({ isOpen, onClose, targetCause = null, ini
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 text-white p-6 relative">
+        <div className="bg-[#111313] border-b border-[#E87532]/30 text-white p-6 relative">
           <button
             onClick={onClose}
             className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"

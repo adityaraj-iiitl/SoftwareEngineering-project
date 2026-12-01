@@ -263,28 +263,32 @@ export const PROJECT_LOCATIONS = [
     role: "Central Headquarters & Annakshetra Hub",
     address: "A No-403P No-49 B-50, Dallapurwa Hindupur, Bithoor, Kanpur 209217",
     activities: ["Central Annakshetra Community Kitchen", "Sewing & Women Artisan Training Lab", "Youth Helpline Response Cell"],
-    coordinates: "26.6139° N, 80.2711° E"
+    coordinates: "26.6139° N, 80.2711° E",
+    position: [26.6139, 80.2711]
   },
   {
     city: "Varanasi (Kashi)",
     role: "IIT BHU Chapter & Student Outreach",
     address: "Near Lanka & Assi Ghat belt, Varanasi, Uttar Pradesh",
     activities: ["Ghats Night Hunger Relief Drive", "Campus Stress Reduction Camps", "Underprivileged Child Tutoring"],
-    coordinates: "25.3176° N, 82.9739° E"
+    coordinates: "25.3176° N, 82.9739° E",
+    position: [25.3176, 82.9739]
   },
   {
     city: "Prayagraj (Allahabad)",
     role: "MNNIT Alumni Center & Youth Hub",
     address: "Teliyarganj & Civil Lines outreach zones, Prayagraj, Uttar Pradesh",
     activities: ["Competitive Exam Stress Counseling", "Digital Literacy & Coding Centers", "Winter Blanket Distribution"],
-    coordinates: "25.4358° N, 81.8463° E"
+    coordinates: "25.4358° N, 81.8463° E",
+    position: [25.4358, 81.8463]
   },
   {
     city: "Rural Bundelkhand & Unnao",
     role: "Rural Empowerment & Relief Wings",
     address: "Outreach Village Clusters, UP",
     activities: ["Mobile Healthcare & Nutrition Vans", "Seasonal Cloth & Blanket Relief", "Farmer Family Welfare Programs"],
-    coordinates: "26.5393° N, 80.4878° E"
+    coordinates: "26.5393° N, 80.4878° E",
+    position: [26.5393, 80.4878]
   }
 ];
 

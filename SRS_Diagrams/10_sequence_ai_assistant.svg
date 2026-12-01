@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="960" viewBox="0 0 1460 960">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+<marker id="arrow_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E6091"/></marker>
+<marker id="arrow_red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/></marker>
+<marker id="arrow_muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/></marker>
+<marker id="open_arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="#334155" stroke-width="1.6"/></marker>
+<marker id="inherit" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 1 1 L 12 7 L 1 13 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/></marker>
+<marker id="diamond_fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="10" orient="auto"><path d="M 1 6 L 8 1 L 15 6 L 8 11 z" fill="#334155"/></marker>
+</defs>
+<rect x="0" y="0" width="1460" height="960" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1460" height="46" fill="#0F3D5E"/>
+<text x="24" y="29" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">10. UML Sequence Diagram — AI Assistant, RAG Retrieval, Tools &amp; Gemini Inference</text>
+<rect x="20" y="75" width="150" height="48" rx="8" fill="#EFF6FF" stroke="#0F3D5E" stroke-width="1.7"/>
+<text x="95.0" y="95.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Youth /</text>
+<text x="95.0" y="110.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Member</text>
+<line x1="95" y1="123" x2="95" y2="915" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="20" y="915" width="150" height="26" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.1"/>
+<text x="95.0" y="931.1" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="600" fill="#0F172A" text-anchor="middle">Youth / Member</text>
+<rect x="255" y="75" width="150" height="48" rx="8" fill="#EFF6FF" stroke="#0F3D5E" stroke-width="1.7"/>
+<text x="330.0" y="95.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">KarunamAI</text>
+<text x="330.0" y="110.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Assistant (UI)</text>
+<line x1="330" y1="123" x2="330" y2="915" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="255" y="915" width="150" height="26" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.1"/>
+<text x="330.0" y="931.1" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="600" fill="#0F172A" text-anchor="middle">KarunamAI Assistant (UI)</text>
+<rect x="520" y="75" width="150" height="48" rx="8" fill="#EFF6FF" stroke="#0F3D5E" stroke-width="1.7"/>
+<text x="595.0" y="95.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">AI API &amp; Engine</text>
+<text x="595.0" y="110.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">(Flask)</text>
+<line x1="595" y1="123" x2="595" y2="915" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="520" y="915" width="150" height="26" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.1"/>
+<text x="595.0" y="931.1" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="600" fill="#0F172A" text-anchor="middle">AI API &amp; Engine (Flask)</text>
+<rect x="785" y="75" width="150" height="48" rx="8" fill="#EFF6FF" stroke="#0F3D5E" stroke-width="1.7"/>
+<text x="860.0" y="95.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">RAG Knowledge</text>
+<text x="860.0" y="110.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">(In-Memory)</text>
+<line x1="860" y1="123" x2="860" y2="915" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="785" y="915" width="150" height="26" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.1"/>
+<text x="860.0" y="931.1" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="600" fill="#0F172A" text-anchor="middle">RAG Knowledge (In-Memory)</text>
+<rect x="1040" y="75" width="150" height="48" rx="8" fill="#EFF6FF" stroke="#0F3D5E" stroke-width="1.7"/>
+<text x="1115.0" y="95.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">SQLAlchemy /</text>
+<text x="1115.0" y="110.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">SQLite DB</text>
+<line x1="1115" y1="123" x2="1115" y2="915" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="1040" y="915" width="150" height="26" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.1"/>
+<text x="1115.0" y="931.1" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="600" fill="#0F172A" text-anchor="middle">SQLAlchemy / SQLite DB</text>
+<rect x="1280" y="75" width="150" height="48" rx="8" fill="#EFF6FF" stroke="#0F3D5E" stroke-width="1.7"/>
+<text x="1355.0" y="95.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Google Gemini</text>
+<text x="1355.0" y="110.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">API (HTTPS)</text>
+<line x1="1355" y1="123" x2="1355" y2="915" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="1280" y="915" width="150" height="26" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.1"/>
+<text x="1355.0" y="931.1" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="600" fill="#0F172A" text-anchor="middle">Google Gemini API (HTTPS)</text>
+<rect x="324" y="155" width="12" height="720" rx="6" fill="#DBEAFE" stroke="#1E6091" stroke-width="1.2"/>
+<rect x="589" y="185" width="12" height="665" rx="6" fill="#DBEAFE" stroke="#0F3D5E" stroke-width="1.2"/>
+<rect x="1349" y="415" width="12" height="275" rx="6" fill="#EFF6FF" stroke="#1E6091" stroke-width="1.2"/>
+<line x1="95" y1="165" x2="324" y2="165" stroke="#0F3D5E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="160.89999999999998" y="141.25" width="98.20000000000002" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="210" y="153.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F3D5E" text-anchor="middle">1. Send message</text>
+<line x1="336" y1="195" x2="589" y2="195" stroke="#1E6091" stroke-width="1.5" marker-end="url(#arrow_blue)"/>
+<rect x="398.2" y="171.25" width="127.60000000000002" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="462" y="183.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">2. POST /api/ai/chat</text>
+<line x1="601" y1="232" x2="1115" y2="232" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="755.04" y="209.25" width="209.92000000000002" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="860" y="221.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">3. Optional CommunityMember lookup</text>
+<line x1="601" y1="275" x2="860" y2="275" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="610.34" y="253.25" width="239.32000000000002" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="730" y="265.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">4. retrieve_relevant_knowledge(top_k=3)</text>
+<line x1="860" y1="308" x2="601" y2="308" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="648.56" y="287.25" width="162.88000000000002" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="730" y="299.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">Curated chunks &amp; citations</text>
+<line x1="601" y1="348" x2="1115" y2="348" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="696.24" y="325.25" width="327.52000000000004" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="860" y="337.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">5. Ensure AIChatSession + save user msg + fetch last 5</text>
+<line x1="601" y1="418" x2="1349" y2="418" stroke="#1E6091" stroke-width="1.5" marker-end="url(#arrow_blue)"/>
+<rect x="767.14" y="394.25" width="415.72" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="975" y="406.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">6. GeminiProvider.generate(messages, SYSTEM_PROMPT, TOOL_DEFINITIONS)</text>
+<rect x="50" y="448" width="1370" height="440" rx="3" fill="none" stroke="#0F3D5E" stroke-width="1.6"/>
+<rect x="50" y="448" width="52" height="22" rx="2" fill="#0F3D5E" stroke="#0F3D5E" stroke-width="1.5"/>
+<text x="76" y="462.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">alt</text>
+<text x="220" y="462.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#991B1B" text-anchor="middle">[LLMProviderError / Empty Response]</text>
+<line x1="1349" y1="492" x2="601" y2="492" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="896.5" y="471.25" width="157.00000000000003" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="975" y="483.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991B1B" text-anchor="middle">7a. Error / empty payload</text>
+<line x1="601" y1="522" x2="1115" y2="522" stroke="#991B1B" stroke-width="1.5" marker-end="url(#arrow_red)"/>
+<rect x="746.22" y="501.25" width="227.56000000000003" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="860" y="513.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991B1B" text-anchor="middle">Delete uncommitted user AIChatMessage</text>
+<line x1="589" y1="548" x2="336" y2="548" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="383.5" y="526.25" width="157.00000000000003" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="462" y="538.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991B1B" text-anchor="middle">503 AIProviderUnavailable</text>
+<line x1="324" y1="566" x2="95" y2="566" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="125.61999999999999" y="545.25" width="168.76000000000002" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="210" y="557.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991B1B" text-anchor="middle">Show retry / helpline error</text>
+<line x1="50" y1="588" x2="1420" y2="588" stroke="#0F3D5E" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="215" y="605.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">[LLM Response Received]</text>
+<rect x="555" y="616" width="845" height="135" rx="3" fill="none" stroke="#B45309" stroke-width="1.3"/>
+<rect x="555" y="616" width="48" height="20" rx="2" fill="#B45309" stroke="#B45309" stroke-width="1.5"/>
+<text x="579" y="629.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">opt</text>
+<text x="705" y="629.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#B45309" text-anchor="middle">[llm_response.tool_calls present]</text>
+<polyline points="601,650 655,650 655,678 601,678" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="656.52" y="653.25" width="256.96000000000004" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="785" y="665.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">8. execute_tool() (RAG, 80G, Enquiry, Nav)</text>
+<line x1="601" y1="706" x2="1349" y2="706" stroke="#1E6091" stroke-width="1.5" marker-end="url(#arrow_blue)"/>
+<rect x="823.0" y="684.25" width="304.00000000000006" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="975" y="696.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">9. 2nd GeminiProvider.generate() with tool outputs</text>
+<line x1="1349" y1="736" x2="601" y2="736" stroke="#1E6091" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="896.5" y="715.25" width="157.00000000000003" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="975" y="727.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">Final assistant narrative</text>
+<line x1="601" y1="784" x2="1115" y2="784" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="690.36" y="761.25" width="339.28000000000003" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="860" y="773.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">10. Save assistant AIChatMessage + update last_active_at</text>
+<line x1="589" y1="825" x2="336" y2="825" stroke="#1E6091" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="295.29999999999995" y="803.25" width="333.40000000000003" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="462" y="815.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">11. 200 OK {content, citations, actions, session_token}</text>
+<line x1="324" y1="862" x2="95" y2="862" stroke="#0F3D5E" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="87.39999999999998" y="839.25" width="245.20000000000005" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="210" y="851.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F3D5E" text-anchor="middle">12. Display response &amp; execute UI action</text>
+</svg>

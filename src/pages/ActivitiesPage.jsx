@@ -50,6 +50,7 @@ export default function ActivitiesPage({ onOpenDonate }) {
   return (
     <main>
       <PageHero
+        variant="activities"
         eyebrow="Our Activities & 4 Quotients"
         title="Bringing Smiles and Spreading Hopes Across UP"
         subtitle="Addressing invisible social gaps through an integrated 4-Quotient framework: Physical nourishment, Intellectual skills, Emotional healing, and Spiritual grounding."

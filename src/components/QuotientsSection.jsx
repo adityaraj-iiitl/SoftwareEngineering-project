@@ -39,12 +39,12 @@ export default function QuotientsSection({ onOpenDonate, onNavigate, onOpenDetai
                 onClick={() => setActiveTab(q.id)}
                 className={`flex items-center gap-2.5 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? 'bg-slate-900 text-white shadow-lg shadow-slate-900/20 scale-102 ring-2 ring-indigo-500/30'
-                    : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/80 hover:border-slate-300'
+                    ? 'bg-gradient-to-r from-[#E87532] to-[#F2A15C] text-[#070808] shadow-[0_10px_28px_rgba(232,117,50,0.3)]'
+                    : 'bg-[#111314] text-[#D3CEC5] hover:bg-[#171A1C] border border-white/10 hover:border-[#E87532]/40'
                 }`}
               >
                 <span className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-mono font-bold ${
-                  isActive ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'
+                  isActive ? 'bg-[#070808]/15 text-[#070808]' : 'bg-white/[0.06] text-[#F2A15C]'
                 }`}>
                   {q.shortCode}
                 </span>

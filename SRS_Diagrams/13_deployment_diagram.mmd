@@ -1,0 +1,20 @@
+flowchart LR
+    subgraph ClientNode["<<device>> User Browser"]
+        SPA["<<artifact>> React 19 SPA (Vite / Built Assets)"]
+    end
+    subgraph AppNode["<<executionEnvironment>> Application Server"]
+        Proxy["Dev: Vite :5173 Proxy / Prod Assumption: Nginx + Gunicorn"]
+        Flask["<<artifact>> Flask REST API (:5000)"]
+    end
+    subgraph DBNode["<<database>> Persistence Tier"]
+        DB["Dev: SQLite (instance/karunam.db) / Prod Assumption: PostgreSQL"]
+    end
+    subgraph Cloud["External Services"]
+        GEM["<<external>> Google Gemini API"]
+        SMTP["<<external optional>> SMTP Server"]
+        RZP["<<external optional>> Razorpay API"]
+    end
+    SPA -->|"HTTPS / JSON"| Proxy --> Flask -->|"SQLAlchemy ORM"| DB
+    Flask <-->|"HTTPS REST"| GEM
+    Flask -.->|"SMTP/TLS (Optional)"| SMTP
+    Flask <-.->|"HTTPS (Optional)"| RZP

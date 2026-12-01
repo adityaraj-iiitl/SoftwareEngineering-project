@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="1000" viewBox="0 0 1420 1000">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+<marker id="arrow_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E6091"/></marker>
+<marker id="arrow_red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/></marker>
+<marker id="arrow_muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/></marker>
+<marker id="open_arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="#334155" stroke-width="1.6"/></marker>
+<marker id="inherit" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 1 1 L 12 7 L 1 13 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/></marker>
+<marker id="diamond_fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="10" orient="auto"><path d="M 1 6 L 8 1 L 15 6 L 8 11 z" fill="#334155"/></marker>
+</defs>
+<rect x="0" y="0" width="1420" height="1000" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1420" height="46" fill="#0F3D5E"/>
+<text x="24" y="29" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">09. UML Sequence Diagram — Counseling Booking with Validation &amp; Email alt Fragments</text>
+<rect x="25" y="75" width="170" height="48" rx="8" fill="#EFF6FF" stroke="#0F3D5E" stroke-width="1.7"/>
+<text x="110.0" y="95.3" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">Youth</text>
+<text x="110.0" y="110.8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">Visitor</text>
+<line x1="110" y1="123" x2="110" y2="955" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="25" y="955" width="170" height="28" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.1"/>
+<text x="110.0" y="972.3" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F172A" text-anchor="middle">Youth Visitor</text>
+<rect x="275" y="75" width="170" height="48" rx="8" fill="#EFF6FF" stroke="#0F3D5E" stroke-width="1.7"/>
+<text x="360.0" y="95.3" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">CounselingModal</text>
+<text x="360.0" y="110.8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">(React Frontend)</text>
+<line x1="360" y1="123" x2="360" y2="955" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="275" y="955" width="170" height="28" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.1"/>
+<text x="360.0" y="972.3" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F172A" text-anchor="middle">CounselingModal (React Frontend)</text>
+<rect x="565" y="75" width="170" height="48" rx="8" fill="#EFF6FF" stroke="#0F3D5E" stroke-width="1.7"/>
+<text x="650.0" y="95.3" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">Counseling API</text>
+<text x="650.0" y="110.8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">(Flask Route)</text>
+<line x1="650" y1="123" x2="650" y2="955" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="565" y="955" width="170" height="28" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.1"/>
+<text x="650.0" y="972.3" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F172A" text-anchor="middle">Counseling API (Flask Route)</text>
+<rect x="875" y="75" width="170" height="48" rx="8" fill="#EFF6FF" stroke="#0F3D5E" stroke-width="1.7"/>
+<text x="960.0" y="95.3" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">SQLAlchemy /</text>
+<text x="960.0" y="110.8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">SQLite DB</text>
+<line x1="960" y1="123" x2="960" y2="955" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="875" y="955" width="170" height="28" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.1"/>
+<text x="960.0" y="972.3" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F172A" text-anchor="middle">SQLAlchemy / SQLite DB</text>
+<rect x="1165" y="75" width="170" height="48" rx="8" fill="#EFF6FF" stroke="#0F3D5E" stroke-width="1.7"/>
+<text x="1250.0" y="95.3" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">Email Service</text>
+<text x="1250.0" y="110.8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">(SMTP / Sim.)</text>
+<line x1="1250" y1="123" x2="1250" y2="955" stroke="#64748B" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="1165" y="955" width="170" height="28" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.1"/>
+<text x="1250.0" y="972.3" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F172A" text-anchor="middle">Email Service (SMTP / Sim.)</text>
+<rect x="354" y="155" width="12" height="770" rx="6" fill="#DBEAFE" stroke="#1E6091" stroke-width="1.2"/>
+<rect x="644" y="195" width="12" height="700" rx="6" fill="#DBEAFE" stroke="#0F3D5E" stroke-width="1.2"/>
+<rect x="954" y="415" width="12" height="165" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+<rect x="1244" y="625" width="12" height="145" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+<line x1="110" y1="165" x2="354" y2="165" stroke="#0F3D5E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="165.26" y="141.25" width="133.48000000000002" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="232" y="153.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F3D5E" text-anchor="middle">1. Fill form &amp; Submit</text>
+<line x1="366" y1="205" x2="644" y2="205" stroke="#1E6091" stroke-width="1.5" marker-end="url(#arrow_blue)"/>
+<rect x="397.09999999999997" y="181.25" width="215.80000000000004" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="505" y="193.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">2. POST /api/counseling/book (JSON)</text>
+<polyline points="656,235 710,235 710,265 656,265" fill="none" stroke="#0F3D5E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="715.3199999999999" y="234.5" width="139.36" height="31.0" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="785" y="246.9" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F3D5E" text-anchor="middle">3. Sanitize &amp; validate</text>
+<text x="785" y="260.4" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F3D5E" text-anchor="middle">name, phone, email</text>
+<rect x="55" y="290" width="1310" height="640" rx="3" fill="none" stroke="#0F3D5E" stroke-width="1.6"/>
+<rect x="55" y="290" width="56" height="22" rx="2" fill="#0F3D5E" stroke="#0F3D5E" stroke-width="1.5"/>
+<text x="83" y="304.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">alt</text>
+<text x="195" y="304.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#991B1B" text-anchor="middle">[Validation Fails]</text>
+<line x1="644" y1="330" x2="366" y2="330" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="414.74" y="309.25" width="180.52" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="505" y="321.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991B1B" text-anchor="middle">4a. 400 Bad Request {message}</text>
+<line x1="354" y1="352" x2="110" y2="352" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="179.95999999999998" y="331.25" width="104.08000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="232" y="343.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991B1B" text-anchor="middle">Show error toast</text>
+<line x1="55" y1="372" x2="1365" y2="372" stroke="#0F3D5E" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="195" y="389.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">[Validation Succeeds]</text>
+<polyline points="656,392 710,392 710,418 656,418" fill="none" stroke="#0F3D5E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="704.74" y="388.5" width="180.52" height="31.0" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="795" y="400.9" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F3D5E" text-anchor="middle">4b. CARE-YYMMDD-XXXX</text>
+<text x="795" y="414.4" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F3D5E" text-anchor="middle">status = &#x27;urgent&#x27; | &#x27;pending&#x27;</text>
+<line x1="656" y1="442" x2="954" y2="442" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="694.16" y="419.25" width="221.68000000000004" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="805" y="431.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">5. INSERT CounselingBooking &amp; COMMIT</text>
+<rect x="75" y="462" width="1270" height="452" rx="3" fill="none" stroke="#334155" stroke-width="1.3"/>
+<rect x="75" y="462" width="52" height="20" rx="2" fill="#334155" stroke="#334155" stroke-width="1.5"/>
+<text x="101" y="475.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">alt</text>
+<text x="220" y="475.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#991B1B" text-anchor="middle">[Database Commit Error]</text>
+<line x1="954" y1="502" x2="656" y2="502" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="688.28" y="481.25" width="233.44000000000003" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="805" y="493.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991B1B" text-anchor="middle">6a. Exception -&gt; db.session.rollback()</text>
+<line x1="644" y1="524" x2="366" y2="524" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="426.5" y="503.25" width="157.00000000000003" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="505" y="515.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991B1B" text-anchor="middle">500 Internal Server Error</text>
+<line x1="354" y1="542" x2="110" y2="542" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="144.68" y="521.25" width="174.64000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="232" y="533.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991B1B" text-anchor="middle">Suggest direct helpline call</text>
+<line x1="75" y1="560" x2="1345" y2="560" stroke="#334155" stroke-width="1.1" stroke-dasharray="6,4"/>
+<text x="220" y="577.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F766E" text-anchor="middle">[Database Commit Succeeds]</text>
+<line x1="954" y1="595" x2="656" y2="595" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="750.02" y="574.25" width="109.96000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="805" y="586.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">6b. Row persisted</text>
+<line x1="656" y1="632" x2="1244" y2="632" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="827.4" y="609.25" width="245.20000000000005" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="950" y="621.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">7. send_counseling_notification(booking)</text>
+<rect x="615" y="652" width="710" height="145" rx="3" fill="none" stroke="#0F766E" stroke-width="1.3"/>
+<rect x="615" y="652" width="48" height="20" rx="2" fill="#0F766E" stroke="#0F766E" stroke-width="1.5"/>
+<text x="639" y="665.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">alt</text>
+<text x="785" y="665.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#0F766E" text-anchor="middle">[SMTP Enabled &amp; Configured]</text>
+<line x1="1244" y1="695" x2="656" y2="695" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="806.8199999999999" y="674.25" width="286.36" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="950" y="686.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">8a. Team alert &amp; user confirmation sent -&gt; True</text>
+<line x1="615" y1="715" x2="1325" y2="715" stroke="#0F766E" stroke-width="1.1" stroke-dasharray="5,4"/>
+<text x="815" y="733.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#B45309" text-anchor="middle">[Disabled / Simulation Mode / SMTP Failure]</text>
+<line x1="1244" y1="765" x2="656" y2="765" stroke="#B45309" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="795.06" y="743.25" width="309.88000000000005" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="950" y="755.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">8b. Log notice / warn -&gt; False (booking preserved!)</text>
+<line x1="644" y1="845" x2="366" y2="845" stroke="#1E6091" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="364.76" y="821.25" width="280.48" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="505" y="833.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">9. 201 Created {bookingRef, isUrgent, message}</text>
+<line x1="354" y1="882" x2="110" y2="882" stroke="#0F3D5E" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#open_arrow)"/>
+<rect x="103.51999999999998" y="859.25" width="256.96000000000004" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="232" y="871.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F3D5E" text-anchor="middle">10. Render CARE Ref &amp; 2-hr/standard pledge</text>
+</svg>

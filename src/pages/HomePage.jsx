@@ -1,10 +1,17 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  ArrowRight, 
-  Heart, 
-  MapPin, 
-  Quote, 
-  ShieldCheck
+import React, { useEffect, useState } from 'react';
+import {
+  AlertTriangle,
+  ArrowRight,
+  BarChart3,
+  FileCheck2,
+  Heart,
+  HeartHandshake,
+  MapPin,
+  Quote,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  Utensils,
 } from 'lucide-react';
 import HeroCarousel from '../components/HeroCarousel';
 import ImpactStats from '../components/ImpactStats';
@@ -12,10 +19,11 @@ import QuotientsSection from '../components/QuotientsSection';
 import FaqList from '../components/FaqList';
 import TaxCalculator from '../components/TaxCalculator';
 import InitiativeDetailModal from '../components/InitiativeDetailModal';
+import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet';
+import 'leaflet/dist/leaflet.css';
 import {
   ACTIVE_CAMPAIGNS,
   FAQS,
-  FOUNDATION_INFO,
   PROJECT_LOCATIONS,
   TESTIMONIALS,
 } from '../data/foundationData';
@@ -26,19 +34,87 @@ function progress(raised, target) {
   return Math.min(100, Math.round((raised / target) * 100));
 }
 
-export default function HomePage({ onNavigate, onOpenDonate, onOpenCounseling }) {
+const AI_CAPABILITIES = [
+  {
+    num: '01',
+    tab: 'assistance',
+    title: 'AI Social Assistance',
+    tag: 'Bilingual Triage · EN / HI',
+    metric: '< 2s intake classification',
+    description:
+      'Understands urgent food, education, and medical needs in English or Hindi and routes each beneficiary to verified next steps.',
+    icon: HeartHandshake,
+  },
+  {
+    num: '02',
+    tab: 'documents',
+    title: 'AI Document Verification',
+    tag: 'SHA-256 + OCR',
+    metric: 'Human-in-the-loop authority',
+    description:
+      'Extracts text from submitted certificates and checks file integrity while preserving full human administrator sign-off.',
+    icon: FileCheck2,
+  },
+  {
+    num: '03',
+    tab: 'crisis',
+    title: 'Social Crisis Intelligence',
+    tag: 'Anomaly Detection',
+    metric: '7-day moving baseline',
+    description:
+      'Detects unusual demand surges, emerging regional hotspots, and sudden resource shortages from live operational records.',
+    icon: AlertTriangle,
+  },
+  {
+    num: '04',
+    tab: 'volunteering',
+    title: 'Smart Volunteer Matching',
+    tag: 'Multi-Factor Scoring',
+    metric: 'Skill · Proximity · Load',
+    description:
+      'Pairs student and alumni volunteers with open field requests using transparent compatibility and workload scoring.',
+    icon: Users,
+  },
+  {
+    num: '05',
+    tab: 'food',
+    title: 'Intelligent Food Distribution',
+    tag: 'Zero-Waste Logistics',
+    metric: 'Distance & shelf-life aware',
+    description:
+      'Connects surplus kitchen donations to nearby shelters and Annakshetra centres before perishability windows close.',
+    icon: Utensils,
+  },
+  {
+    num: '06',
+    tab: 'analytics',
+    title: 'Social Impact Analytics',
+    tag: 'Live Telemetry',
+    metric: '80G & regional insights',
+    description:
+      'Visualizes verified meals delivered, active campaigns, volunteer deployments, and regional relief velocity in real time.',
+    icon: BarChart3,
+  },
+];
+
+export default function HomePage({ onNavigate, onOpenDonate, onOpenCounseling, onRequireAi }) {
   const [selectedInitiative, setSelectedInitiative] = useState(null);
   const [selectedQuotient, setSelectedQuotient] = useState(null);
   const [campaigns, setCampaigns] = useState(ACTIVE_CAMPAIGNS);
 
   useEffect(() => {
     let isMounted = true;
-    apiService.getCampaigns().then((data) => {
-      if (isMounted && data && Array.isArray(data) && data.length > 0) {
-        setCampaigns(data);
-      }
-    }).catch(() => {});
-    return () => { isMounted = false; };
+    apiService
+      .getCampaigns()
+      .then((data) => {
+        if (isMounted && data && Array.isArray(data) && data.length > 0) {
+          setCampaigns(data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const handleOpenDetail = (init, quotient) => {
@@ -46,101 +122,229 @@ export default function HomePage({ onNavigate, onOpenDonate, onOpenCounseling })
     setSelectedQuotient(quotient);
   };
 
+  const openAiModule = (tab) => {
+    if (onRequireAi) {
+      onRequireAi(tab);
+    } else {
+      onNavigate('ai-solutions', tab);
+    }
+  };
+
   return (
-    <main>
+    <main className="bg-[#070808] text-[#F5F0E8]">
       <HeroCarousel
         onNavigate={onNavigate}
         onOpenDonate={onOpenDonate}
         onOpenCounseling={onOpenCounseling}
+        onExploreAi={openAiModule}
       />
+
+      {/* 6-Pillar AI Technology Product Showcase */}
+      <section className="relative overflow-hidden bg-[#070808] py-24 sm:py-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-[#E87532]/[0.09] blur-[140px]"
+        />
+        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-3xl">
+              <p className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.28em] text-[#E87532]">
+                <Sparkles className="h-3.5 w-3.5" />
+                Karunam AI Platform
+              </p>
+              <h2 className="mt-4 font-editorial text-4xl font-semibold leading-[0.98] tracking-[-0.03em] text-[#F5F0E8] sm:text-5xl lg:text-6xl">
+                Intelligence behind every act of kindness.
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-[#A7A39B]">
+              Six purpose-built AI modules engineered by IIT BHU &amp; MNNIT alumni to scale verified social impact with human accountability.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {AI_CAPABILITIES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <article
+                  key={item.title}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/[0.09] bg-gradient-to-b from-[#121416] to-[#0B0C0D] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#E87532]/50 hover:shadow-[0_20px_60px_rgba(232,117,50,0.14)]"
+                >
+                  <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#E87532]/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs font-semibold text-[#F2A15C]">{item.num}</span>
+                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-[#BEB8AE]">
+                        {item.tag}
+                      </span>
+                    </div>
+
+                    <div className="mt-6 flex h-11 w-11 items-center justify-center rounded-2xl border border-[#E87532]/30 bg-[#E87532]/12 text-[#F2A15C] transition-transform duration-300 group-hover:scale-105">
+                      <Icon className="h-5 w-5" />
+                    </div>
+
+                    <h3 className="mt-5 text-xl font-bold tracking-tight text-[#F5F0E8]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#A7A39B]">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-7 flex items-center justify-between border-t border-white/[0.08] pt-4">
+                    <span className="font-mono text-[11px] text-[#8F8D87]">{item.metric}</span>
+                    <button
+                      type="button"
+                      onClick={() => openAiModule(item.tab)}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#F2A15C] transition-colors group-hover:text-[#F5F0E8] cursor-pointer"
+                    >
+                      <span>Explore</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <div className="ember-divider" />
+
+      {/* Operational Pipeline */}
+      <section className="relative bg-[#0B0C0D] py-20 sm:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#E87532]">
+                How Karunam Works
+              </p>
+              <h2 className="mt-3 max-w-2xl font-editorial text-4xl font-semibold leading-tight text-[#F5F0E8] sm:text-5xl">
+                From first need to measurable impact.
+              </h2>
+            </div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8F8D87]">
+              5-Stage Verified Delivery Pipeline
+            </span>
+          </div>
+
+          <div className="mt-12 grid gap-4 md:grid-cols-5">
+            {[
+              ['Identify Need', 'Bilingual AI intake & helpline'],
+              ['Understand Problem', 'Triage urgency & document checks'],
+              ['Match Resources', 'Smart volunteer & food routing'],
+              ['Deliver Assistance', 'On-ground chapters across UP'],
+              ['Measure Impact', 'Beneficiary confirmation & 80G audit'],
+            ].map(([step, desc], index) => (
+              <div
+                key={step}
+                className="relative rounded-2xl border border-white/[0.08] bg-[#111314] p-5 transition-colors hover:border-[#E87532]/40"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold text-[#F2A15C]">0{index + 1}</span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#E87532]/70" />
+                </div>
+                <h3 className="mt-6 text-base font-bold text-[#F5F0E8]">{step}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#8F8D87]">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <ImpactStats />
 
       {/* About Us High-Level Summary */}
-      <section className="py-20 bg-white">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <section className="py-24 bg-[#070808]">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#E87532]/30 bg-[#E87532]/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#F2A15C]">
               About Karunam
             </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl xl:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-              We&apos;re on a mission to solve the problems that stay invisible
+            <h2 className="mt-4 font-editorial text-4xl font-semibold leading-[1.04] tracking-tight text-[#F5F0E8] sm:text-5xl">
+              We&apos;re on a mission to solve the problems that stay invisible.
             </h2>
-            <p className="mt-3 text-sm font-semibold text-amber-700">
-              Your support is really powerful.
+            <p className="mt-3 text-sm font-semibold text-[#F2A15C]">
+              Your support creates lasting structural dignity.
             </p>
-            <p className="mt-4 text-slate-600 leading-relaxed text-base xl:text-lg">
-              Founded by passionate alumni of IIT BHU (Varanasi) and MNNIT Allahabad, Karunam was born out of a deep concern for the growing challenges faced by today&apos;s society — rising stress and depression among youth, alarming suicide rates, widespread poverty, and an increasing number of unskilled people struggling to find direction.
+            <p className="mt-4 text-base leading-relaxed text-[#A7A39B]">
+              Founded by alumni of IIT BHU (Varanasi) and MNNIT Allahabad, Karunam was born out of deep concern for rising youth depression, academic distress, hunger outside district hospitals, and lack of dignified rural livelihoods.
             </p>
-            <p className="mt-4 text-slate-600 leading-relaxed text-base xl:text-lg">
-              Our work is a movement to build a society where every individual is valued, skilled, and emotionally strong, capable of leading a life filled with purpose, dignity, and compassion.
+            <p className="mt-4 text-base leading-relaxed text-[#A7A39B]">
+              We combine engineering precision with grassroots compassion—building a society where every young person is emotionally resilient, skilled, and supported.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
                 onClick={() => onNavigate('about', 'story')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 cursor-pointer transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E87532] to-[#F2A15C] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#070808] transition-all hover:brightness-110 cursor-pointer"
               >
                 <span>Read our full story</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('about', 'transparency')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50 cursor-pointer transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-3 text-xs font-semibold text-[#F5F0E8] transition-colors hover:border-[#E87532]/50 hover:text-[#F2A15C] cursor-pointer"
               >
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>80G & Financial Transparency</span>
+                <ShieldCheck className="h-4 w-4 text-emerald-400" />
+                <span>80G &amp; Financial Transparency</span>
               </button>
             </div>
           </div>
 
-          <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-xl min-h-[300px] relative group">
+          <div className="group relative min-h-[360px] overflow-hidden rounded-3xl border border-white/12 shadow-[0_24px_80px_rgba(0,0,0,0.6)]">
             <img
               src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1200&q=80"
               alt="Volunteers serving a community meal"
-              className="w-full h-full object-cover min-h-[340px] group-hover:scale-105 transition-transform duration-500"
+              className="h-full min-h-[360px] w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-6">
-              <div className="text-white">
-                <span className="text-xs font-bold text-amber-300 uppercase tracking-wider block">Ground Action</span>
-                <p className="text-sm font-semibold">Over 65,000+ meals served across hospital gates & ghats in UP.</p>
-              </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070808] via-[#070808]/35 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+              <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#F2A15C]">
+                Ground Action · Annakshetra
+              </span>
+              <p className="mt-1.5 text-base font-semibold text-[#F5F0E8]">
+                Over 65,000+ hot meals served across hospital gates &amp; river ghats in Uttar Pradesh.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
+      <div className="subtle-divider" />
+
       {/* Vision & Mission Banner */}
-      <section className="py-16 bg-gradient-to-r from-indigo-950 via-slate-950 to-indigo-950 text-white relative overflow-hidden">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-indigo-300 bg-white/10 px-3 py-1 rounded-full border border-white/15">
-            Vision and Mission
+      <section className="relative overflow-hidden bg-[#0B0C0D] py-20 text-[#F5F0E8]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-[#E87532]/15 blur-[130px]"
+        />
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <span className="inline-flex rounded-full border border-[#E87532]/30 bg-[#E87532]/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2A15C]">
+            Vision &amp; Mission
           </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight max-w-4xl leading-tight">
-            No young soul left unheard, unseen, or unsupported
+          <h2 className="mt-4 max-w-4xl font-editorial text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl">
+            No young soul left unheard, unseen, or unsupported.
           </h2>
-          <p className="mt-4 max-w-4xl text-indigo-100 leading-relaxed text-base xl:text-lg">
-            We recognize the silent struggles of 1 in 5 young people facing depression, anxiety, or emotional distress. Our mission is hope, healing, and empowerment — through safe support, nutritious food, skill centres, and career workshops. Beyond mental wellness we run Fight Hunger and winter relief drives, women&apos;s empowerment in rural areas, and value-based education.
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#BEB8AE]">
+            We recognize the silent struggles of 1 in 5 young people facing depression, anxiety, or emotional distress. Our mission unites confidential counseling, nutritious meals, skill centres, and rural women&apos;s empowerment under one transparent movement.
           </p>
-          <p className="mt-4 max-w-4xl text-indigo-200/90 leading-relaxed text-base">
-            We fill the invisible gaps — the ones less spoken about but deeply felt — because real change begins where others often stop looking.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-4">
+          <div className="mt-7 flex flex-wrap gap-3.5">
             <button
               type="button"
               onClick={() => onNavigate('about', 'vision')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-indigo-900 text-xs font-bold cursor-pointer hover:bg-indigo-50 transition-colors shadow-md"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E87532] to-[#F2A15C] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#070808] transition-all hover:brightness-110 cursor-pointer"
             >
-              <span>Explore Vision & Mission</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Explore Vision &amp; Mission</span>
+              <ArrowRight className="h-4 w-4" />
             </button>
             {onOpenCounseling && (
               <button
                 type="button"
                 onClick={onOpenCounseling}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer transition-colors shadow-md"
+                className="inline-flex items-center gap-2 rounded-full border border-rose-500/40 bg-rose-950/40 px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-rose-200 transition-colors hover:bg-rose-900/50 cursor-pointer"
               >
-                <Heart className="w-4 h-4 fill-white" />
+                <Heart className="h-4 w-4 fill-rose-400 text-rose-400" />
                 <span>Youth Emotional Support</span>
               </button>
             )}
@@ -149,66 +353,80 @@ export default function HomePage({ onNavigate, onOpenDonate, onOpenCounseling })
       </section>
 
       {/* The 4 Quotients Interactive Component */}
-      <QuotientsSection 
-        onNavigate={onNavigate} 
+      <QuotientsSection
+        onNavigate={onNavigate}
         onOpenDonate={onOpenDonate}
         onOpenDetail={handleOpenDetail}
       />
 
       {/* Active Crowdfunding Campaigns */}
-      <section className="py-20 bg-white">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <section className="bg-[#070808] py-24 border-t border-white/[0.07]">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+              <span className="inline-flex rounded-full border border-[#E87532]/30 bg-[#E87532]/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#F2A15C]">
                 Direct Relief Drives
               </span>
-              <h2 className="mt-2 text-3xl xl:text-4xl font-black text-slate-900">Where your rupee goes this season</h2>
+              <h2 className="mt-3 font-editorial text-4xl font-semibold text-[#F5F0E8] sm:text-5xl">
+                Where your rupee goes this season
+              </h2>
             </div>
             <button
               type="button"
               onClick={() => onOpenDonate()}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer shadow-md shadow-indigo-600/20 transition-all"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E87532] to-[#F2A15C] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#070808] shadow-lg transition-all hover:brightness-110 cursor-pointer"
             >
-              <Heart className="w-4 h-4 fill-rose-300 text-rose-300" />
+              <Heart className="h-4 w-4" />
               <span>Donate now (80G Eligible)</span>
             </button>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid gap-6 md:grid-cols-3">
             {campaigns.map((campaign) => (
-              <article key={campaign.id} className="rounded-3xl border border-slate-200 overflow-hidden bg-white shadow-sm flex flex-col hover:border-indigo-300 transition-colors">
-                <div className="relative h-48 w-full">
-                  <img src={campaign.image} alt={campaign.title} className="w-full h-full object-cover" />
-                  <span className="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-950/80 text-white">
+              <article
+                key={campaign.id}
+                className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#101214] transition-all duration-300 hover:-translate-y-1 hover:border-[#E87532]/45"
+              >
+                <div className="relative h-52 w-full overflow-hidden">
+                  <img
+                    src={campaign.image}
+                    alt={campaign.title}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#101214] via-transparent to-transparent" />
+                  <span className="absolute left-3.5 top-3.5 rounded-full border border-white/15 bg-[#070808]/80 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#F2A15C] backdrop-blur-md">
                     {campaign.badge}
                   </span>
                 </div>
-                <div className="p-5 flex-1 flex flex-col justify-between">
+                <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
-                    <h3 className="font-extrabold text-slate-900 text-base">{campaign.title}</h3>
-                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">{campaign.tagline}</p>
-                    <div className="mt-4">
-                      <div className="flex justify-between text-xs font-semibold text-slate-500 mb-1">
+                    <h3 className="text-lg font-bold text-[#F5F0E8]">{campaign.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#A7A39B]">{campaign.tagline}</p>
+                    <div className="mt-5">
+                      <div className="mb-1.5 flex justify-between text-xs font-semibold text-[#C7C2B8]">
                         <span>₹{campaign.raisedAmount.toLocaleString('en-IN')} raised</span>
-                        <span>{progress(campaign.raisedAmount, campaign.targetAmount)}%</span>
+                        <span className="font-mono text-[#F2A15C]">
+                          {progress(campaign.raisedAmount, campaign.targetAmount)}%
+                        </span>
                       </div>
-                      <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
+                      <div className="h-2 overflow-hidden rounded-full bg-white/10">
                         <div
-                          className="h-full bg-gradient-to-r from-indigo-600 to-purple-600"
+                          className="h-full rounded-full bg-gradient-to-r from-[#E87532] to-[#F2A15C]"
                           style={{ width: `${progress(campaign.raisedAmount, campaign.targetAmount)}%` }}
                         />
                       </div>
-                      <p className="mt-2 text-[11px] text-slate-400">{campaign.donorsCount} donors · goal ₹{campaign.targetAmount.toLocaleString('en-IN')}</p>
+                      <p className="mt-2 text-[11px] text-[#8F8D87]">
+                        {campaign.donorsCount} donors · goal ₹{campaign.targetAmount.toLocaleString('en-IN')}
+                      </p>
                     </div>
-                    <p className="mt-3 text-xs font-medium text-indigo-700">{campaign.impactText}</p>
+                    <p className="mt-3 text-xs font-medium text-[#F2A15C]">{campaign.impactText}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => onOpenDonate(campaign.title)}
-                    className="mt-4 w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl border border-[#E87532]/40 bg-[#E87532]/15 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#F2A15C] transition-all hover:bg-[#E87532] hover:text-[#070808] cursor-pointer"
                   >
-                    <Heart className="w-3.5 h-3.5 fill-rose-300 text-rose-300" />
+                    <Heart className="h-3.5 w-3.5" />
                     <span>Support this drive</span>
                   </button>
                 </div>
@@ -219,35 +437,44 @@ export default function HomePage({ onNavigate, onOpenDonate, onOpenCounseling })
       </section>
 
       {/* Interactive 80G Tax Calculator Section */}
-      <section className="py-12 bg-slate-100/70">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#0B0C0D] py-16 border-t border-white/[0.06]">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <TaxCalculator onOpenDonate={onOpenDonate} />
         </div>
       </section>
 
       {/* Testimonials */}
-      <section className="py-20 bg-white">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+      <section className="bg-[#070808] py-24 border-t border-white/[0.06]">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <span className="inline-flex rounded-full border border-[#E87532]/30 bg-[#E87532]/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#F2A15C]">
               Community Voices
             </span>
-            <h2 className="mt-2 text-3xl font-black text-slate-900">Lives changed on the ground</h2>
+            <h2 className="mt-3 font-editorial text-4xl font-semibold text-[#F5F0E8] sm:text-5xl">
+              Lives changed on the ground
+            </h2>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid gap-6 md:grid-cols-3">
             {TESTIMONIALS.map((item) => (
-              <figure key={item.author} className="bg-slate-50/70 rounded-3xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
+              <figure
+                key={item.author}
+                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#101214] p-6"
+              >
                 <div>
-                  <Quote className="w-6 h-6 text-indigo-400" />
-                  <blockquote className="mt-3 text-xs sm:text-sm text-slate-700 leading-relaxed italic">
-                    "{item.quote}"
+                  <Quote className="h-6 w-6 text-[#E87532]/80" />
+                  <blockquote className="mt-4 text-sm italic leading-relaxed text-[#D5CFC4]">
+                    &ldquo;{item.quote}&rdquo;
                   </blockquote>
                 </div>
-                <figcaption className="mt-5 flex items-center gap-3 pt-4 border-t border-slate-200/60">
-                  <img src={item.image} alt={item.author} className="w-11 h-11 rounded-full object-cover" />
+                <figcaption className="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">
+                  <img
+                    src={item.image}
+                    alt={item.author}
+                    className="h-11 w-11 rounded-full object-cover ring-1 ring-[#E87532]/40"
+                  />
                   <div>
-                    <div className="text-xs sm:text-sm font-bold text-slate-900">{item.author}</div>
-                    <div className="text-[11px] text-slate-500">{item.role}</div>
+                    <div className="text-sm font-bold text-[#F5F0E8]">{item.author}</div>
+                    <div className="text-xs text-[#8F8D87]">{item.role}</div>
                   </div>
                 </figcaption>
               </figure>
@@ -257,22 +484,52 @@ export default function HomePage({ onNavigate, onOpenDonate, onOpenCounseling })
       </section>
 
       {/* Chapters & Questions Grid */}
-      <section className="py-20 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
+      <section className="border-t border-white/[0.07] bg-[#0B0C0D] py-24">
+        <div className="mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
-              Where we work
+            <span className="inline-flex rounded-full border border-[#E87532]/30 bg-[#E87532]/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#F2A15C]">
+              Where We Work
             </span>
-            <h2 className="mt-2 text-3xl font-black text-slate-900">Chapters across Uttar Pradesh</h2>
-            <div className="mt-6 space-y-4">
+            <h2 className="mt-3 font-editorial text-4xl font-semibold text-[#F5F0E8]">
+              Chapters across Uttar Pradesh
+            </h2>
+            <div className="mt-6 h-72 overflow-hidden rounded-3xl border border-white/10 bg-[#111314] shadow-[0_20px_70px_rgba(0,0,0,0.4)] sm:h-80">
+              <MapContainer
+                center={[26.1, 81.55]}
+                zoom={7}
+                scrollWheelZoom={false}
+                aria-label="Map of Karunam Foundation project locations"
+                className="impact-map h-full w-full"
+              >
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
+                {PROJECT_LOCATIONS.map((place) => (
+                  <CircleMarker
+                    key={place.city}
+                    center={place.position}
+                    radius={8}
+                    pathOptions={{ color: '#F2A15C', fillColor: '#E87532', fillOpacity: 0.9, weight: 2 }}
+                  >
+                    <Popup>
+                      <strong>{place.city}</strong>
+                      <br />
+                      {place.role}
+                    </Popup>
+                  </CircleMarker>
+                ))}
+              </MapContainer>
+            </div>
+            <div className="mt-6 space-y-3.5">
               {PROJECT_LOCATIONS.map((place) => (
-                <div key={place.city} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+                <div key={place.city} className="rounded-2xl border border-white/10 bg-[#101214] p-4">
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#E87532]" />
                     <div>
-                      <h3 className="font-bold text-slate-900 text-sm">{place.city}</h3>
-                      <p className="text-xs font-semibold text-indigo-700 mt-0.5">{place.role}</p>
-                      <p className="text-xs text-slate-600 mt-1">{place.activities.join(' · ')}</p>
+                      <h3 className="text-sm font-bold text-[#F5F0E8]">{place.city}</h3>
+                      <p className="mt-0.5 text-xs font-semibold text-[#F2A15C]">{place.role}</p>
+                      <p className="mt-1 text-xs text-[#A7A39B]">{place.activities.join(' · ')}</p>
                     </div>
                   </div>
                 </div>
@@ -281,23 +538,65 @@ export default function HomePage({ onNavigate, onOpenDonate, onOpenCounseling })
             <button
               type="button"
               onClick={() => onNavigate('about', 'locations')}
-              className="mt-5 text-xs font-bold text-indigo-700 inline-flex items-center gap-1 cursor-pointer hover:text-indigo-900"
+              className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#F2A15C] hover:text-[#E87532] cursor-pointer"
             >
-              <span>View detailed location maps & activities</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>View detailed location maps &amp; activities</span>
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+            <span className="inline-flex rounded-full border border-[#E87532]/30 bg-[#E87532]/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#F2A15C]">
               Questions
             </span>
-            <h2 className="mt-2 text-3xl font-black text-slate-900 mb-6">Before you give</h2>
+            <h2 className="mb-6 mt-3 font-editorial text-4xl font-semibold text-[#F5F0E8]">
+              Before you give
+            </h2>
             <FaqList items={FAQS.slice(0, 4)} />
           </div>
         </div>
       </section>
 
-      {/* Initiative Detail Modal */}
+      <div className="ember-divider" />
+
+      {/* Closing CTA */}
+      <section className="relative overflow-hidden bg-[#070808] py-24 text-[#F5F0E8] sm:py-32">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-32 left-1/2 h-96 w-[640px] -translate-x-1/2 rounded-full bg-[#E87532]/18 blur-[150px]"
+        />
+        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl">
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#E87532]">Take Action</p>
+            <h2 className="mt-5 font-editorial text-5xl font-semibold leading-[0.98] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+              Small actions. Measurable impact. Stronger communities.
+            </h2>
+          </div>
+          <div className="mt-10 flex flex-wrap gap-3.5">
+            <button
+              type="button"
+              onClick={() => onNavigate('get-involved')}
+              className="rounded-full bg-gradient-to-r from-[#E87532] to-[#F2A15C] px-7 py-4 text-xs font-bold uppercase tracking-[0.12em] text-[#070808] transition-all hover:brightness-110 cursor-pointer"
+            >
+              Become a Volunteer
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('assistance')}
+              className="rounded-full border border-white/20 px-7 py-4 text-xs font-bold uppercase tracking-[0.12em] text-[#F5F0E8] transition-colors hover:border-[#E87532] hover:text-[#F2A15C] cursor-pointer"
+            >
+              Request Assistance
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenDonate()}
+              className="rounded-full border border-white/20 px-7 py-4 text-xs font-bold uppercase tracking-[0.12em] text-[#F5F0E8] transition-colors hover:border-[#E87532] hover:text-[#F2A15C] cursor-pointer"
+            >
+              Support Our Mission
+            </button>
+          </div>
+        </div>
+      </section>
+
       <InitiativeDetailModal
         initiative={selectedInitiative}
         quotient={selectedQuotient}

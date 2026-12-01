@@ -1,0 +1,21 @@
+flowchart LR
+    V["Youth / Student Visitor"]
+    M["Community Member"]
+    D["Donor"]
+    Vol["Volunteer Applicant"]
+    A["Foundation Administrator"]
+    SYS(("Karunam Youth Emotional<br/>Support Platform"))
+    GEM["Google Gemini API"]
+    SMTP["SMTP Email Service"]
+    RZP["Razorpay Gateway (Optional)"]
+    HELP["National Helplines<br/>(Tele-MANAS 14416 / 112)"]
+
+    V <-->|"Programs, Counseling Request, Self-Help, AI Chat"| SYS
+    M <-->|"Profile Recognition, Events, AI Guidance"| SYS
+    D <-->|"Donations & 80G Tax Receipts / Verification"| SYS
+    Vol <-->|"Volunteer Application & Reference ID"| SYS
+    A <-->|"JWT Login, Record Management, Analytics & CSV Export"| SYS
+    SYS <-->|"Prompts, RAG Context & Tool Calls"| GEM
+    SYS -->|"Confirmations & Staff Alerts (or Log Fallback)"| SMTP
+    SYS <-->|"Order Creation & Payment Signature Verify"| RZP
+    SYS -.->|"Urgent Helpline Referral Numbers"| HELP

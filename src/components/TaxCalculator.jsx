@@ -15,42 +15,42 @@ export default function TaxCalculator({ onOpenDonate }) {
   const presets = [1200, 2500, 5000, 10000, 25000];
 
   return (
-    <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-indigo-800/60 relative overflow-hidden">
+    <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#111313] p-6 text-[#F5F0E8] shadow-[0_24px_80px_rgba(0,0,0,.32)] sm:p-8">
       {/* Decorative background glow */}
-      <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -right-12 -top-20 h-80 w-80 rounded-full bg-[#E87532]/[0.08] blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 -left-12 h-80 w-80 rounded-full bg-[#F2A15C]/[0.05] blur-3xl pointer-events-none" />
 
       <div className="relative z-10">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-indigo-800/40">
+        <div className="flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-2">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#E87532]/30 bg-[#E87532]/10 px-3 py-1 text-xs font-bold text-[#F2A15C]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#F2A15C]" />
               Section 80G Certified
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
               Interactive 80G Tax Savings Calculator
             </h3>
-            <p className="text-xs text-indigo-200 mt-1">
+            <p className="mt-1 text-xs text-[#A5A5A0]">
               Calculate your personal or corporate tax deduction before contributing.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-indigo-300 bg-white/5 border border-white/10 px-3 py-2 rounded-xl">
-            <Calculator className="w-4 h-4 text-amber-400" />
+          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-[#D3CEC5]">
+            <Calculator className="h-4 w-4 text-[#F2A15C]" />
             <span>50% Deduction on Taxable Income</span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6">
+        <div className="grid grid-cols-1 gap-8 pt-6 lg:grid-cols-12">
           {/* Controls Column */}
           <div className="lg:col-span-7 space-y-5">
             {/* Amount Slider & Presets */}
             <div>
-              <div className="flex justify-between items-center mb-2">
-                <label className="text-xs font-bold text-indigo-200 uppercase tracking-wider">
+              <div className="mb-2 flex items-center justify-between">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#A5A5A0]">
                   Donation Amount
                 </label>
-                <span className="text-2xl font-black text-amber-400 font-mono">
+                <span className="font-mono text-2xl font-bold text-[#F2A15C]">
                   ₹{donationAmount.toLocaleString('en-IN')}
                 </span>
               </div>
@@ -62,7 +62,7 @@ export default function TaxCalculator({ onOpenDonate }) {
                 step="500"
                 value={donationAmount}
                 onChange={(e) => setDonationAmount(Number(e.target.value))}
-                className="w-full h-2 bg-indigo-950 rounded-lg appearance-none cursor-pointer accent-amber-400"
+                className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#080909] accent-[#E87532]"
               />
 
               <div className="flex flex-wrap gap-2 mt-3">
@@ -73,8 +73,8 @@ export default function TaxCalculator({ onOpenDonate }) {
                     onClick={() => setDonationAmount(preset)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       donationAmount === preset
-                        ? 'bg-amber-400 text-slate-950 font-extrabold shadow-sm'
-                        : 'bg-white/10 hover:bg-white/20 text-indigo-100 border border-white/10'
+                        ? 'bg-[#E87532] text-[#080909] font-extrabold shadow-sm'
+                        : 'border border-white/10 bg-white/[0.04] text-[#D3CEC5] hover:bg-white/[0.08]'
                     }`}
                   >
                     ₹{preset.toLocaleString('en-IN')}
@@ -85,7 +85,7 @@ export default function TaxCalculator({ onOpenDonate }) {
 
             {/* Tax Bracket Selector */}
             <div>
-              <label className="block text-xs font-bold text-indigo-200 uppercase tracking-wider mb-2">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#A5A5A0]">
                 Your Income Tax Slab
               </label>
               <div className="grid grid-cols-3 gap-2.5">
@@ -100,12 +100,12 @@ export default function TaxCalculator({ onOpenDonate }) {
                     onClick={() => setTaxSlab(item.slab)}
                     className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                       taxSlab === item.slab
-                        ? 'bg-indigo-600/60 border-indigo-400 text-white ring-2 ring-indigo-400/30'
-                        : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+                        ? 'border-[#E87532]/70 bg-[#E87532]/10 text-[#F2A15C] ring-2 ring-[#E87532]/15'
+                        : 'border-white/10 bg-white/[0.03] text-[#D3CEC5] hover:bg-white/[0.07]'
                     }`}
                   >
                     <div className="text-xs font-bold">{item.label}</div>
-                    <div className="text-[10px] text-indigo-300 mt-0.5">{item.note}</div>
+                    <div className="mt-0.5 text-[10px] text-[#858680]">{item.note}</div>
                   </button>
                 ))}
               </div>
@@ -113,16 +113,16 @@ export default function TaxCalculator({ onOpenDonate }) {
           </div>
 
           {/* Results Summary Box */}
-          <div className="lg:col-span-5 bg-white/10 backdrop-blur-md rounded-2xl border border-white/15 p-5 flex flex-col justify-between space-y-4">
+          <div className="flex flex-col justify-between space-y-4 rounded-2xl border border-white/10 bg-[#080909] p-5 lg:col-span-5">
             <div className="space-y-3">
               <div className="flex justify-between items-center text-xs pb-2 border-b border-white/10">
-                <span className="text-indigo-200">Gross Donation:</span>
+                <span className="text-[#A5A5A0]">Gross Donation:</span>
                 <span className="font-bold text-white font-mono">₹{donationAmount.toLocaleString('en-IN')}</span>
               </div>
 
               <div className="flex justify-between items-center text-xs pb-2 border-b border-white/10">
-                <span className="text-indigo-200">Eligible 80G Deduction (50%):</span>
-                <span className="font-bold text-indigo-300 font-mono">₹{deductionAmount.toLocaleString('en-IN')}</span>
+                <span className="text-[#A5A5A0]">Eligible 80G Deduction (50%):</span>
+                <span className="font-mono font-bold text-[#F2A15C]">₹{deductionAmount.toLocaleString('en-IN')}</span>
               </div>
 
               <div className="flex justify-between items-center text-xs pb-2 border-b border-white/10">
@@ -130,14 +130,14 @@ export default function TaxCalculator({ onOpenDonate }) {
                 <span className="font-extrabold text-emerald-400 text-sm font-mono">~₹{taxSaved.toLocaleString('en-IN')}</span>
               </div>
 
-              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-center">
-                <div className="text-[11px] text-amber-200 uppercase tracking-wide">
+              <div className="rounded-xl border border-[#E87532]/25 bg-[#E87532]/[0.08] p-3 text-center">
+                <div className="text-[11px] uppercase tracking-wide text-[#A5A5A0]">
                   Real Net Out-of-Pocket Cost
                 </div>
-                <div className="text-2xl font-black text-amber-400 mt-0.5 font-mono">
+                <div className="mt-0.5 font-mono text-2xl font-bold text-[#F2A15C]">
                   ₹{effectiveCost.toLocaleString('en-IN')}
                 </div>
-                <div className="text-[10px] text-indigo-200 mt-1">
+                <div className="mt-1 text-[10px] text-[#A5A5A0]">
                   You give ₹{donationAmount.toLocaleString('en-IN')} worth of relief, but it only costs you ₹{effectiveCost.toLocaleString('en-IN')}!
                 </div>
               </div>
@@ -145,7 +145,7 @@ export default function TaxCalculator({ onOpenDonate }) {
 
             <button
               onClick={() => onOpenDonate && onOpenDonate(null, donationAmount)}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E87532] py-3 text-xs font-bold text-[#080909] shadow-lg shadow-[#E87532]/15 transition-all hover:bg-[#F2A15C] cursor-pointer"
             >
               <Heart className="w-4 h-4 fill-slate-950 text-slate-950" />
               <span>Donate ₹{donationAmount.toLocaleString('en-IN')} & Get 80G Receipt</span>

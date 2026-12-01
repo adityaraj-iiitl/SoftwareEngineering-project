@@ -57,7 +57,11 @@ class Config:
     ]
     GEMINI_EMBEDDING_MODEL = os.getenv('GEMINI_EMBEDDING_MODEL', 'text-embedding-004')
 
+    # Secure document storage (override for persistent object or volume storage)
+    DOCUMENT_UPLOAD_DIR = os.getenv('DOCUMENT_UPLOAD_DIR', '')
+
     # Default Super Admin credentials for initial setup
     ADMIN_EMAIL = os.getenv('ADMIN_EMAIL', 'admin@karunamfoundation.org')
     ADMIN_PASSWORD = os.getenv('ADMIN_PASSWORD') or 'change-me-now'
     ADMIN_NAME = os.getenv('ADMIN_NAME', 'Karunam Administrator')
+    FRONTEND_BASE_URL = os.getenv('FRONTEND_BASE_URL', 'http://localhost:5173')

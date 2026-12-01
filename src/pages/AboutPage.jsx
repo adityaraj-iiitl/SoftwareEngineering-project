@@ -33,6 +33,7 @@ export default function AboutPage({ subTab, onOpenDonate }) {
   return (
     <main>
       <PageHero
+        variant="about"
         eyebrow="About Karunam"
         title="Compassion in action, built by alumni who refused to look away"
         subtitle={`${FOUNDATION_INFO.founders}. Established ${FOUNDATION_INFO.established}. ${FOUNDATION_INFO.regNo}.`}

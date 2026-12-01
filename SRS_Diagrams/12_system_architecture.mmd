@@ -1,0 +1,30 @@
+flowchart TB
+    subgraph Client["Presentation Tier (React 19 + Vite + Tailwind)"]
+        UI1["Public Pages & Modals (Counseling, Donation, Volunteer)"]
+        UI2["KarunamAIAssistant Chat Widget"]
+        UI3["AdminPage (Analytics, Enquiries, Members)"]
+    end
+    subgraph Server["Application Tier (Flask REST API + Blueprints)"]
+        GW["CORS, Error Handlers & @admin_required JWT"]
+        BP1["Public/Support Blueprints (counseling, donation, volunteer, contact, newsletter, community)"]
+        BP2["Admin Blueprint (/api/admin/* + CSV Export)"]
+        SVC["Services & Utils (validators, email_service, payment_service, receipt_generator)"]
+    end
+    subgraph AI["AI Orchestration Tier"]
+        ENG["KarunamAIEngine (process_message)"]
+        RAG["Curated RAG Knowledge (rag_knowledge.py)"]
+        TLS["Tool Registry (11 tools in tools.py)"]
+        LLM["GeminiProvider (llm_provider.py)"]
+    end
+    subgraph Data["Data & External Tier"]
+        ORM["SQLAlchemy ORM + SQLite (instance/karunam.db)"]
+        EXT["External: Google Gemini | SMTP | Razorpay (Opt.) | Helplines"]
+    end
+    Client -->|"REST / JSON (HTTPS)"| Server
+    BP1 --> SVC
+    BP2 --> SVC
+    Server --> AI
+    ENG --> RAG & TLS & LLM
+    Server & ENG --> ORM
+    LLM --> EXT
+    SVC --> EXT

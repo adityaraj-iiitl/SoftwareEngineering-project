@@ -5,6 +5,15 @@ from app.extensions import db
 def utc_now():
     return datetime.now(timezone.utc)
 
+
+def as_utc(dt):
+    """Normalize naive SQLite datetimes to UTC for safe comparisons."""
+    if dt is None:
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
 class ContactMessage(db.Model):
     __tablename__ = 'contact_messages'
     
@@ -47,6 +56,17 @@ class VolunteerApplication(db.Model):
     status = db.Column(db.String(20), default='pending')  # pending, approved, contacted, rejected
     admin_notes = db.Column(db.Text, nullable=True)
     created_at = db.Column(db.DateTime, default=utc_now)
+    skills_json = db.Column(db.Text, default='[]')
+    latitude = db.Column(db.Float, nullable=True)
+    longitude = db.Column(db.Float, nullable=True)
+    experience_years = db.Column(db.Integer, default=0)
+    workload_limit = db.Column(db.Integer, default=5)
+
+    def get_skills(self):
+        try:
+            return json.loads(self.skills_json or '[]')
+        except Exception:
+            return []
 
     def to_dict(self):
         return {
@@ -62,7 +82,12 @@ class VolunteerApplication(db.Model):
             'message': self.message,
             'status': self.status,
             'admin_notes': self.admin_notes,
-            'created_at': self.created_at.isoformat() if self.created_at else None
+            'created_at': self.created_at.isoformat() if self.created_at else None,
+            'skills': self.get_skills(),
+            'latitude': self.latitude,
+            'longitude': self.longitude,
+            'experience_years': self.experience_years,
+            'workload_limit': self.workload_limit
         }
 
 class CounselingBooking(db.Model):
@@ -250,6 +275,39 @@ class AdminUser(db.Model):
             'last_login': self.last_login.isoformat() if self.last_login else None
         }
 
+class User(db.Model):
+    __tablename__ = 'users'
+
+    id = db.Column(db.Integer, primary_key=True)
+    full_name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False, index=True)
+    phone = db.Column(db.String(20), nullable=True)
+    password_hash = db.Column(db.String(255), nullable=False)
+    role = db.Column(db.String(30), default='user')
+    is_active = db.Column(db.Boolean, default=True)
+    created_at = db.Column(db.DateTime, default=utc_now)
+    last_login = db.Column(db.DateTime, nullable=True)
+    tokens_valid_after = db.Column(db.DateTime, nullable=True)
+
+    def set_password(self, password):
+        self.password_hash = generate_password_hash(password)
+
+    def check_password(self, password):
+        return check_password_hash(self.password_hash, password)
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'full_name': self.full_name,
+            'email': self.email,
+            'phone': self.phone,
+            'role': self.role,
+            'is_active': self.is_active,
+            'created_at': self.created_at.isoformat() if self.created_at else None,
+            'last_login': self.last_login.isoformat() if self.last_login else None,
+        }
+
+
 class AuditLog(db.Model):
     __tablename__ = 'audit_logs'
 
@@ -259,6 +317,37 @@ class AuditLog(db.Model):
     details = db.Column(db.Text, nullable=True)
     ip_address = db.Column(db.String(45), nullable=True)
     created_at = db.Column(db.DateTime, default=utc_now)
+
+
+class RevokedToken(db.Model):
+    """JWT revocation list for signed-out user sessions."""
+    __tablename__ = 'revoked_tokens'
+
+    id = db.Column(db.Integer, primary_key=True)
+    jti = db.Column(db.String(64), unique=True, nullable=False, index=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True, index=True)
+    expires_at = db.Column(db.DateTime, nullable=False, index=True)
+    created_at = db.Column(db.DateTime, default=utc_now)
+
+    user = db.relationship('User', backref=db.backref('revoked_tokens', lazy=True))
+
+
+class PasswordReset(db.Model):
+    """Single-use, time-limited password reset tokens."""
+    __tablename__ = 'password_resets'
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False, index=True)
+    token = db.Column(db.String(128), unique=True, nullable=False, index=True)
+    expires_at = db.Column(db.DateTime, nullable=False, index=True)
+    used_at = db.Column(db.DateTime, nullable=True)
+    created_at = db.Column(db.DateTime, default=utc_now)
+
+    user = db.relationship('User', backref=db.backref('password_resets', lazy=True))
+
+    def is_valid(self):
+        expires = as_utc(self.expires_at)
+        return (not self.used_at) and bool(expires and expires > utc_now())
 
 
 # ============================================================================
@@ -593,3 +682,318 @@ class CommunityEvent(db.Model):
             'capacity': self.capacity,
             'registeredCount': self.registered_count
         }
+
+
+# ============================================================================
+# Social assistance operations
+# ============================================================================
+
+ASSISTANCE_STATUSES = [
+    'Submitted', 'Under Review', 'Additional Information Required', 'Approved',
+    'Rejected', 'Volunteer Assigned', 'Assistance In Progress',
+    'Assistance Delivered', 'Closed'
+]
+
+
+class AssistanceRequest(db.Model):
+    __tablename__ = 'assistance_requests'
+
+    id = db.Column(db.Integer, primary_key=True)
+    request_ref = db.Column(db.String(30), unique=True, nullable=False, index=True)
+    beneficiary_id = db.Column(db.Integer, db.ForeignKey('community_members.id'), nullable=True, index=True)
+    name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(120), nullable=True)
+    phone = db.Column(db.String(20), nullable=True)
+    category = db.Column(db.String(60), nullable=False, index=True)
+    description = db.Column(db.Text, nullable=False)
+    city = db.Column(db.String(100), nullable=True)
+    area = db.Column(db.String(100), nullable=True)
+    approximate_lat = db.Column(db.Float, nullable=True)
+    approximate_lon = db.Column(db.Float, nullable=True)
+    urgency = db.Column(db.String(20), default='standard', index=True)
+    status = db.Column(db.String(60), default='Submitted', index=True)
+    assigned_admin = db.Column(db.String(100), nullable=True)
+    beneficiary_confirmation = db.Column(db.Boolean, default=False)
+    feedback_rating = db.Column(db.Integer, nullable=True)
+    feedback_comment = db.Column(db.Text, nullable=True)
+    delivered_at = db.Column(db.DateTime, nullable=True)
+    delivered_confirmed = db.Column(db.Boolean, default=False)
+    created_at = db.Column(db.DateTime, default=utc_now)
+    updated_at = db.Column(db.DateTime, default=utc_now, onupdate=utc_now)
+
+    history = db.relationship('AssistanceStatusHistory', backref='request', lazy=True,
+                              cascade='all, delete-orphan')
+
+    def to_dict(self, include_history=False):
+        data = {
+            'id': self.id,
+            'requestRef': self.request_ref,
+            'name': self.name,
+            'email': self.email,
+            'phone': self.phone,
+            'category': self.category,
+            'description': self.description,
+            'city': self.city,
+            'area': self.area,
+            'approximateLocation': (
+                {'lat': round(self.approximate_lat, 4), 'lon': round(self.approximate_lon, 4)}
+                if self.approximate_lat is not None and self.approximate_lon is not None else None
+            ),
+            'urgency': self.urgency,
+            'status': self.status,
+            'assignedAdmin': self.assigned_admin,
+            'feedbackRating': self.feedback_rating,
+            'feedbackComment': self.feedback_comment,
+            'deliveredAt': self.delivered_at.isoformat() if self.delivered_at else None,
+            'deliveredConfirmed': self.delivered_confirmed,
+            'createdAt': self.created_at.isoformat() if self.created_at else None,
+            'updatedAt': self.updated_at.isoformat() if self.updated_at else None,
+        }
+        if include_history:
+            data['history'] = [item.to_dict() for item in sorted(
+                self.history, key=lambda entry: entry.created_at or utc_now()
+            )]
+        return data
+
+
+class AssistanceStatusHistory(db.Model):
+    __tablename__ = 'assistance_status_history'
+
+    id = db.Column(db.Integer, primary_key=True)
+    request_id = db.Column(db.Integer, db.ForeignKey('assistance_requests.id'), nullable=False, index=True)
+    from_status = db.Column(db.String(60), nullable=True)
+    to_status = db.Column(db.String(60), nullable=False)
+    actor = db.Column(db.String(100), nullable=True)
+    notes = db.Column(db.Text, nullable=True)
+    created_at = db.Column(db.DateTime, default=utc_now)
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'fromStatus': self.from_status,
+            'toStatus': self.to_status,
+            'actor': self.actor,
+            'notes': self.notes,
+            'createdAt': self.created_at.isoformat() if self.created_at else None,
+        }
+
+
+class VolunteerAssignment(db.Model):
+    __tablename__ = 'volunteer_assignments'
+
+    id = db.Column(db.Integer, primary_key=True)
+    volunteer_application_id = db.Column(
+        db.Integer, db.ForeignKey('volunteer_applications.id'), nullable=False, index=True
+    )
+    request_id = db.Column(db.Integer, db.ForeignKey('assistance_requests.id'), nullable=False, index=True)
+    match_score = db.Column(db.Float, nullable=False)
+    status = db.Column(db.String(30), default='Assigned', index=True)
+    assigned_by = db.Column(db.String(100), nullable=True)
+    accepted_at = db.Column(db.DateTime, nullable=True)
+    completed_at = db.Column(db.DateTime, nullable=True)
+    created_at = db.Column(db.DateTime, default=utc_now)
+
+    __table_args__ = (db.UniqueConstraint('volunteer_application_id', 'request_id',
+                                          name='uq_volunteer_request_assignment'),)
+
+
+class FoodDonation(db.Model):
+    __tablename__ = 'food_donations'
+
+    id = db.Column(db.Integer, primary_key=True)
+    donation_ref = db.Column(db.String(30), unique=True, nullable=False, index=True)
+    donor_name = db.Column(db.String(100), nullable=False)
+    contact = db.Column(db.String(120), nullable=False)
+    food_category = db.Column(db.String(80), nullable=False)
+    quantity = db.Column(db.Integer, nullable=False)
+    unit = db.Column(db.String(20), default='packs')
+    pickup_location = db.Column(db.String(150), nullable=False)
+    latitude = db.Column(db.Float, nullable=True)
+    longitude = db.Column(db.Float, nullable=True)
+    storage_requirements = db.Column(db.String(150), nullable=True)
+    safe_use_until = db.Column(db.DateTime, nullable=True)
+    status = db.Column(db.String(30), default='Available', index=True)
+    created_at = db.Column(db.DateTime, default=utc_now)
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'donationRef': self.donation_ref,
+            'donorName': self.donor_name,
+            'contact': self.contact,
+            'foodCategory': self.food_category,
+            'quantity': self.quantity,
+            'unit': self.unit,
+            'pickupLocation': self.pickup_location,
+            'location': (
+                {'lat': round(self.latitude, 4), 'lon': round(self.longitude, 4)}
+                if self.latitude is not None and self.longitude is not None else None
+            ),
+            'storageRequirements': self.storage_requirements,
+            'safeUseUntil': self.safe_use_until.isoformat() if self.safe_use_until else None,
+            'status': self.status,
+            'createdAt': self.created_at.isoformat() if self.created_at else None,
+        }
+
+
+class FoodDemand(db.Model):
+    __tablename__ = 'food_demands'
+
+    id = db.Column(db.Integer, primary_key=True)
+    demand_ref = db.Column(db.String(30), unique=True, nullable=False, index=True)
+    centre_name = db.Column(db.String(100), nullable=False)
+    required_quantity = db.Column(db.Integer, nullable=False)
+    unit = db.Column(db.String(20), default='packs')
+    beneficiary_count = db.Column(db.Integer, nullable=False)
+    location = db.Column(db.String(150), nullable=False)
+    latitude = db.Column(db.Float, nullable=True)
+    longitude = db.Column(db.Float, nullable=True)
+    priority = db.Column(db.String(20), default='normal', index=True)
+    required_by = db.Column(db.DateTime, nullable=True)
+    status = db.Column(db.String(30), default='Open', index=True)
+    created_at = db.Column(db.DateTime, default=utc_now)
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'demandRef': self.demand_ref,
+            'centreName': self.centre_name,
+            'requiredQuantity': self.required_quantity,
+            'unit': self.unit,
+            'beneficiaryCount': self.beneficiary_count,
+            'location': self.location,
+            'coordinates': (
+                {'lat': round(self.latitude, 4), 'lon': round(self.longitude, 4)}
+                if self.latitude is not None and self.longitude is not None else None
+            ),
+            'priority': self.priority,
+            'requiredBy': self.required_by.isoformat() if self.required_by else None,
+            'status': self.status,
+            'createdAt': self.created_at.isoformat() if self.created_at else None,
+        }
+
+
+class FoodAllocation(db.Model):
+    __tablename__ = 'food_allocations'
+
+    id = db.Column(db.Integer, primary_key=True)
+    donation_id = db.Column(db.Integer, db.ForeignKey('food_donations.id'), nullable=False)
+    demand_id = db.Column(db.Integer, db.ForeignKey('food_demands.id'), nullable=False)
+    quantity = db.Column(db.Integer, nullable=False)
+    match_score = db.Column(db.Float, nullable=False)
+    status = db.Column(db.String(30), default='Allocated', index=True)
+    allocated_by = db.Column(db.String(100), nullable=True)
+    volunteer_application_id = db.Column(db.Integer, db.ForeignKey('volunteer_applications.id'), nullable=True)
+    collected_at = db.Column(db.DateTime, nullable=True)
+    delivered_at = db.Column(db.DateTime, nullable=True)
+    delivery_notes = db.Column(db.Text, nullable=True)
+    created_at = db.Column(db.DateTime, default=utc_now)
+
+
+class DocumentUpload(db.Model):
+    __tablename__ = 'document_uploads'
+
+    id = db.Column(db.Integer, primary_key=True)
+    document_ref = db.Column(db.String(40), unique=True, nullable=False, index=True)
+    request_id = db.Column(db.Integer, db.ForeignKey('assistance_requests.id'), nullable=True, index=True)
+    applicant_name = db.Column(db.String(100), nullable=False)
+    document_category = db.Column(db.String(80), nullable=False)
+    original_filename = db.Column(db.String(255), nullable=False)
+    stored_path = db.Column(db.String(500), nullable=False)
+    mime_type = db.Column(db.String(100), nullable=False)
+    file_size = db.Column(db.Integer, nullable=False)
+    sha256 = db.Column(db.String(64), nullable=False, index=True)
+    extracted_text = db.Column(db.Text, nullable=True)
+    ai_observations = db.Column(db.Text, nullable=True)
+    verification_status = db.Column(db.String(50), default='Pending Review', index=True)
+    reviewed_by = db.Column(db.String(100), nullable=True)
+    reviewed_at = db.Column(db.DateTime, nullable=True)
+    created_at = db.Column(db.DateTime, default=utc_now)
+
+    def to_dict(self, include_path=False):
+        data = {
+            'id': self.id,
+            'documentRef': self.document_ref,
+            'requestId': self.request_id,
+            'applicantName': self.applicant_name,
+            'documentCategory': self.document_category,
+            'originalFilename': self.original_filename,
+            'mimeType': self.mime_type,
+            'fileSize': self.file_size,
+            'sha256': self.sha256,
+            'extractedText': self.extracted_text,
+            'aiObservations': self.ai_observations,
+            'verificationStatus': self.verification_status,
+            'reviewedBy': self.reviewed_by,
+            'reviewedAt': self.reviewed_at.isoformat() if self.reviewed_at else None,
+            'createdAt': self.created_at.isoformat() if self.created_at else None,
+        }
+        if include_path:
+            data['downloadPath'] = f"/api/documents/{self.id}/download"
+        return data
+
+
+class CrisisAlert(db.Model):
+    __tablename__ = 'crisis_alerts'
+
+    id = db.Column(db.Integer, primary_key=True)
+    alert_ref = db.Column(db.String(30), unique=True, nullable=False, index=True)
+    title = db.Column(db.String(150), nullable=False)
+    category = db.Column(db.String(60), nullable=False, index=True)
+    location = db.Column(db.String(150), nullable=True)
+    latitude = db.Column(db.Float, nullable=True)
+    longitude = db.Column(db.Float, nullable=True)
+    severity = db.Column(db.String(20), nullable=False, index=True)
+    severity_score = db.Column(db.Integer, nullable=False)
+    indicators_json = db.Column(db.Text, default='{}')
+    status = db.Column(db.String(30), default='Detected', index=True)
+    confirmed = db.Column(db.Boolean, default=False)
+    dismissed = db.Column(db.Boolean, default=False)
+    created_at = db.Column(db.DateTime, default=utc_now)
+    updated_at = db.Column(db.DateTime, default=utc_now, onupdate=utc_now)
+
+    def get_indicators(self):
+        try:
+            return json.loads(self.indicators_json or '{}')
+        except Exception:
+            return {}
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'alertRef': self.alert_ref,
+            'title': self.title,
+            'category': self.category,
+            'location': self.location,
+            'coordinates': (
+                {'lat': round(self.latitude, 4), 'lon': round(self.longitude, 4)}
+                if self.latitude is not None and self.longitude is not None else None
+            ),
+            'severity': self.severity,
+            'severityScore': self.severity_score,
+            'indicators': self.get_indicators(),
+            'status': self.status,
+            'confirmed': self.confirmed,
+            'dismissed': self.dismissed,
+            'createdAt': self.created_at.isoformat() if self.created_at else None,
+            'updatedAt': self.updated_at.isoformat() if self.updated_at else None,
+        }
+
+
+class CrisisResponse(db.Model):
+    __tablename__ = 'crisis_responses'
+
+    id = db.Column(db.Integer, primary_key=True)
+    alert_id = db.Column(db.Integer, db.ForeignKey('crisis_alerts.id'), nullable=False, index=True)
+    operation_ref = db.Column(db.String(30), unique=True, nullable=False, index=True)
+    title = db.Column(db.String(150), nullable=False)
+    priority = db.Column(db.String(20), default='high', index=True)
+    status = db.Column(db.String(30), default='Active', index=True)
+    progress_percent = db.Column(db.Integer, default=0)
+    assigned_volunteer_ids_json = db.Column(db.Text, default='[]')
+    resources_json = db.Column(db.Text, default='{}')
+    notes = db.Column(db.Text, nullable=True)
+    created_by = db.Column(db.String(100), nullable=True)
+    created_at = db.Column(db.DateTime, default=utc_now)
+    updated_at = db.Column(db.DateTime, default=utc_now, onupdate=utc_now)
+    closed_at = db.Column(db.DateTime, nullable=True)

@@ -1,337 +1,551 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  Heart, 
-  Menu, 
-  X, 
-  ChevronDown, 
-  Phone, 
-  ShieldCheck, 
-  ArrowRight,
+import { useEffect, useRef, useState } from 'react';
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Heart,
+  LogIn,
+  LogOut,
+  Menu,
+  Phone,
+  ShieldCheck,
   Sparkles,
+  User,
   UserCheck,
-  User
+  X,
 } from 'lucide-react';
 import { FOUNDATION_INFO } from '../data/foundationData';
 
-export default function Navbar({ 
-  activeRoute, 
-  onNavigate, 
-  onOpenDonate, 
+const ABOUT_LINKS = [
+  { label: 'Our story', route: 'about', subTab: 'story' },
+  { label: 'Vision & mission', route: 'about', subTab: 'vision' },
+  { label: 'Identity & founders', route: 'about', subTab: 'identity' },
+  { label: 'Transparency', route: 'about', subTab: 'transparency' },
+  { label: 'Project locations', route: 'about', subTab: 'locations' },
+];
+
+const AI_LINKS = [
+  { label: 'AI Social Assistance', route: 'ai-solutions', subTab: 'assistance', detail: 'AI triage & verified support paths' },
+  { label: 'AI Document Verification', route: 'ai-solutions', subTab: 'documents', detail: 'OCR intake & integrity checks' },
+  { label: 'Social Crisis Intelligence', route: 'ai-solutions', subTab: 'crisis', detail: 'Detect emerging demand & hotspots' },
+  { label: 'Smart Volunteer Matching', route: 'ai-solutions', subTab: 'volunteering', detail: 'Match skills to community needs' },
+  { label: 'Intelligent Food Distribution', route: 'ai-solutions', subTab: 'food', detail: 'Connect surplus food & demand' },
+  { label: 'Social Impact Analytics', route: 'ai-solutions', subTab: 'analytics', detail: 'Live telemetry & 80G impact' },
+];
+
+export default function Navbar({
+  activeRoute,
+  isHome,
+  onNavigate,
+  onOpenDonate,
   onOpenCounseling,
   onOpenAiChat,
   onOpenMemberModal,
-  currentMember
+  isAuthenticated,
+  currentUser,
+  onAuthRequired,
+  onLogout,
 }) {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState(null);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const headerRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const measureHeader = () => {
+      if (headerRef.current) {
+        document.documentElement.style.setProperty(
+          '--kw-header-height',
+          `${headerRef.current.offsetHeight}px`
+        );
+      }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    measureHeader();
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+    const handlePointerDown = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setOpenDropdown(null);
+        setIsMobileMenuOpen(false);
+        setUserMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpenDropdown(null);
+        setIsMobileMenuOpen(false);
+        setUserMenuOpen(false);
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', measureHeader);
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', measureHeader);
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
-  const navItems = [
-    { label: 'Home', route: 'home' },
-    { 
-      label: 'About Us', 
-      route: 'about',
-      hasDropdown: true,
-      subItems: [
-        { label: 'Overview & Story', route: 'about', subTab: 'story' },
-        { label: 'Vision & Mission', route: 'about', subTab: 'vision' },
-        { label: 'Our Identity & Founders', route: 'about', subTab: 'identity' },
-        { label: '80G & Financial Transparency', route: 'about', subTab: 'transparency' },
-        { label: 'Project Locations', route: 'about', subTab: 'locations' }
-      ]
-    },
-    { label: 'Our Activities', route: 'activities' },
-    { label: 'Get Involved', route: 'get-involved' },
-    { label: 'Find a Mentor', route: 'mentors' },
-    { label: 'Contact', route: 'contact' }
-  ];
-
-  const handleNavClick = (route, subTab = null) => {
-    onNavigate(route, subTab);
+  const closeMenus = () => {
+    setOpenDropdown(null);
     setIsMobileMenuOpen(false);
-    setIsAboutDropdownOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setMobileSection(null);
+    setUserMenuOpen(false);
   };
 
+  const handleAiLinkClick = (link) => {
+    closeMenus();
+    if (!isAuthenticated) {
+      if (onAuthRequired) {
+        onAuthRequired(link.route, link.subTab);
+      } else {
+        onNavigate('login');
+      }
+      return;
+    }
+    onNavigate(link.route, link.subTab);
+  };
+
+  const navigate = (route, subTab = null, anchor = null) => {
+    closeMenus();
+    onNavigate(route, subTab);
+    if (anchor) {
+      window.setTimeout(() => {
+        document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const openAssistant = () => {
+    closeMenus();
+    onOpenAiChat?.();
+  };
+
+  const donate = () => {
+    closeMenus();
+    onOpenDonate?.();
+  };
+
+  const openMember = () => {
+    closeMenus();
+    onOpenMemberModal?.();
+  };
+
+  const toggleDropdown = (name) => {
+    setOpenDropdown((current) => (current === name ? null : name));
+    setUserMenuOpen(false);
+  };
+
+  const isActive = (route) => activeRoute === route;
+  const navButtonClass = (active) =>
+    `inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[12px] font-medium tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E87532] cursor-pointer ${
+      active ? 'text-[#F2A15C]' : 'text-[#EAE5DC]/90 hover:text-[#F2A15C]'
+    }`;
+
+  const renderDropdownLinks = (links, mobile = false) =>
+    links.map((link) => (
+      <button
+        key={link.label}
+        type="button"
+        onClick={() => {
+          if (link.action === 'assistant') {
+            openAssistant();
+            return;
+          }
+          if (link.route === 'ai-solutions') {
+            handleAiLinkClick(link);
+            return;
+          }
+          navigate(link.route, link.subTab);
+        }}
+        className={`group flex w-full items-start justify-between gap-5 rounded-xl text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E87532] cursor-pointer ${
+          mobile ? 'px-3 py-3 hover:bg-white/5' : 'px-3.5 py-3 hover:bg-white/[0.06]'
+        }`}
+      >
+        <span>
+          <span className="block text-[13px] font-semibold text-[#F5F0E8] group-hover:text-[#F2A15C]">
+            {link.label}
+          </span>
+          {link.detail && <span className="mt-0.5 block text-[11px] text-[#8E8C86]">{link.detail}</span>}
+        </span>
+        <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#777771] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#E87532]" />
+      </button>
+    ));
+
+  const transparentHomeTop = isHome && !isScrolled && !isMobileMenuOpen;
+
   return (
-    <header className="sticky top-0 z-50 w-full transition-all duration-300">
-      {/* Top Notification / Crisis & 80G Bar */}
-      <div className="bg-gradient-to-r from-indigo-900 via-indigo-950 to-slate-900 text-white text-xs py-2 px-4 shadow-sm border-b border-indigo-800/40">
-        <div className="max-w-[1440px] mx-auto flex flex-col xl:flex-row justify-between items-center gap-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              <ShieldCheck className="w-3 h-3 mr-1 text-emerald-400" />
-              80G Tax Deductible
-            </span>
-            <span className="text-indigo-200/90 text-xs hidden sm:inline">
-              All donations are eligible for 50% tax deduction under Indian IT Act.
+    <header
+      ref={headerRef}
+      className={`${isHome ? 'fixed top-0 inset-x-0' : 'sticky top-0'} z-50 w-full text-[#F5F0E8] transition-all duration-500 ${
+        transparentHomeTop
+          ? 'bg-gradient-to-b from-[#070808]/75 via-[#070808]/30 to-transparent border-b border-transparent'
+          : 'bg-[#070808]/88 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_14px_44px_rgba(0,0,0,0.45)]'
+      }`}
+    >
+      {/* Announcement strip — seamlessly integrated into the header */}
+      <div
+        className={`transition-colors duration-500 ${
+          transparentHomeTop ? 'border-b border-white/[0.08] bg-transparent' : 'border-b border-white/[0.06] bg-white/[0.02]'
+        }`}
+      >
+        <div className="mx-auto flex min-h-8 max-w-[1600px] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-1.5 sm:px-6 lg:px-10">
+          <div className="flex items-center gap-2 text-[10px] tracking-wide text-[#D5CFC4]/90 sm:text-[11px]">
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#E87532]" />
+            <span className="font-semibold text-[#F2A15C]">80G eligible</span>
+            <span className="hidden sm:inline text-[#C9C3B8]/80">
+              Eligible donations qualify for 50% tax deduction under Section 80G.
             </span>
           </div>
-          <div className="flex items-center gap-4 text-[11px] text-indigo-200">
-            <div className="flex items-center gap-2 font-medium">
-              <Phone className="w-3 h-3 text-amber-400" />
-              <span>Youth Support:</span>
-              <a href={`tel:${FOUNDATION_INFO.contact.phone}`} className="text-white hover:text-amber-300 font-semibold underline decoration-dotted">
-                {FOUNDATION_INFO.contact.displayPhone}
-              </a>
-              {onOpenCounseling && (
-                <button
-                  type="button"
-                  onClick={onOpenCounseling}
-                  className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-500/30 hover:bg-rose-500/50 text-rose-200 border border-rose-400/30 text-[10px] font-bold cursor-pointer transition-colors"
-                >
-                  <Heart className="w-2.5 h-2.5 fill-rose-300 text-rose-300" />
-                  Free Counseling
-                </button>
-              )}
-            </div>
-            <span className="hidden md:inline text-indigo-400/60">|</span>
-            <span className="hidden md:inline text-indigo-300">
-              IIT BHU & MNNIT Alumni Initiative
-            </span>
+          <div className="flex items-center gap-3 text-[10px] tracking-wide text-[#D5CFC4]/90 sm:gap-5 sm:text-[11px]">
+            <a
+              href={`tel:${FOUNDATION_INFO.contact.phone}`}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-[#F2A15C]"
+            >
+              <Phone className="h-3 w-3 text-[#E87532]" />
+              <span className="hidden sm:inline">Youth support</span>
+              <span className="font-medium text-[#F5F0E8]">{FOUNDATION_INFO.contact.displayPhone}</span>
+            </a>
+            {onOpenCounseling && (
+              <button
+                type="button"
+                onClick={onOpenCounseling}
+                className="hidden items-center gap-1.5 whitespace-nowrap transition-colors hover:text-[#F2A15C] sm:inline-flex cursor-pointer"
+              >
+                <Heart className="h-3 w-3 text-[#E87532]" />
+                Free counselling
+              </button>
+            )}
+            <span className="hidden text-[#9A958D] lg:inline">IIT BHU & MNNIT alumni initiative</span>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation Bar */}
-      <nav 
-        className={`w-full transition-all duration-300 ${
-          isScrolled 
-            ? 'bg-white/95 backdrop-blur-md shadow-md py-3 border-b border-slate-200/80' 
-            : 'bg-white/90 backdrop-blur-sm py-4 border-b border-slate-200/50'
-        }`}
-      >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo Brand */}
-          <div 
-            onClick={() => handleNavClick('home')} 
-            className="flex items-center gap-3 cursor-pointer group"
+      <nav aria-label="Main navigation" className="relative">
+        <div className="mx-auto flex h-[66px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 lg:h-[72px] lg:px-10">
+          <button
+            type="button"
+            onClick={() => navigate('home')}
+            aria-label="Karunam home"
+            className="group flex shrink-0 items-center gap-2.5 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E87532] cursor-pointer"
           >
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-700 via-indigo-600 to-amber-500 flex items-center justify-center shadow-md shadow-indigo-600/20 group-hover:scale-105 transition-transform duration-200">
-              <Heart className="w-6 h-6 text-white fill-white/20 transition-transform group-hover:scale-110" />
-            </div>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1.5">
-                <span className="text-2xl font-extrabold tracking-tight text-slate-900 group-hover:text-indigo-700 transition-colors">
-                  Karunam
-                </span>
-                <span className="hidden sm:inline-flex text-xs uppercase tracking-wider font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200/60">
-                  Foundation
-                </span>
-              </div>
-              <span className="text-[11px] font-medium text-slate-500 -mt-0.5 tracking-tight hidden sm:block">
-                Compassion in Action • IIT BHU & MNNIT Alumni
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#E87532]/45 bg-[#E87532]/[0.12] backdrop-blur-sm transition-colors group-hover:border-[#F2A15C] group-hover:bg-[#E87532]/[0.2]">
+              <Heart className="h-[17px] w-[17px] fill-[#E87532]/20 text-[#E87532]" strokeWidth={1.8} />
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="text-[20px] font-semibold tracking-[-0.04em] text-[#F5F0E8]">
+                Karunam<span className="text-[#E87532]">.</span>
               </span>
+              <span className="mt-1 hidden text-[9px] font-medium tracking-[0.18em] text-[#C4BEB4] sm:block">
+                COMPASSION IN ACTION
+              </span>
+            </span>
+          </button>
+
+          <div className="hidden items-center gap-0.5 min-[1360px]:flex">
+            <button type="button" onClick={() => navigate('home')} className={navButtonClass(isActive('home'))}>
+              Home
+            </button>
+
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => toggleDropdown('about')}
+                aria-expanded={openDropdown === 'about'}
+                aria-haspopup="true"
+                className={navButtonClass(isActive('about'))}
+              >
+                About
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform ${openDropdown === 'about' ? 'rotate-180 text-[#E87532]' : 'text-[#9A958D]'}`}
+                />
+              </button>
+              {openDropdown === 'about' && (
+                <div className="absolute left-0 top-full z-50 mt-2 w-64 rounded-2xl border border-white/10 bg-[#101213]/95 backdrop-blur-xl p-2 shadow-2xl animate-fadeIn">
+                  {ABOUT_LINKS.map((link) => (
+                    <button
+                      key={link.label}
+                      type="button"
+                      onClick={() => navigate(link.route, link.subTab)}
+                      className="w-full rounded-xl px-3.5 py-2.5 text-left text-[12px] text-[#D2CEC6] transition-colors hover:bg-white/[0.06] hover:text-[#F2A15C] cursor-pointer"
+                    >
+                      {link.label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
+
+            <button type="button" onClick={() => navigate('home', null, 'impact')} className={navButtonClass(false)}>
+              Our Impact
+            </button>
+
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => toggleDropdown('ai')}
+                aria-expanded={openDropdown === 'ai'}
+                aria-haspopup="true"
+                className={`${navButtonClass(openDropdown === 'ai' || isActive('ai-solutions'))} relative`}
+              >
+                <span className="absolute left-1.5 top-2 h-1.5 w-1.5 rounded-full bg-[#E87532] shadow-[0_0_8px_#E87532]" />
+                <span className="pl-2">AI Solutions</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform ${openDropdown === 'ai' ? 'rotate-180 text-[#E87532]' : 'text-[#9A958D]'}`}
+                />
+              </button>
+              {openDropdown === 'ai' && (
+                <div className="absolute left-0 top-full z-50 mt-2 w-[320px] rounded-2xl border border-white/10 bg-[#101213]/95 backdrop-blur-xl p-2 shadow-2xl animate-fadeIn">
+                  <div className="flex items-center justify-between px-3.5 pb-2 pt-2">
+                    <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#E87532]">
+                      Karunam Intelligence
+                    </span>
+                    {!isAuthenticated && (
+                      <span className="rounded-full border border-[#E87532]/30 bg-[#E87532]/10 px-2 py-0.5 text-[9px] font-semibold text-[#F2A15C]">
+                        Sign in required
+                      </span>
+                    )}
+                  </div>
+                  {renderDropdownLinks(AI_LINKS)}
+                </div>
+              )}
+            </div>
+
+            <button type="button" onClick={() => navigate('get-involved')} className={navButtonClass(isActive('get-involved'))}>
+              Get Involved
+            </button>
+            <button type="button" onClick={() => navigate('assistance')} className={navButtonClass(isActive('assistance'))}>
+              Get Assistance
+            </button>
+            <button type="button" onClick={() => navigate('mentors')} className={navButtonClass(isActive('mentors'))}>
+              Find a Mentor
+            </button>
+            <button type="button" onClick={() => navigate('contact')} className={navButtonClass(isActive('contact'))}>
+              Contact
+            </button>
           </div>
 
-          {/* Desktop Nav Items */}
-          <div className="hidden xl:flex items-center gap-1">
-            {navItems.map((item) => (
-              <div 
-                key={item.label}
-                className="relative"
-                onMouseEnter={() => item.hasDropdown && setIsAboutDropdownOpen(true)}
-                onMouseLeave={() => item.hasDropdown && setIsAboutDropdownOpen(false)}
-              >
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            {isAuthenticated ? (
+              <div className="relative">
                 <button
-                  onClick={() => handleNavClick(item.route)}
-                  className={`px-3 py-2 rounded-xl text-base font-semibold transition-all duration-150 flex items-center gap-1.5 ${
-                    activeRoute === item.route
-                      ? 'bg-indigo-50 text-indigo-700 font-bold'
-                      : 'text-slate-700 hover:text-indigo-600 hover:bg-slate-100/70'
-                  }`}
+                  type="button"
+                  onClick={() => {
+                    setUserMenuOpen((open) => !open);
+                    setOpenDropdown(null);
+                  }}
+                  title={`Signed in as ${currentUser?.full_name || 'Member'}`}
+                  className="hidden h-9 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] backdrop-blur-md px-3 text-[11px] font-medium text-[#F5F0E8] transition-colors hover:border-[#E87532]/60 hover:text-[#F2A15C] sm:inline-flex cursor-pointer"
                 >
-                  {item.label}
-                  {item.hasDropdown && (
-                    <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isAboutDropdownOpen ? 'rotate-180 text-indigo-600' : 'text-slate-400'}`} />
-                  )}
+                  <UserCheck className="h-3.5 w-3.5 text-[#F2A15C]" />
+                  <span className="max-w-[84px] truncate">{currentUser?.full_name?.split(' ')[0] || 'Account'}</span>
+                  <ChevronDown className={`h-3 w-3 transition-transform ${userMenuOpen ? 'rotate-180' : ''}`} />
                 </button>
-
-                {/* About Us Dropdown */}
-                {item.hasDropdown && isAboutDropdownOpen && (
-                  <div className="absolute top-full left-0 w-64 pt-2 z-50 animate-fadeIn">
-                    <div className="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-2 overflow-hidden ring-1 ring-black/5">
-                      {item.subItems.map((sub) => (
-                        <button
-                          key={sub.label}
-                          onClick={() => handleNavClick(sub.route, sub.subTab)}
-                          className="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors flex items-center justify-between group"
-                        >
-                          <span>{sub.label}</span>
-                          <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
-                        </button>
-                      ))}
+                {userMenuOpen && (
+                  <div className="absolute right-0 top-full z-50 mt-2 w-60 rounded-2xl border border-white/10 bg-[#101213]/95 backdrop-blur-xl p-2 shadow-2xl animate-fadeIn">
+                    <div className="border-b border-white/10 px-3.5 py-2.5">
+                      <p className="truncate text-xs font-bold text-[#F5F0E8]">{currentUser?.full_name}</p>
+                      <p className="truncate text-[10px] text-[#8E8C86]">{currentUser?.email}</p>
+                      <span className="mt-1.5 inline-block rounded-full border border-[#E87532]/30 bg-[#E87532]/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#F2A15C]">
+                        {currentUser?.role || 'user'}
+                      </span>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => navigate('ai-solutions', 'assistance')}
+                      className="mt-1 flex w-full items-center gap-2 rounded-xl px-3.5 py-2.5 text-left text-[12px] text-[#D2CEC6] transition-colors hover:bg-white/[0.06] hover:text-[#F2A15C] cursor-pointer"
+                    >
+                      <Sparkles className="h-3.5 w-3.5 text-[#E87532]" /> AI Solutions Hub
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setUserMenuOpen(false);
+                        onOpenMemberModal?.();
+                      }}
+                      className="flex w-full items-center gap-2 rounded-xl px-3.5 py-2.5 text-left text-[12px] text-[#D2CEC6] transition-colors hover:bg-white/[0.06] hover:text-[#F2A15C] cursor-pointer"
+                    >
+                      <User className="h-3.5 w-3.5" /> Community Profile
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setUserMenuOpen(false);
+                        onLogout?.();
+                      }}
+                      className="flex w-full items-center gap-2 rounded-xl px-3.5 py-2.5 text-left text-[12px] text-rose-400 transition-colors hover:bg-rose-500/10 hover:text-rose-300 cursor-pointer"
+                    >
+                      <LogOut className="h-3.5 w-3.5" /> Sign Out
+                    </button>
                   </div>
                 )}
               </div>
-            ))}
-          </div>
-
-          {/* Action CTAs: AI Assistant, Member & Donate Button */}
-          <div className="flex items-center gap-2">
-            {onOpenMemberModal && (
-              <button
-                type="button"
-                onClick={onOpenMemberModal}
-                className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-all cursor-pointer"
-                title={currentMember ? `Signed in as ${currentMember.name}` : "Member Sign In / Registration"}
-              >
-                {currentMember ? (
-                  <>
-                    <UserCheck className="w-3.5 h-3.5 text-emerald-600" />
-                    <span className="max-w-[70px] truncate">{currentMember.name.split(' ')[0]}</span>
-                  </>
-                ) : (
-                  <>
-                    <User className="w-3.5 h-3.5 text-slate-500" />
-                    <span>Member</span>
-                  </>
-                )}
-              </button>
+            ) : (
+              <div className="hidden sm:flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => navigate('login')}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.04] backdrop-blur-md px-3.5 text-[11px] font-medium text-[#F5F0E8] transition-all hover:border-[#E87532]/60 hover:text-[#F2A15C] cursor-pointer"
+                >
+                  <LogIn className="h-3.5 w-3.5 text-[#E87532]" />
+                  <span>Sign In</span>
+                </button>
+              </div>
             )}
 
             {onOpenAiChat && (
               <button
                 type="button"
-                onClick={onOpenAiChat}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm xl:text-base font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100/90 border border-indigo-200 transition-all cursor-pointer shadow-2xs group"
-                title="Open Karunam AI Assistant"
+                onClick={openAssistant}
+                title="Open Karunam AI assistant"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E87532]/55 bg-[#E87532]/[0.14] backdrop-blur-md px-3 text-[11px] font-semibold text-[#F2A15C] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E87532] hover:bg-[#E87532]/[0.24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E87532] cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-amber-500 fill-amber-400 group-hover:rotate-12 transition-transform" />
+                <Sparkles className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Ask AI</span>
               </button>
             )}
 
             <button
-              onClick={onOpenDonate}
-              aria-label="Donate Now (80G Eligible)"
-              className="relative inline-flex items-center justify-center gap-2 px-3 sm:px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 hover:from-indigo-500 hover:to-purple-600 shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
+              type="button"
+              onClick={donate}
+              aria-label="Support Our Mission"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#E87532] to-[#F2A15C] px-3.5 text-[10px] font-bold text-[#070808] shadow-[0_6px_24px_rgba(232,117,50,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F0E8] sm:px-4 sm:text-[11px] cursor-pointer"
             >
-              <Heart className="w-4 h-4 text-rose-300 fill-rose-300 animate-pulse" />
-              <span className="hidden sm:inline">Donate Now</span>
-              <span className="hidden sm:inline-block text-[10px] bg-white/20 px-1.5 py-0.5 rounded font-mono uppercase tracking-wider">
-                80G
-              </span>
+              <Heart className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Support Our Mission</span>
             </button>
 
-            {/* Mobile Hamburger Toggle */}
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="xl:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"
-              aria-label="Toggle navigation menu"
+              type="button"
+              onClick={() => {
+                setIsMobileMenuOpen((open) => !open);
+                setOpenDropdown(null);
+              }}
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] backdrop-blur-md text-[#EAE5DC] transition-colors hover:border-[#E87532]/60 hover:text-[#F2A15C] min-[1360px]:hidden cursor-pointer"
             >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Slide-down Menu */}
         {isMobileMenuOpen && (
-          <div className="xl:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 shadow-xl animate-fadeIn">
-            <div className="flex flex-col space-y-1">
-              <button
-                onClick={() => handleNavClick('home')}
-                className={`w-full text-left px-4 py-3 rounded-xl text-base font-semibold ${
-                  activeRoute === 'home' ? 'bg-indigo-50 text-indigo-700' : 'text-slate-800'
-                }`}
-              >
+          <div className="absolute inset-x-0 top-full z-50 max-h-[calc(100vh-7rem)] overflow-y-auto border-b border-white/10 bg-[#0A0B0C]/98 backdrop-blur-2xl px-4 pb-6 pt-3 shadow-2xl animate-fadeIn min-[1360px]:hidden sm:px-6">
+            <div className="mx-auto flex max-w-3xl flex-col">
+              <button type="button" onClick={() => navigate('home')} className="mobile-nav-link">
                 Home
               </button>
 
-              <div className="px-4 py-2">
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
-                  About Us
+              <button
+                type="button"
+                onClick={() => setMobileSection((value) => (value === 'about' ? null : 'about'))}
+                aria-expanded={mobileSection === 'about'}
+                className="mobile-nav-link justify-between"
+              >
+                About
+                <ChevronDown className={`h-4 w-4 transition-transform ${mobileSection === 'about' ? 'rotate-180 text-[#E87532]' : ''}`} />
+              </button>
+              {mobileSection === 'about' && (
+                <div className="mb-2 ml-3 border-l border-[#E87532]/35 pl-2">
+                  {ABOUT_LINKS.map((link) => (
+                    <button
+                      key={link.label}
+                      type="button"
+                      onClick={() => navigate(link.route, link.subTab)}
+                      className="block w-full rounded-lg px-3 py-2.5 text-left text-[12px] text-[#B9B5AD] hover:text-[#F2A15C]"
+                    >
+                      {link.label}
+                    </button>
+                  ))}
                 </div>
-                <div className="pl-2 space-y-1 border-l-2 border-indigo-100">
-                  <button
-                    onClick={() => handleNavClick('about', 'story')}
-                    className="w-full text-left py-2 text-sm font-medium text-slate-700 hover:text-indigo-600 block"
-                  >
-                    Our Story & Founders
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('about', 'vision')}
-                    className="w-full text-left py-2 text-sm font-medium text-slate-700 hover:text-indigo-600 block"
-                  >
-                    Vision & Mission
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('about', 'identity')}
-                    className="w-full text-left py-2 text-sm font-medium text-slate-700 hover:text-indigo-600 block"
-                  >
-                    Our Identity
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('about', 'transparency')}
-                    className="w-full text-left py-2 text-sm font-medium text-slate-700 hover:text-indigo-600 block"
-                  >
-                    80G & Financial Transparency
-                  </button>
-                  <button
-                    onClick={() => handleNavClick('about', 'locations')}
-                    className="w-full text-left py-2 text-sm font-medium text-slate-700 hover:text-indigo-600 block"
-                  >
-                    Project Locations
-                  </button>
-                </div>
+              )}
+
+              <button type="button" onClick={() => navigate('home', null, 'impact')} className="mobile-nav-link">
+                Our Impact
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileSection((value) => (value === 'ai' ? null : 'ai'))}
+                aria-expanded={mobileSection === 'ai'}
+                className="mobile-nav-link justify-between text-[#F2A15C]"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Sparkles className="h-4 w-4" /> AI Solutions
+                </span>
+                <ChevronDown className={`h-4 w-4 transition-transform ${mobileSection === 'ai' ? 'rotate-180' : ''}`} />
+              </button>
+              {mobileSection === 'ai' && (
+                <div className="mb-2 ml-3 border-l border-[#E87532]/35 pl-2">{renderDropdownLinks(AI_LINKS, true)}</div>
+              )}
+              <button type="button" onClick={() => navigate('get-involved')} className="mobile-nav-link">
+                Get Involved
+              </button>
+              <button type="button" onClick={() => navigate('assistance')} className="mobile-nav-link">
+                Get Assistance
+              </button>
+              <button type="button" onClick={() => navigate('mentors')} className="mobile-nav-link">
+                Find a Mentor
+              </button>
+              <button type="button" onClick={() => navigate('contact')} className="mobile-nav-link">
+                Contact
+              </button>
+
+              <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/10 pt-4">
+                {isAuthenticated ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={openMember}
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 py-3 text-xs font-medium text-[#D2CEC6]"
+                    >
+                      <UserCheck className="h-4 w-4 text-[#F2A15C]" />
+                      {currentUser?.full_name?.split(' ')[0] || 'Profile'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        closeMenus();
+                        onLogout?.();
+                      }}
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 py-3 text-xs font-semibold text-rose-300"
+                    >
+                      <LogOut className="h-4 w-4" /> Sign Out
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => navigate('login')}
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 py-3 text-xs font-medium text-[#D2CEC6]"
+                    >
+                      <LogIn className="h-4 w-4 text-[#F2A15C]" /> Sign In
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate('register')}
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E87532]/50 bg-[#E87532]/[0.12] py-3 text-xs font-semibold text-[#F2A15C]"
+                    >
+                      <User className="h-4 w-4" /> Register
+                    </button>
+                  </>
+                )}
               </div>
-
-              <button
-                onClick={() => handleNavClick('activities')}
-                className={`w-full text-left px-4 py-3 rounded-xl text-base font-semibold ${
-                  activeRoute === 'activities' ? 'bg-indigo-50 text-indigo-700' : 'text-slate-800'
-                }`}
+              <a
+                href={`tel:${FOUNDATION_INFO.contact.phone}`}
+                className="mt-4 inline-flex items-center gap-2 border-t border-white/10 pt-4 text-xs text-[#A5A5A0] hover:text-[#F2A15C]"
               >
-                Our Activities (4 Quotients)
-              </button>
-
-              <button
-                onClick={() => handleNavClick('get-involved')}
-                className={`w-full text-left px-4 py-3 rounded-xl text-base font-semibold ${
-                  activeRoute === 'get-involved' ? 'bg-indigo-50 text-indigo-700' : 'text-slate-800'
-                }`}
-              >
-                Get Involved (Volunteer & CSR)
-              </button>
-
-              <button
-                onClick={() => handleNavClick('contact')}
-                className={`w-full text-left px-4 py-3 rounded-xl text-base font-semibold ${
-                  activeRoute === 'contact' ? 'bg-indigo-50 text-indigo-700' : 'text-slate-800'
-                }`}
-              >
-                Contact Us
-              </button>
-
-              <div className="pt-4 border-t border-slate-100 flex flex-col gap-2">
-                <button
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    onOpenDonate();
-                  }}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo-600 text-white font-bold text-center shadow-md shadow-indigo-600/20"
-                >
-                  <Heart className="w-5 h-5 text-rose-300 fill-rose-300" />
-                  <span>Donate Online (80G Tax Exemption)</span>
-                </button>
-                <a
-                  href={`tel:${FOUNDATION_INFO.contact.phone}`}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-center text-sm"
-                >
-                  <Phone className="w-4 h-4 text-indigo-600" />
-                  <span>Helpline: {FOUNDATION_INFO.contact.displayPhone}</span>
-                </a>
-              </div>
+                <Phone className="h-3.5 w-3.5 text-[#E87532]" />
+                Youth support · {FOUNDATION_INFO.contact.displayPhone}
+              </a>
             </div>
           </div>
         )}

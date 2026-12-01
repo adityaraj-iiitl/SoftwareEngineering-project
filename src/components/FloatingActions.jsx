@@ -25,11 +25,11 @@ export default function FloatingActions({ onOpenCounseling, onOpenAiChat }) {
         <button
           type="button"
           onClick={onOpenAiChat}
-          className="pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-indigo-700 via-indigo-800 to-purple-800 hover:from-indigo-600 hover:to-purple-700 text-white shadow-xl shadow-indigo-900/30 hover:shadow-indigo-900/50 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer group border border-indigo-400/30 ring-2 ring-indigo-400/20"
+          className="pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#E87532] hover:bg-[#F2A15C] text-[#080909] shadow-xl shadow-[#E87532]/20 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer group border border-[#F2A15C]/40"
           title="Chat with Karunam AI — Community Engagement Manager"
           aria-label="Open Karunam AI Assistant"
         >
-          <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-amber-400 to-rose-400 flex items-center justify-center shrink-0">
+          <div className="w-5 h-5 rounded-full bg-[#080909]/15 flex items-center justify-center shrink-0">
             <Sparkles className="w-3 h-3 text-white fill-white animate-spin-slow" />
           </div>
           <span className="text-xs font-extrabold tracking-tight">

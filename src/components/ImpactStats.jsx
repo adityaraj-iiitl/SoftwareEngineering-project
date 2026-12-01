@@ -36,9 +36,9 @@ export default function ImpactStats() {
     return () => { isMounted = false; };
   }, []);
   return (
-    <div className="relative -mt-10 z-30 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div id="impact" className="relative z-30 mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8 scroll-mt-32">
       {/* Top Trust Pillars Card */}
-      <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 backdrop-blur-lg">
+      <div className="rounded-3xl border border-white/12 bg-[#101214]/95 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] backdrop-blur-lg sm:p-8">
         
         {/* Founders Badge & Legal Disclaimer */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-8 border-b border-slate-100">

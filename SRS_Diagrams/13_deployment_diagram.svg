@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="940" viewBox="0 0 1540 940">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+<marker id="arrow_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E6091"/></marker>
+<marker id="arrow_red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/></marker>
+<marker id="arrow_muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/></marker>
+<marker id="open_arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="#334155" stroke-width="1.6"/></marker>
+<marker id="inherit" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 1 1 L 12 7 L 1 13 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/></marker>
+<marker id="diamond_fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="10" orient="auto"><path d="M 1 6 L 8 1 L 15 6 L 8 11 z" fill="#334155"/></marker>
+</defs>
+<rect x="0" y="0" width="1540" height="940" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1540" height="46" fill="#0F3D5E"/>
+<text x="24" y="29" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">13. UML Deployment Diagram — Local Dev, Production Assumptions &amp; External Cloud Services</text>
+<rect x="25" y="65" width="360" height="680" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+<text x="205" y="89.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1E6091" text-anchor="middle">CLIENT TIER (USER DEVICE)</text>
+<rect x="410" y="65" width="680" height="680" rx="10" fill="#F8FAFC" stroke="#0F3D5E" stroke-width="1.4"/>
+<text x="750" y="89.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F3D5E" text-anchor="middle">HOSTING ENVIRONMENT (LOCAL DEV vs. PRODUCTION ASSUMPTION)</text>
+<rect x="1115" y="65" width="400" height="680" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/>
+<text x="1315" y="89.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309" text-anchor="middle">EXTERNAL CLOUD &amp; OPTIONAL SERVICES</text>
+<polygon points="55,155 67,143 357,143 345,155" fill="#E2E8F0" stroke="#1E6091" stroke-width="1.5"/>
+<polygon points="345,155 357,143 357,353 345,365" fill="#CBD5E1" stroke="#1E6091" stroke-width="1.5"/>
+<rect x="55" y="155" width="290" height="210" rx="0" fill="#FFFFFF" stroke="#1E6091" stroke-width="1.6"/>
+<text x="200.0" y="173.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748B" text-anchor="middle">&lt;&lt;device&gt;&gt;</text>
+<text x="200.0" y="191.4" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E6091" text-anchor="middle">Client Web Browser</text>
+<line x1="65" y1="199" x2="335" y2="199" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="69" y="213" width="262" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="200.0" y="228.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">&lt;&lt;artifact&gt;&gt; React 19 SPA Bundle</text>
+<rect x="69" y="243" width="262" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="200.0" y="258.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">CounselingModal &amp; DonationModal</text>
+<rect x="69" y="273" width="262" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="200.0" y="288.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">KarunamAIAssistant Chat Widget</text>
+<rect x="69" y="303" width="262" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="200.0" y="318.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">AdminPage (Leaflet + Chart.js)</text>
+<polygon points="440,145 452,133 767,133 755,145" fill="#E2E8F0" stroke="#0F3D5E" stroke-width="1.5"/>
+<polygon points="755,145 767,133 767,328 755,340" fill="#CBD5E1" stroke="#0F3D5E" stroke-width="1.5"/>
+<rect x="440" y="145" width="315" height="195" rx="0" fill="#FFFFFF" stroke="#0F3D5E" stroke-width="1.6"/>
+<text x="597.5" y="163.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748B" text-anchor="middle">&lt;&lt;executionEnvironment&gt;&gt;</text>
+<text x="597.5" y="181.4" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F3D5E" text-anchor="middle">Web Proxy / Dev Server</text>
+<line x1="450" y1="189" x2="745" y2="189" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="454" y="203" width="287" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="597.5" y="218.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">Dev: Vite Dev Server (:5173)</text>
+<rect x="454" y="233" width="287" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="597.5" y="248.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">Proxies /api/* -&gt; localhost:5000</text>
+<rect x="454" y="263" width="287" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="597.5" y="278.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">Prod (Assumed): Nginx + TLS</text>
+<rect x="454" y="293" width="287" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="597.5" y="308.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">Static Asset Compression</text>
+<polygon points="440,415 452,403 767,403 755,415" fill="#E2E8F0" stroke="#0F3D5E" stroke-width="1.5"/>
+<polygon points="755,415 767,403 767,663 755,675" fill="#CBD5E1" stroke="#0F3D5E" stroke-width="1.5"/>
+<rect x="440" y="415" width="315" height="260" rx="0" fill="#FFFFFF" stroke="#0F3D5E" stroke-width="1.6"/>
+<text x="597.5" y="433.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748B" text-anchor="middle">&lt;&lt;executionEnvironment&gt;&gt;</text>
+<text x="597.5" y="451.4" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F3D5E" text-anchor="middle">Flask Application Server</text>
+<line x1="450" y1="459" x2="745" y2="459" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="454" y="473" width="287" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="597.5" y="488.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">Dev: Flask WerkZeug (:5000)</text>
+<rect x="454" y="503" width="287" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="597.5" y="518.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">Prod (Assumed): Gunicorn WSGI</text>
+<rect x="454" y="533" width="287" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="597.5" y="548.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">&lt;&lt;artifact&gt;&gt; app/routes/* Blueprints</text>
+<rect x="454" y="563" width="287" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="597.5" y="578.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">&lt;&lt;artifact&gt;&gt; app/ai/KarunamAIEngine</text>
+<rect x="454" y="593" width="287" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="597.5" y="608.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">&lt;&lt;artifact&gt;&gt; app/services/* (Email/Pay)</text>
+<rect x="454" y="623" width="287" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="597.5" y="638.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">SQLAlchemy ORM Engine</text>
+<polygon points="800,445 812,433 1072,433 1060,445" fill="#E2E8F0" stroke="#0F766E" stroke-width="1.5"/>
+<polygon points="1060,445 1072,433 1072,633 1060,645" fill="#CBD5E1" stroke="#0F766E" stroke-width="1.5"/>
+<rect x="800" y="445" width="260" height="200" rx="0" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+<text x="930.0" y="463.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748B" text-anchor="middle">&lt;&lt;database&gt;&gt;</text>
+<text x="930.0" y="481.4" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E" text-anchor="middle">Database Node</text>
+<line x1="810" y1="489" x2="1050" y2="489" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="814" y="503" width="232" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="930.0" y="518.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">Dev (Implemented): SQLite 3</text>
+<rect x="814" y="533" width="232" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="930.0" y="548.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">File: instance/karunam.db</text>
+<rect x="814" y="563" width="232" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="930.0" y="578.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">Prod (Assumed): PostgreSQL</text>
+<rect x="814" y="593" width="232" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="930.0" y="608.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">14 Youth-Support Entities</text>
+<polygon points="1145,130 1157,118 1487,118 1475,130" fill="#E2E8F0" stroke="#1E6091" stroke-width="1.5"/>
+<polygon points="1475,130 1487,118 1487,253 1475,265" fill="#CBD5E1" stroke="#1E6091" stroke-width="1.5"/>
+<rect x="1145" y="130" width="330" height="135" rx="0" fill="#EFF6FF" stroke="#1E6091" stroke-width="1.6"/>
+<text x="1310.0" y="148.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748B" text-anchor="middle">&lt;&lt;external service&gt;&gt;</text>
+<text x="1310.0" y="166.4" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E6091" text-anchor="middle">Google Gemini API</text>
+<line x1="1155" y1="174" x2="1465" y2="174" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="1159" y="188" width="302" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="1310.0" y="203.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">generativelanguage.googleapis.com</text>
+<rect x="1159" y="218" width="302" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<text x="1310.0" y="233.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">Required for Live AI Chat (HTTPS)</text>
+<polygon points="1145,310 1157,298 1487,298 1475,310" fill="#E2E8F0" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="6,4"/>
+<polygon points="1475,310 1487,298 1487,433 1475,445" fill="#CBD5E1" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="6,4"/>
+<rect x="1145" y="310" width="330" height="135" rx="0" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="1310.0" y="328.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748B" text-anchor="middle">&lt;&lt;external / optional&gt;&gt;</text>
+<text x="1310.0" y="346.4" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E" text-anchor="middle">SMTP Email Server</text>
+<line x1="1155" y1="354" x2="1465" y2="354" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="1159" y="368" width="302" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" stroke-dasharray="6,4"/>
+<text x="1310.0" y="383.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">STARTTLS / Port 587</text>
+<rect x="1159" y="398" width="302" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" stroke-dasharray="6,4"/>
+<text x="1310.0" y="413.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">Optional: Simulates in Log if Off</text>
+<polygon points="1145,490 1157,478 1487,478 1475,490" fill="#E2E8F0" stroke="#B45309" stroke-width="1.5" stroke-dasharray="6,4"/>
+<polygon points="1475,490 1487,478 1487,613 1475,625" fill="#CBD5E1" stroke="#B45309" stroke-width="1.5" stroke-dasharray="6,4"/>
+<rect x="1145" y="490" width="330" height="135" rx="0" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="1310.0" y="508.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748B" text-anchor="middle">&lt;&lt;external / optional&gt;&gt;</text>
+<text x="1310.0" y="526.4" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#B45309" text-anchor="middle">Razorpay Gateway</text>
+<line x1="1155" y1="534" x2="1465" y2="534" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="1159" y="548" width="302" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" stroke-dasharray="6,4"/>
+<text x="1310.0" y="563.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">Orders &amp; HMAC Verify API</text>
+<rect x="1159" y="578" width="302" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" stroke-dasharray="6,4"/>
+<text x="1310.0" y="593.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">Optional: Active Only When Keyed</text>
+<line x1="345" y1="245" x2="440" y2="245" stroke="#1E6091" stroke-width="1.8" marker-end="url(#arrow_blue)" marker-start="url(#arrow_blue)"/>
+<rect x="351.72" y="199.5" width="80.56" height="31.0" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="392" y="211.9" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">HTTP / HTTPS</text>
+<text x="392" y="225.4" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">JSON + HTML</text>
+<line x1="595" y1="340" x2="595" y2="415" stroke="#0F3D5E" stroke-width="1.8" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="610.02" y="369.25" width="109.96000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="665" y="381.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F3D5E" text-anchor="middle">WSGI / /api Proxy</text>
+<line x1="755" y1="555" x2="800" y2="555" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="757.3" y="506.5" width="39.400000000000006" height="31.0" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="777" y="518.9" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">SQL /</text>
+<text x="777" y="532.4" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">ORM</text>
+<polyline points="755,425 1090,425 1090,198 1145,198" fill="none" stroke="#1E6091" stroke-width="1.6" marker-end="url(#arrow_blue)" marker-start="url(#arrow_blue)"/>
+<rect x="967.96" y="174.5" width="104.08000000000001" height="31.0" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="1020" y="186.9" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">HTTPS REST</text>
+<text x="1020" y="200.4" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">(GEMINI_API_KEY)</text>
+<polyline points="755,435 1080,435 1080,380 1145,380" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="995.6" y="356.25" width="68.80000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="1030" y="368.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">SMTP / TLS</text>
+<polyline points="755,675 1080,675 1080,560 1145,560" fill="none" stroke="#B45309" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="970.9" y="689.25" width="98.20000000000002" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="1020" y="701.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">HTTPS / Webhook</text>
+<polygon points="25,768 1503,768 1515,780 1515,910 25,910" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+<polyline points="1503,768 1503,780 1515,780" fill="none" stroke="#D97706" stroke-width="1.3"/>
+<text x="35" y="821.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#78350F" text-anchor="start">Deployment Topology Notes — Implemented Local Dev vs. Production Assumptions:</text>
+<text x="35" y="835.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#78350F" text-anchor="start">• Implemented Local Development: Vite dev server (port 5173) serves React SPA and proxies /api/* to local Flask server (port 5000) backed by file-based SQLite (backend/instance/karunam.db).</text>
+<text x="35" y="849.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#78350F" text-anchor="start">• Production Assumptions (Not Automated in Repo): Replace Werkzeug dev server with Gunicorn behind Nginx/TLS reverse proxy; migrate SQLite to managed PostgreSQL via DATABASE_URL; enforce strong JWT_SECRET.</text>
+<text x="35" y="863.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#78350F" text-anchor="start">• Optional External Integrations (Dashed Nodes): SMTP Email falls back to local console logging when ENABLE_EMAIL_SENDING=false; Razorpay online checkout activates only when RAZORPAY_KEY_ID / SECRET are configured; Manual UPI &amp; Bank Transfer flows remain available without Razorpay.</text>
+</svg>

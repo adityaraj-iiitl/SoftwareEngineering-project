@@ -1,0 +1,24 @@
+flowchart TD
+    Start((Start)) --> OpenAI["Open Karunam AI Assistant & Load Suggestions"]
+    OpenAI --> SendMsg["POST /api/ai/chat (message, sessionToken, memberEmail)"]
+    SendMsg --> NonEmpty{"Message non-empty?"}
+    NonEmpty -->|"No"| Err400["Return HTTP 400 Error"] --> End1((End))
+    NonEmpty -->|"Yes"| MemberLookup["Optional CommunityMember Lookup (email / member_ref)"]
+    MemberLookup --> RAG["Retrieve Top-3 Curated RAG Chunks (rag_knowledge.py)"]
+    RAG --> PersistUser["Ensure AIChatSession & Save User AIChatMessage"]
+    PersistUser --> BuildPrompt["Assemble System Prompt + Member Context + RAG + Last 5 Msgs"]
+    BuildPrompt --> CallLLM["Call Google Gemini Provider (with TOOL_DEFINITIONS)"]
+    CallLLM --> LLMOka{"Provider succeeded
+& non-empty?"}
+    LLMOka -->|"No"| Rollback["Delete Uncommitted User Msg
+& Raise 503 Unavailable"] --> ShowErr["Show Error Banner in UI"] --> End1
+    LLMOka -->|"Yes"| ToolCheck{"Tool calls
+requested?"}
+    ToolCheck -->|"Yes"| ExecTools["Execute Approved Tools
+(Search, 80G Calc, Enquiry, Navigate)"] --> CallLLM2["Second Gemini Call with Tool Results"] --> SecondOK{"Valid 2nd turn?"}
+    SecondOK -->|"No"| Rollback
+    SecondOK -->|"Yes"| SaveAsst["Save Assistant AIChatMessage
+(tool_calls_json, citations_json)
+& Update Member last_active_at"]
+    ToolCheck -->|"No"| SaveAsst
+    SaveAsst --> RenderUI["Render AI Reply, Citations & UI Actions (e.g. Modal/Navigate)"] --> End2((End))

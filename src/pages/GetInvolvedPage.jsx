@@ -96,6 +96,7 @@ export default function GetInvolvedPage({ onOpenDonate }) {
   return (
     <main>
       <PageHero
+        variant="involved"
         eyebrow="Get Involved"
         title="Give Time, Skills, or Resources — Real Change Needs All Three"
         subtitle="Students, counselors, educators, and companies can plug into ongoing drives across Kanpur, Varanasi, Prayagraj, and rural outreach clusters."
@@ -321,7 +322,7 @@ export default function GetInvolvedPage({ onOpenDonate }) {
                 <button
                   type="button"
                   onClick={() => onOpenDonate()}
-                  className="mt-5 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-indigo-950 text-xs font-bold hover:bg-indigo-50 cursor-pointer transition-colors"
+                  className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#E87532] px-5 py-3 text-xs font-bold text-[#080909] transition-colors hover:bg-[#F2A15C] cursor-pointer"
                 >
                   <Heart className="w-4 h-4 fill-rose-500 text-rose-500" />
                   <span>Open Donation Desk</span>

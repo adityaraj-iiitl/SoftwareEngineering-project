@@ -1,0 +1,48 @@
+flowchart TB
+    V["Visitor / Youth"]
+    M["Community Member"]
+    D["Donor"]
+    Vol["Volunteer Applicant"]
+    A["Administrator"]
+    GEM["Google Gemini API"]
+    SMTP["SMTP Email Service"]
+    RZP["Razorpay (Optional)"]
+
+    P1(["1.0 Public Content &<br/>Portal Delivery"])
+    P2(["2.0 Counseling Intake<br/>& Self-Help"])
+    P3(["3.0 AI Assistant &<br/>RAG Guidance"])
+    P4(["4.0 Community &<br/>Event Management"])
+    P5(["5.0 Donations &<br/>80G Receipting"])
+    P6(["6.0 Admin Triage,<br/>Analytics & Export"])
+
+    D1[("D1: Campaigns & Metrics")]
+    D2[("D2: Counseling Bookings")]
+    D3[("D3: AI Sessions, Messages & Enquiries")]
+    D4[("D4: Curated RAG Knowledge")]
+    D5[("D5: Community Members & Events")]
+    D6[("D6: Donation Receipts")]
+    D7[("D7: Contacts, Volunteers, Subscribers & Admin")]
+
+    V -->|"Browse / Contact / Newsletter"| P1
+    P1 <--> D1
+    P1 --> D7
+    V -->|"Booking Form / Breathing"| P2
+    P2 --> D2
+    P2 -->|"Notification"| SMTP
+    V & M -->|"Chat Prompt / Enquiry"| P3
+    P3 <--> D4
+    P3 <--> D3
+    P3 <--> D5
+    P3 <-->|"Inference & Tools"| GEM
+    M -->|"Profile / Event Reg"| P4
+    Vol -->|"Volunteer Form"| P4
+    P4 <--> D5
+    P4 --> D7
+    P4 --> SMTP
+    D -->|"Donation & PAN"| P5
+    P5 <-->|"Order / Verify"| RZP
+    P5 --> D6
+    P5 --> D1
+    P5 --> SMTP
+    A <-->|"JWT & Admin Actions"| P6
+    P6 <--> D1 & D2 & D3 & D5 & D6 & D7

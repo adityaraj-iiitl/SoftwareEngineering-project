@@ -47,6 +47,7 @@ export default function ContactPage({ onOpenCounseling }) {
   return (
     <main>
       <PageHero
+        variant="contact"
         eyebrow="Contact & Connect"
         title="We Are Here to Listen, Partner, and Support"
         subtitle={`Registered headquarters in Bithoor, Kanpur. Active chapters in Varanasi and Prayagraj. Hours: ${FOUNDATION_INFO.contact.hours}`}
@@ -120,10 +121,10 @@ export default function ContactPage({ onOpenCounseling }) {
                 <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 text-amber-700 flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Email Addresses</div>
-                  <div className="font-extrabold text-slate-900 text-sm mt-0.5">{FOUNDATION_INFO.contact.email}</div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">{FOUNDATION_INFO.contact.supportEmail}</div>
+                  <div className="mt-0.5 break-all text-sm font-extrabold text-slate-900">{FOUNDATION_INFO.contact.email}</div>
+                  <div className="mt-0.5 break-all text-[11px] text-slate-500">{FOUNDATION_INFO.contact.supportEmail}</div>
                 </div>
               </a>
 

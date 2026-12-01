@@ -1,0 +1,28 @@
+sequenceDiagram
+    actor U as Youth / Member
+    participant UI as KarunamAIAssistant (React)
+    participant API as AI Route & Engine (Flask)
+    participant RAG as RAG Knowledge
+    participant DB as SQLAlchemy / DB
+    participant GEM as Google Gemini API
+
+    U->>UI: Type query & send
+    UI->>API: POST /api/ai/chat (message, sessionToken, memberEmail)
+    API->>DB: Lookup optional CommunityMember
+    API->>RAG: retrieve_relevant_knowledge(query, top_k=3)
+    RAG-->>API: Top-3 curated chunks + citations
+    API->>DB: Ensure AIChatSession & insert user AIChatMessage
+    API->>GEM: generate(messages, system_prompt, TOOL_DEFINITIONS)
+    alt Provider Error or Empty Response
+        API->>DB: Delete uncommitted user message & commit
+        API-->>UI: 503 Service Unavailable
+        UI-->>U: Display error & retry prompt
+    else Provider Returns Content or Tool Calls
+        opt tool_calls present
+            API->>API: execute_tool() -> search / 80G / enquiry / navigate
+            API->>GEM: 2nd generate() with tool results
+        end
+        API->>DB: Save assistant AIChatMessage & update member last_active_at
+        API-->>UI: 200 OK {content, citations, tool_calls, actions}
+        UI-->>U: Render reply, citations & execute UI navigation
+    end

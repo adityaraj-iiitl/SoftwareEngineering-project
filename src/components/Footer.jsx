@@ -36,17 +36,17 @@ export default function Footer({ onNavigate, onOpenDonate }) {
   };
 
   return (
-    <footer className="bg-slate-950 text-slate-300 relative overflow-hidden border-t border-slate-800">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#070808] text-[#C7C2B8]">
       {/* Decorative gradient glow */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="pointer-events-none absolute left-1/4 top-0 h-96 w-96 rounded-full bg-[#E87532]/[0.08] blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-[#F2A15C]/[0.05] blur-3xl" />
 
       {/* Pre-footer Call to Action Banner */}
-      <div className="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-sm py-12 px-4 sm:px-6 lg:px-8">
+      <div className="border-b border-white/10 bg-[#0B0C0D]/80 py-12 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
         <div className="max-w-[1440px] mx-auto flex flex-col xl:flex-row items-center justify-between gap-8">
           <div className="max-w-2xl text-center xl:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 mb-3">
-              <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#E87532]/10 text-[#F2A15C] border border-[#E87532]/30 mb-3">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#F2A15C]" />
               Tax Benefits Under Section 80G
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
@@ -60,7 +60,7 @@ export default function Footer({ onNavigate, onOpenDonate }) {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={onOpenDonate}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-lg shadow-indigo-600/25 hover:shadow-indigo-600/40 transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold text-sm text-[#080909] bg-[#E87532] hover:bg-[#F2A15C] shadow-lg shadow-[#E87532]/15 transition-all duration-200 cursor-pointer"
             >
               <Heart className="w-4 h-4 text-rose-300 fill-rose-300" />
               <span>Donate Now (80G Eligible)</span>
@@ -82,16 +82,14 @@ export default function Footer({ onNavigate, onOpenDonate }) {
           {/* Col 1: Brand & Mission */}
           <div className="xl:col-span-4 space-y-5">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-amber-500 flex items-center justify-center shadow-md shadow-indigo-500/20">
+              <div className="w-10 h-10 rounded-2xl bg-[#E87532] flex items-center justify-center shadow-md shadow-[#E87532]/20">
                 <Heart className="w-5 h-5 text-white fill-white/20" />
               </div>
               <div>
                 <span className="text-xl font-extrabold text-white tracking-tight">
                   Karunam Foundation
                 </span>
-                <p className="text-[11px] text-indigo-300 font-medium">
-                  {FOUNDATION_INFO.founders}
-                </p>
+                <p className="text-[11px] text-[#F2A15C] font-medium">Compassion in Action</p>
               </div>
             </div>
 
@@ -306,11 +304,11 @@ export default function Footer({ onNavigate, onOpenDonate }) {
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
                     placeholder="Enter your email"
-                    className="flex-1 bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                    className="flex-1 bg-[#080909] border border-white/15 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#E87532]"
                   />
                   <button
                     type="submit"
-                    className="bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center cursor-pointer"
+                    className="bg-[#E87532] hover:bg-[#F2A15C] text-[#080909] px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
                   </button>

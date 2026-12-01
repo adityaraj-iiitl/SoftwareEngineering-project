@@ -88,7 +88,7 @@ export default function CounselingModal({ isOpen, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-rose-900 via-indigo-900 to-slate-900 text-white p-6 relative">
+        <div className="bg-[#111313] border-b border-[#E87532]/30 text-white p-6 relative">
           <button
             onClick={onClose}
             className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
@@ -306,7 +306,7 @@ export default function CounselingModal({ isOpen, onClose }) {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 via-rose-700 to-indigo-700 hover:from-rose-500 hover:to-indigo-600 text-white font-bold text-xs shadow-md shadow-rose-600/25 transition-all cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#E87532] hover:bg-[#F2A15C] text-[#080909] font-bold text-xs shadow-md shadow-[#E87532]/15 transition-all cursor-pointer flex items-center justify-center gap-2"
                     >
                       <Heart className="w-4 h-4 fill-white text-white" />
                       <span>{submitting ? 'Connecting...' : 'Request Free Counseling Session'}</span>

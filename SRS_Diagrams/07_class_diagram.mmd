@@ -1,0 +1,40 @@
+classDiagram
+    class CommunityMember {
+        +int id
+        +str member_ref
+        +str name
+        +str email
+        +str phone
+        +str auth_token
+        +bool is_active
+        +get_interests()
+        +get_history()
+        +add_participation()
+        +to_dict()
+    }
+    class AIChatSession {
+        +int id
+        +str session_token
+        +int member_id
+        +str topic
+        +to_dict()
+    }
+    class AIChatMessage {
+        +int id
+        +int session_id
+        +str sender
+        +str content
+        +to_dict()
+    }
+    class AIEnquiry {
+        +int id
+        +str enquiry_ref
+        +int member_id
+        +str category
+        +str urgency
+        +str status
+        +to_dict()
+    }
+    CommunityMember "1" --> "0..*" AIChatSession : optional member_id
+    CommunityMember "1" --> "0..*" AIEnquiry : optional member_id
+    AIChatSession "1" *-- "0..*" AIChatMessage : session_id (cascade)

@@ -5,6 +5,7 @@ The AI is strictly restricted to these approved operations and cannot execute ar
 """
 
 import json
+import uuid
 from datetime import datetime, timezone
 from app.extensions import db
 from app.models.models import (
@@ -16,7 +17,9 @@ from app.models.models import (
     VolunteerApplication,
     DonationReceipt,
     CounselingBooking,
-    NewsletterSubscriber
+    NewsletterSubscriber,
+    AssistanceRequest,
+    AssistanceStatusHistory
 )
 from app.ai.rag_knowledge import KARUNAM_KNOWLEDGE_BASE, retrieve_relevant_knowledge
 
@@ -116,6 +119,31 @@ TOOL_DEFINITIONS = [
                     }
                 },
                 "required": ["name", "email", "category", "message"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "create_assistance_request",
+            "description": "Create a beneficiary assistance request only after the user explicitly confirms and provides all required details.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "name": {"type": "string"},
+                    "email": {"type": "string"},
+                    "phone": {"type": "string"},
+                    "category": {
+                        "type": "string",
+                        "enum": ["Food assistance", "Education assistance", "Healthcare assistance", "Financial assistance", "Emergency assistance", "Employment assistance", "Shelter assistance", "Other social welfare"]
+                    },
+                    "description": {"type": "string"},
+                    "city": {"type": "string"},
+                    "area": {"type": "string"},
+                    "urgency": {"type": "string", "enum": ["standard", "high", "crisis"]},
+                    "confirmation": {"type": "boolean", "description": "True only after the beneficiary explicitly confirms request creation"}
+                },
+                "required": ["name", "category", "description", "confirmation"]
             }
         }
     },
@@ -380,6 +408,52 @@ def fn_submit_community_enquiry(name, email, category="General", message="", urg
     }
 
 
+def fn_create_assistance_request(name, category, description, confirmation=False,
+                                 email=None, phone=None, city=None, area=None,
+                                 urgency="standard", **kwargs):
+    if confirmation is not True:
+        return {
+            "success": False,
+            "message": "Request was not created because beneficiary confirmation was not provided."
+        }
+    if not str(name).strip() or len(str(description).strip()) < 10:
+        return {
+            "success": False,
+            "message": "Name and a sufficiently detailed description are required."
+        }
+    ref = f"REQ-{uuid.uuid4().hex[:10].upper()}"
+    item = AssistanceRequest(
+        request_ref=ref,
+        name=str(name).strip()[:100],
+        email=str(email).strip().lower() if email else None,
+        phone=str(phone).strip() if phone else None,
+        category=str(category).strip()[:60],
+        description=str(description).strip(),
+        city=str(city).strip() if city else None,
+        area=str(area).strip() if area else None,
+        urgency=str(urgency).lower(),
+        status="Submitted",
+        beneficiary_confirmation=True,
+    )
+    db.session.add(item)
+    db.session.flush()
+    db.session.add(AssistanceStatusHistory(
+        request_id=item.id,
+        from_status=None,
+        to_status="Submitted",
+        actor="AI Assistant",
+        notes="Created only after explicit beneficiary confirmation.",
+    ))
+    db.session.commit()
+    return {
+        "success": True,
+        "requestRef": ref,
+        "category": category,
+        "status": "Submitted",
+        "message": f"Your assistance request {ref} was created. You can track it with this reference.",
+    }
+
+
 def fn_get_volunteer_opportunities(interest_area=None, city=None, **kwargs):
     opportunities = [
         {
@@ -541,6 +615,7 @@ TOOL_DISPATCH = {
     "get_active_campaigns": fn_get_active_campaigns,
     "calculate_80g_tax_benefit": fn_calculate_80g_tax_benefit,
     "submit_community_enquiry": fn_submit_community_enquiry,
+    "create_assistance_request": fn_create_assistance_request,
     "get_volunteer_opportunities": fn_get_volunteer_opportunities,
     "get_personalized_recommendations": fn_get_personalized_recommendations,
     "lookup_member_profile": fn_lookup_member_profile,

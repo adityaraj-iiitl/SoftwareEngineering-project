@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1020" viewBox="0 0 1560 1020">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+<marker id="arrow_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E6091"/></marker>
+<marker id="arrow_red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/></marker>
+<marker id="arrow_muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/></marker>
+<marker id="open_arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="#334155" stroke-width="1.6"/></marker>
+<marker id="inherit" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 1 1 L 12 7 L 1 13 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/></marker>
+<marker id="diamond_fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="10" orient="auto"><path d="M 1 6 L 8 1 L 15 6 L 8 11 z" fill="#334155"/></marker>
+</defs>
+<rect x="0" y="0" width="1560" height="1020" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1560" height="46" fill="#0F3D5E"/>
+<text x="24" y="29" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">02. Level 1 Data Flow Diagram (DFD) — 6 Processes &amp; 7 Data Stores</text>
+<rect x="20" y="62" width="1520" height="120" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="110" y="81.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="middle">EXTERNAL ENTITIES</text>
+<rect x="20" y="210" width="1520" height="290" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="110" y="231.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="middle">CORE PROCESSES (1.0 – 6.0)</text>
+<rect x="20" y="530" width="1520" height="310" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="110" y="551.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="middle">DATA STORES (D1 – D7)</text>
+<rect x="20" y="865" width="1520" height="130" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+<text x="130" y="885.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B45309" text-anchor="middle">EXTERNAL SERVICE ENTITIES</text>
+<rect x="45" y="96" width="220" height="66" rx="4" fill="#EFF6FF" stroke="#1E6091" stroke-width="1.8"/>
+<text x="155.0" y="133.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">Youth / Visitor</text>
+<rect x="345" y="96" width="220" height="66" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+<text x="455.0" y="133.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">Community Member</text>
+<rect x="655" y="96" width="220" height="66" rx="4" fill="#F5F3FF" stroke="#5B21B6" stroke-width="1.8"/>
+<text x="765.0" y="133.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">Volunteer Applicant</text>
+<rect x="965" y="96" width="220" height="66" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+<text x="1075.0" y="133.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">Donor</text>
+<rect x="1275" y="96" width="235" height="66" rx="4" fill="#F1F5F9" stroke="#0F3D5E" stroke-width="1.8"/>
+<text x="1392.5" y="133.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">Administrator</text>
+<rect x="45" y="260" width="225" height="110" rx="10" fill="#EFF6FF" stroke="#1E6091" stroke-width="1.7"/>
+<line x1="45" y1="284" x2="270" y2="284" stroke="#1E6091" stroke-width="1.3"/>
+<text x="157.5" y="275.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1E6091" text-anchor="middle">1.0</text>
+<text x="157.5" y="324.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">Public Portal, Contact</text>
+<text x="157.5" y="338.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">&amp; Newsletter Intake</text>
+<rect x="295" y="260" width="225" height="110" rx="10" fill="#EFF6FF" stroke="#1E6091" stroke-width="1.7"/>
+<line x1="295" y1="284" x2="520" y2="284" stroke="#1E6091" stroke-width="1.3"/>
+<text x="407.5" y="275.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1E6091" text-anchor="middle">2.0</text>
+<text x="407.5" y="324.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">Confidential Counseling</text>
+<text x="407.5" y="338.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">Intake &amp; Self-Help</text>
+<rect x="545" y="260" width="230" height="110" rx="10" fill="#EFF6FF" stroke="#1E6091" stroke-width="1.7"/>
+<line x1="545" y1="284" x2="775" y2="284" stroke="#1E6091" stroke-width="1.3"/>
+<text x="660.0" y="275.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1E6091" text-anchor="middle">3.0</text>
+<text x="660.0" y="324.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">Karunam AI Assistant</text>
+<text x="660.0" y="338.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">&amp; RAG Orchestration</text>
+<rect x="800" y="260" width="225" height="110" rx="10" fill="#EFF6FF" stroke="#1E6091" stroke-width="1.7"/>
+<line x1="800" y1="284" x2="1025" y2="284" stroke="#1E6091" stroke-width="1.3"/>
+<text x="912.5" y="275.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1E6091" text-anchor="middle">4.0</text>
+<text x="912.5" y="324.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">Community Profile,</text>
+<text x="912.5" y="338.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">Events &amp; Volunteers</text>
+<rect x="1050" y="260" width="225" height="110" rx="10" fill="#EFF6FF" stroke="#1E6091" stroke-width="1.7"/>
+<line x1="1050" y1="284" x2="1275" y2="284" stroke="#1E6091" stroke-width="1.3"/>
+<text x="1162.5" y="275.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1E6091" text-anchor="middle">5.0</text>
+<text x="1162.5" y="324.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">Donation Processing</text>
+<text x="1162.5" y="338.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">&amp; 80G Receipting</text>
+<rect x="1300" y="260" width="220" height="110" rx="10" fill="#EFF6FF" stroke="#1E6091" stroke-width="1.7"/>
+<line x1="1300" y1="284" x2="1520" y2="284" stroke="#1E6091" stroke-width="1.3"/>
+<text x="1410.0" y="275.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1E6091" text-anchor="middle">6.0</text>
+<text x="1410.0" y="324.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">Admin Triage,</text>
+<text x="1410.0" y="338.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">Analytics &amp; CSV Export</text>
+<rect x="45" y="585" width="290" height="56" fill="#F0FDFA" stroke="none"/>
+<line x1="45" y1="585" x2="335" y2="585" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="45" y1="641" x2="335" y2="641" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="45" y1="585" x2="45" y2="641" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="79" y1="585" x2="79" y2="641" stroke="#0F766E" stroke-width="1.4"/>
+<text x="62" y="616.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">D1</text>
+<text x="207.0" y="610.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Campaigns &amp; Impact Metrics</text>
+<text x="207.0" y="623.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">(campaigns, impact_metrics)</text>
+<rect x="365" y="585" width="290" height="56" fill="#F0FDFA" stroke="none"/>
+<line x1="365" y1="585" x2="655" y2="585" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="365" y1="641" x2="655" y2="641" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="365" y1="585" x2="365" y2="641" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="399" y1="585" x2="399" y2="641" stroke="#0F766E" stroke-width="1.4"/>
+<text x="382" y="616.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">D2</text>
+<text x="527.0" y="610.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Counseling Bookings</text>
+<text x="527.0" y="623.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">(counseling_bookings)</text>
+<rect x="685" y="585" width="360" height="56" fill="#F0FDFA" stroke="none"/>
+<line x1="685" y1="585" x2="1045" y2="585" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="685" y1="641" x2="1045" y2="641" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="685" y1="585" x2="685" y2="641" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="719" y1="585" x2="719" y2="641" stroke="#0F766E" stroke-width="1.4"/>
+<text x="702" y="616.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">D3</text>
+<text x="882.0" y="610.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">AI Sessions, Messages &amp; Enquiries</text>
+<text x="882.0" y="623.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">(ai_chat_sessions, ai_chat_messages, ai_enquiries)</text>
+<rect x="1075" y="585" width="435" height="56" fill="#F0FDFA" stroke="none"/>
+<line x1="1075" y1="585" x2="1510" y2="585" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="1075" y1="641" x2="1510" y2="641" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="1075" y1="585" x2="1075" y2="641" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="1109" y1="585" x2="1109" y2="641" stroke="#0F766E" stroke-width="1.4"/>
+<text x="1092" y="616.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">D4</text>
+<text x="1309.5" y="610.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Curated Knowledge Chunks</text>
+<text x="1309.5" y="623.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">(In-Memory RAG Store — rag_knowledge.py)</text>
+<rect x="80" y="710" width="390" height="56" fill="#F0FDFA" stroke="none"/>
+<line x1="80" y1="710" x2="470" y2="710" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="80" y1="766" x2="470" y2="766" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="80" y1="710" x2="80" y2="766" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="114" y1="710" x2="114" y2="766" stroke="#0F766E" stroke-width="1.4"/>
+<text x="97" y="741.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">D5</text>
+<text x="292.0" y="735.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Community Members &amp; Events</text>
+<text x="292.0" y="748.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">(community_members, community_events)</text>
+<rect x="530" y="710" width="390" height="56" fill="#F0FDFA" stroke="none"/>
+<line x1="530" y1="710" x2="920" y2="710" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="530" y1="766" x2="920" y2="766" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="530" y1="710" x2="530" y2="766" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="564" y1="710" x2="564" y2="766" stroke="#0F766E" stroke-width="1.4"/>
+<text x="547" y="741.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">D6</text>
+<text x="742.0" y="735.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Donation &amp; 80G Receipt Records</text>
+<text x="742.0" y="748.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">(donation_receipts)</text>
+<rect x="980" y="710" width="530" height="56" fill="#F0FDFA" stroke="none"/>
+<line x1="980" y1="710" x2="1510" y2="710" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="980" y1="766" x2="1510" y2="766" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="980" y1="710" x2="980" y2="766" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="1014" y1="710" x2="1014" y2="766" stroke="#0F766E" stroke-width="1.4"/>
+<text x="997" y="741.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">D7</text>
+<text x="1262.0" y="735.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">Contacts, Volunteers, Subscribers &amp; Admin Auth</text>
+<text x="1262.0" y="748.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">(contact_messages, volunteer_applications, newsletter_subscribers, admin_users, audit_logs)</text>
+<rect x="140" y="905" width="320" height="68" rx="4" fill="#EFF6FF" stroke="#1E6091" stroke-width="1.6"/>
+<text x="300.0" y="935.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">Google Gemini API</text>
+<text x="300.0" y="951.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">(External LLM Inference)</text>
+<rect x="610" y="905" width="330" height="68" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="775.0" y="935.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">SMTP Email Service</text>
+<text x="775.0" y="951.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">(Confirmation &amp; Alert Emails / Dev Sim)</text>
+<rect x="1080" y="905" width="330" height="68" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="1245.0" y="935.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">Razorpay Payment Gateway</text>
+<text x="1245.0" y="951.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">(Optional Order &amp; Signature Verify)</text>
+<line x1="155" y1="162" x2="155" y2="260" stroke="#1E6091" stroke-width="1.5" marker-end="url(#arrow_blue)"/>
+<rect x="102.96" y="186.5" width="104.08000000000001" height="31.0" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="155" y="198.9" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">FAQs / Contact /</text>
+<text x="155" y="212.4" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">Newsletter Email</text>
+<polyline points="210,162 210,200 407,200 407,260" fill="none" stroke="#1E6091" stroke-width="1.5" marker-end="url(#arrow_blue)"/>
+<rect x="238.56" y="189.25" width="162.88000000000002" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="320" y="201.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">Booking Form / Urgent Flag</text>
+<polyline points="235,162 235,185 610,185 610,260" fill="none" stroke="#1E6091" stroke-width="1.5" marker-end="url(#arrow_blue)"/>
+<rect x="432.96" y="173.25" width="104.08000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="485" y="185.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">User Chat Prompt</text>
+<polyline points="455,162 455,225 680,225 680,260" fill="none" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="528.84" y="213.25" width="92.32000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="575" y="225.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">Member Context</text>
+<polyline points="490,162 490,205 860,205 860,260" fill="none" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="720.02" y="193.25" width="109.96000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="775" y="205.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">Auth / Event Reg.</text>
+<polyline points="765,162 765,190 945,190 945,260" fill="none" stroke="#5B21B6" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="843.84" y="177.25" width="92.32000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="890" y="189.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#5B21B6" text-anchor="middle">Volunteer Form</text>
+<polyline points="1075,162 1075,220 1162,220 1162,260" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1082.96" y="189.5" width="104.08000000000001" height="31.0" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="1135" y="201.9" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">Donation + PAN +</text>
+<text x="1135" y="215.4" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">Verify Req</text>
+<line x1="1400" y1="162" x2="1400" y2="260" stroke="#0F3D5E" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="1318.56" y="189.5" width="162.88000000000002" height="31.0" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="1400" y="201.9" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F3D5E" text-anchor="middle">JWT Login / Status Updates</text>
+<text x="1400" y="215.4" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F3D5E" text-anchor="middle">&amp; CSV Reports</text>
+<line x1="155" y1="370" x2="155" y2="585" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="62.959999999999994" y="454.5" width="104.08000000000001" height="31.0" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="115" y="466.9" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">Read Campaigns /</text>
+<text x="115" y="480.4" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">Metrics</text>
+<polyline points="200,370 200,405 1245,405 1245,710" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="437.08" y="392.25" width="115.84000000000002" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="495" y="404.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">Save Contact / Sub</text>
+<line x1="407" y1="370" x2="407" y2="585" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="363.78" y="454.5" width="86.44000000000001" height="31.0" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="407" y="466.9" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">Write Booking</text>
+<text x="407" y="480.4" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">(CARE-ID)</text>
+<polyline points="660,370 660,445 865,445 865,585" fill="none" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="698.56" y="432.25" width="162.88000000000002" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="780" y="444.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">Log Session, Msg &amp; Enquiry</text>
+<polyline points="735,370 735,425 1290,425 1290,585" fill="none" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="972.96" y="412.25" width="104.08000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="1025" y="424.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">Top-3 RAG Lookup</text>
+<polyline points="600,370 600,480 275,480 275,710" fill="none" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="312.08" y="467.25" width="115.84000000000002" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="370" y="479.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">Read/Update Member</text>
+<polyline points="870,370 870,500 400,500 400,710" fill="none" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="521.2" y="487.25" width="127.60000000000002" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="585" y="499.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">Member &amp; Event Count</text>
+<polyline points="965,370 965,465 1120,465 1120,710" fill="none" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="989.14" y="453.25" width="121.72000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="1050" y="465.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">Write Volunteer App</text>
+<polyline points="1162,370 1162,515 725,515 725,710" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="822.96" y="503.25" width="104.08000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="875" y="515.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">Save 80G Receipt</text>
+<polyline points="1110,370 1110,385 275,385 275,585" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="669.14" y="372.25" width="121.72000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="730" y="384.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">Update Raised/Meals</text>
+<polyline points="1445,370 1445,560 1495,560 1495,710" fill="none" stroke="#0F3D5E" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="1390.02" y="543.25" width="109.96000000000001" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="1445" y="555.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F3D5E" text-anchor="middle">Read/Update D1-D7</text>
+<polyline points="565,370 565,675 300,675 300,690 505,690 505,855 300,855 300,905" fill="none" stroke="#1E6091" stroke-width="1.5" marker-end="url(#arrow_blue)" marker-start="url(#arrow_blue)"/>
+<rect x="304.46" y="843.25" width="251.08000000000004" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="430" y="855.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E6091" text-anchor="middle">System Prompt + History &lt;-&gt; Gemini Output</text>
+<polyline points="485,370 485,655 670,655 670,845 775,845 775,905" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="541.52" y="833.25" width="256.96000000000004" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="670" y="845.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">Emails (Counseling, Vol, Contact, Receipt)</text>
+<polyline points="1215,370 1215,555 1055,555 1055,685 1245,685 1245,905" fill="none" stroke="#B45309" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="1169.44" y="861.25" width="151.12" height="17.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="1245" y="873.7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">Order &amp; Signature Verify</text>
+</svg>

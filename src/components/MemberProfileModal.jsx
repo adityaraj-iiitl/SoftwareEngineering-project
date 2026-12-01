@@ -27,16 +27,16 @@ const ALL_INTERESTS = [
   "Mindfulness & Value Education"
 ];
 
-export default function MemberProfileModal({ 
-  isOpen, 
-  onClose, 
-  currentMember, 
-  onMemberUpdated 
+export default function MemberProfileModal({
+  isOpen,
+  onClose,
+  currentMember,
+  currentUser,
+  onNavigate,
+  onMemberUpdated,
 }) {
   const { addToast } = useToast();
   const [isAuthMode, setIsAuthMode] = useState(!currentMember);
-  const [emailInput, setEmailInput] = useState('');
-  const [nameInput, setNameInput] = useState('');
   const [loading, setLoading] = useState(false);
 
   // Profile fields
@@ -66,37 +66,30 @@ export default function MemberProfileModal({
         smsOrWhatsappOptIn: currentMember.sms_or_whatsapp_opt_in ?? false
       });
       setIsAuthMode(false);
+    } else if (isOpen && currentUser?.email) {
+      setLoading(true);
+      apiService
+        .memberAuth({
+          email: currentUser.email,
+          name: currentUser.full_name,
+          phone: currentUser.phone,
+        })
+        .then((res) => {
+          if (res?.member) {
+            localStorage.setItem('karunam_member_email', res.member.email);
+            localStorage.setItem('karunam_member_token', res.token || '');
+            onMemberUpdated(res.member);
+            setIsAuthMode(false);
+          }
+        })
+        .catch(() => setIsAuthMode(true))
+        .finally(() => setLoading(false));
     } else {
       setIsAuthMode(true);
     }
-  }, [currentMember, isOpen]);
+  }, [currentMember, currentUser, isOpen]);
 
   if (!isOpen) return null;
-
-  const handleLoginOrRegister = async (e) => {
-    e.preventDefault();
-    if (!emailInput.trim()) return;
-
-    setLoading(true);
-    try {
-      const res = await apiService.memberAuth({
-        email: emailInput.trim(),
-        name: nameInput.trim()
-      });
-
-      if (res && res.member) {
-        localStorage.setItem('karunam_member_email', res.member.email);
-        localStorage.setItem('karunam_member_token', res.token || '');
-        onMemberUpdated(res.member);
-        addToast(res.message || 'Successfully connected profile!', 'success');
-        setIsAuthMode(false);
-      }
-    } catch (err) {
-      addToast(err.message || 'Could not verify member profile.', 'error');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleSaveProfile = async (e) => {
     e.preventDefault();
@@ -161,7 +154,7 @@ export default function MemberProfileModal({
       <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-xl max-h-[90vh] overflow-hidden flex flex-col">
         
         {/* Header */}
-        <div className="bg-gradient-to-r from-indigo-900 via-indigo-950 to-purple-950 text-white px-6 py-4 flex items-center justify-between">
+        <div className="bg-[#111313] border-b border-[#E87532]/30 text-white px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-400/30">
               <User className="w-5 h-5" />
@@ -188,56 +181,37 @@ export default function MemberProfileModal({
         {/* Modal Body */}
         <div className="p-6 overflow-y-auto flex-1 space-y-6">
           {isAuthMode ? (
-            /* Sign In / Register Form */
-            <form onSubmit={handleLoginOrRegister} className="space-y-4">
-              <div className="p-4 bg-indigo-50/80 rounded-2xl border border-indigo-100 flex items-start gap-3">
-                <Sparkles className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
-                <p className="text-xs text-indigo-950 leading-relaxed">
-                  Enter your email to connect your profile. Returning members are recognized automatically by Karunam AI with past history and personalized recommendations.
+            <div className="space-y-5">
+              <div className="flex items-start gap-3 rounded-2xl border border-[#E87532]/25 bg-[#E87532]/10 p-4">
+                <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-[#F2A15C]" />
+                <p className="text-xs leading-relaxed text-[#D5CFC4]">
+                  Your Community Profile is secured by your password-protected Karunam ID. Sign in or create an account to manage volunteering interests, preferences, and AI participation history.
                 </p>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                  Email Address *
-                </label>
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-                  <input
-                    type="email"
-                    required
-                    value={emailInput}
-                    onChange={(e) => setEmailInput(e.target.value)}
-                    placeholder="e.g. rahul.sharma@example.com"
-                    className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
-                  />
-                </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onNavigate?.('login');
+                  }}
+                  className="w-full rounded-2xl bg-gradient-to-r from-[#E87532] to-[#F2A15C] py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#070808] shadow-md transition-all hover:brightness-110 cursor-pointer"
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onNavigate?.('register');
+                  }}
+                  className="w-full rounded-2xl border border-white/15 bg-white/[0.04] py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#F5F0E8] transition-all hover:border-[#E87532]/60 hover:text-[#F2A15C] cursor-pointer"
+                >
+                  Create Account
+                </button>
               </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                  Your Full Name (If new member)
-                </label>
-                <div className="relative">
-                  <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-                  <input
-                    type="text"
-                    value={nameInput}
-                    onChange={(e) => setNameInput(e.target.value)}
-                    placeholder="e.g. Rahul Sharma"
-                    className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
-                  />
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold text-sm shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
-              >
-                {loading ? 'Verifying...' : 'Continue to Member Profile'}
-              </button>
-            </form>
+            </div>
           ) : (
             /* Member Profile & Preferences Form */
             <form onSubmit={handleSaveProfile} className="space-y-6">

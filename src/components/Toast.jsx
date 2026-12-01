@@ -34,7 +34,7 @@ export function ToastProvider({ children }) {
                 ? 'bg-slate-900/95 text-white border-slate-700/80'
                 : toast.type === 'error'
                 ? 'bg-rose-950/95 text-white border-rose-800'
-                : 'bg-indigo-950/95 text-white border-indigo-800'
+                : 'bg-[#111313] text-white border-[#E87532]/30'
             }`}
           >
             <div className="flex items-center gap-3">
