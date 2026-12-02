@@ -63,7 +63,7 @@ export default function KarunamAIAssistant({
         }
       ]);
     }
-  }, [currentMember]);
+  }, [currentMember, messages.length]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -117,10 +117,10 @@ export default function KarunamAIAssistant({
       // Automatically process any UI triggers returned by function calling
       if (res.actions && res.actions.length > 0) {
         for (const act of res.actions) {
-          if (act.action === 'open_donate' && onOpenDonate) {
-            onOpenDonate(null, act.amount || null);
-          } else if (act.action === 'open_counseling' && onOpenCounseling) {
-            onOpenCounseling();
+          if (act.action === 'open_donate' || (act.action === 'navigate' && act.targetPage === 'donate_modal')) {
+            onOpenDonate?.(null, act.amount || null);
+          } else if (act.action === 'open_counseling' || (act.action === 'navigate' && act.targetPage === 'counseling_modal')) {
+            onOpenCounseling?.();
           } else if (act.action === 'navigate' && onNavigate) {
             onNavigate(act.targetPage, act.subTab);
           }
@@ -210,17 +210,17 @@ export default function KarunamAIAssistant({
 
   return (
     <div 
-      className={`fixed z-50 transition-all duration-300 shadow-2xl flex flex-col bg-white border border-slate-200 overflow-hidden ${
+      className={`fixed z-[65] transition-all duration-300 shadow-2xl flex flex-col bg-[#111314] text-[#F5F0E8] border border-white/15 overflow-hidden ${
         isExpanded
           ? 'inset-3 sm:inset-6 sm:rounded-3xl'
           : 'bottom-4 left-4 right-4 sm:bottom-6 sm:left-auto sm:right-6 sm:w-[500px] h-[680px] max-h-[90vh] rounded-3xl'
       }`}
     >
       {/* Header */}
-      <div className="bg-[#111313] border-b border-[#E87532]/30 text-white px-5 py-3.5 flex items-center justify-between shadow-md">
+      <div className="bg-[#0B0C0D] border-b border-[#E87532]/30 text-white px-5 py-3.5 flex items-center justify-between shadow-md">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#E87532] text-[#080909] flex items-center justify-center shadow-md shadow-[#E87532]/20">
-            <Sparkles className="w-5 h-5 text-white animate-pulse" />
+          <div className="w-10 h-10 rounded-2xl bg-[#E87532] text-[#070808] flex items-center justify-center shadow-md shadow-[#E87532]/20">
+            <Sparkles className="w-5 h-5 text-[#070808]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -282,15 +282,15 @@ export default function KarunamAIAssistant({
 
       {/* Member Recognition Banner if signed in */}
       {currentMember && (
-        <div className="bg-emerald-50/90 border-b border-emerald-100 px-4 py-1.5 flex items-center justify-between text-[11px] text-emerald-900">
-          <span className="font-medium flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block mr-1" />
+        <div className="bg-emerald-500/12 border-b border-emerald-500/25 px-4 py-1.5 flex items-center justify-between text-[11px] text-emerald-200">
+          <span className="font-medium flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />
             Recognized Supporter: <strong>{currentMember.name}</strong> ({currentMember.city || 'UP Chapter'})
           </span>
           <button 
             type="button" 
             onClick={onOpenMemberModal}
-            className="text-emerald-700 underline font-semibold hover:text-emerald-900 cursor-pointer"
+            className="text-emerald-300 underline font-semibold hover:text-emerald-200 cursor-pointer"
           >
             Preferences
           </button>
@@ -336,26 +336,26 @@ export default function KarunamAIAssistant({
                   {msg.actions && msg.actions.length > 0 && (
                     <div className="mt-3 pt-2 border-t border-slate-100 flex flex-wrap gap-2">
                       {msg.actions.map((act, i) => {
-                        if (act.action === 'open_donate') {
+                        if (act.action === 'open_donate' || (act.action === 'navigate' && act.targetPage === 'donate_modal')) {
                           return (
                             <button
                               key={i}
                               type="button"
                               onClick={() => onOpenDonate && onOpenDonate(null, act.amount || null)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-xs cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E87532] hover:bg-[#F2A15C] text-[#070808] font-bold text-xs shadow-xs cursor-pointer"
                             >
-                              <Heart className="w-3.5 h-3.5 fill-white" />
+                              <Heart className="w-3.5 h-3.5 fill-[#070808] text-[#070808]" />
                               Proceed to 80G Donation {act.amount ? `(₹${act.amount})` : ''}
                             </button>
                           );
                         }
-                        if (act.action === 'open_counseling') {
+                        if (act.action === 'open_counseling' || (act.action === 'navigate' && act.targetPage === 'counseling_modal')) {
                           return (
                             <button
                               key={i}
                               type="button"
                               onClick={onOpenCounseling}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-xs cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs shadow-xs cursor-pointer"
                             >
                               <Phone className="w-3.5 h-3.5" />
                               Book Confidential Counseling
@@ -368,7 +368,7 @@ export default function KarunamAIAssistant({
                               key={i}
                               type="button"
                               onClick={() => onNavigate && onNavigate(act.targetPage, act.subTab)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs border border-indigo-200 cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E87532]/15 hover:bg-[#E87532]/25 text-[#F2A15C] font-bold text-xs border border-[#E87532]/35 cursor-pointer"
                             >
                               Go to {act.targetPage.toUpperCase()}
                               <ArrowRight className="w-3.5 h-3.5" />
@@ -400,15 +400,15 @@ export default function KarunamAIAssistant({
 
       {/* Suggestion Chips */}
       {suggestions.length > 0 && (
-        <div className="px-4 py-2 bg-white border-t border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <span className="text-xs font-bold text-slate-400 whitespace-nowrap">Suggested:</span>
+        <div className="px-4 py-2 bg-[#0B0C0D] border-t border-white/10 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <span className="text-xs font-bold text-[#A5A39C] whitespace-nowrap">Suggested:</span>
           {suggestions.slice(0, 4).map((s) => (
             <button
               key={s.id}
               type="button"
               onClick={() => handleSend(s.query)}
               disabled={loading}
-              className="text-xs whitespace-nowrap px-3 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 font-medium transition-colors border border-slate-200/60 cursor-pointer"
+              className="text-xs whitespace-nowrap px-3 py-1 rounded-full bg-[#181A1C] hover:bg-[#E87532]/20 hover:text-[#F2A15C] text-[#D3CEC5] font-medium transition-colors border border-white/12 cursor-pointer"
             >
               {s.label}
             </button>
@@ -417,14 +417,15 @@ export default function KarunamAIAssistant({
       )}
 
       {/* Input Form */}
-      <div className="p-3.5 bg-white border-t border-slate-200 flex items-end gap-2">
+      <div className="p-3.5 bg-[#0B0C0D] border-t border-white/12 flex items-end gap-2">
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
+          aria-label="Message Karunam AI"
           placeholder="Ask anything about 80G, volunteering, 4 Quotients, or donation..."
           rows={1}
-          className="flex-1 resize-none bg-slate-50 border border-slate-300 rounded-2xl px-4 py-2.5 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all max-h-24"
+          className="flex-1 resize-none bg-[#111314] border border-white/15 rounded-2xl px-4 py-2.5 text-sm text-[#F5F0E8] focus:outline-none focus:border-[#E87532] transition-all max-h-24"
         />
 
         <button

@@ -13,25 +13,34 @@ import {
 } from 'lucide-react';
 import { FOUNDATION_INFO } from '../data/foundationData';
 import { apiService } from '../services/api';
+import { useToast } from './Toast';
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer({ onNavigate, onOpenDonate }) {
+  const { addToast } = useToast();
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [subscribing, setSubscribing] = useState(false);
 
   const handleSubscribe = async (e) => {
     e.preventDefault();
-    if (newsletterEmail.trim()) {
-      try {
-        await apiService.subscribeNewsletter(newsletterEmail);
-        setSubscribed(true);
-      } catch (error) {
-        setSubscribed(false);
-        window.alert(error.message || 'Could not subscribe. Please try again.');
-      }
+    const email = newsletterEmail.trim();
+    if (!email || subscribing) return;
+    setSubscribing(true);
+    try {
+      const res = await apiService.subscribeNewsletter(email);
+      setSubscribed(true);
+      setNewsletterEmail('');
+      addToast(res?.message || 'Subscribed to Karunam impact updates!', 'success');
       setTimeout(() => {
-        setNewsletterEmail('');
         setSubscribed(false);
-      }, 4000);
+      }, 4500);
+    } catch (error) {
+      setSubscribed(false);
+      addToast(error.message || 'Could not subscribe. Please try again.', 'error');
+    } finally {
+      setSubscribing(false);
     }
   };
 
@@ -59,15 +68,17 @@ export default function Footer({ onNavigate, onOpenDonate }) {
 
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
+              type="button"
               onClick={onOpenDonate}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold text-sm text-[#080909] bg-[#E87532] hover:bg-[#F2A15C] shadow-lg shadow-[#E87532]/15 transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold text-sm text-[#070808] bg-[#E87532] hover:bg-[#F2A15C] shadow-lg shadow-[#E87532]/15 transition-all duration-200 cursor-pointer"
             >
-              <Heart className="w-4 h-4 text-rose-300 fill-rose-300" />
+              <Heart className="w-4 h-4 text-[#070808] fill-[#070808]" />
               <span>Donate Now (80G Eligible)</span>
             </button>
             <button
+              type="button"
               onClick={() => onNavigate('get-involved')}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-200 bg-slate-800 hover:bg-slate-700/80 border border-slate-700 transition-all duration-200"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold text-sm text-[#F5F0E8] bg-[#181A1C] hover:bg-[#222528] border border-white/15 transition-all duration-200 cursor-pointer"
             >
               <span>Join as a Volunteer</span>
             </button>
@@ -148,62 +159,29 @@ export default function Footer({ onNavigate, onOpenDonate }) {
               Quick Links
             </h4>
             <ul className="space-y-2.5 text-sm">
-              <li>
-                <button 
-                  onClick={() => onNavigate('home')} 
-                  className="hover:text-indigo-400 transition-colors"
-                >
-                  Home
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => onNavigate('about', 'story')} 
-                  className="hover:text-indigo-400 transition-colors"
-                >
-                  About Us & Story
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => onNavigate('about', 'vision')} 
-                  className="hover:text-indigo-400 transition-colors"
-                >
-                  Vision & Mission
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => onNavigate('about', 'transparency')} 
-                  className="hover:text-indigo-400 transition-colors"
-                >
-                  80G & Financial Transparency
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => onNavigate('activities')} 
-                  className="hover:text-indigo-400 transition-colors"
-                >
-                  Our Activities
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => onNavigate('get-involved')} 
-                  className="hover:text-indigo-400 transition-colors"
-                >
-                  Get Involved / Volunteer
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => onNavigate('contact')} 
-                  className="hover:text-indigo-400 transition-colors"
-                >
-                  Contact Us
-                </button>
-              </li>
+              {[
+                ['Home', 'home', null],
+                ['About Us & Story', 'about', 'story'],
+                ['Vision & Mission', 'about', 'vision'],
+                ['80G & Financial Transparency', 'about', 'transparency'],
+                ['Our Activities', 'activities', null],
+                ['Get Involved / Volunteer', 'get-involved', null],
+                ['Get Assistance', 'assistance', null],
+                ['Find a Mentor', 'mentors', null],
+                ['Track Beneficiary Status', 'beneficiary', null],
+                ['Volunteer Workspace', 'volunteer', null],
+                ['Contact Us', 'contact', null],
+              ].map(([label, routeName, tab]) => (
+                <li key={label}>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(routeName, tab)}
+                    className="hover:text-[#F2A15C] transition-colors cursor-pointer text-left"
+                  >
+                    {label}
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -301,14 +279,17 @@ export default function Footer({ onNavigate, onOpenDonate }) {
                   <input
                     type="email"
                     required
+                    aria-label="Email address for newsletter"
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
                     placeholder="Enter your email"
-                    className="flex-1 bg-[#080909] border border-white/15 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#E87532]"
+                    className="min-w-0 flex-1 bg-[#080909] border border-white/15 rounded-xl px-3 py-2 text-xs text-[#F5F0E8] placeholder-[#8F8D87] focus:outline-none focus:border-[#E87532]"
                   />
                   <button
                     type="submit"
-                    className="bg-[#E87532] hover:bg-[#F2A15C] text-[#080909] px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center cursor-pointer"
+                    disabled={subscribing}
+                    aria-label="Subscribe to newsletter"
+                    className="bg-[#E87532] hover:bg-[#F2A15C] disabled:opacity-60 text-[#070808] px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
                   </button>
@@ -320,46 +301,46 @@ export default function Footer({ onNavigate, onOpenDonate }) {
         </div>
 
         {/* Bottom Legal & Copyright Bar */}
-        <div className="mt-14 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-14 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A5A39C]">
           <div>
-            © {new Date().getFullYear()} Karunam Welfare Foundation. All Rights Reserved.
+            © {CURRENT_YEAR} Karunam Welfare Foundation. All Rights Reserved.
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-slate-400">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-[#C7C2B8]">
             <a
               href={FOUNDATION_INFO.donation.termsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-indigo-400 transition-colors flex items-center gap-1"
+              className="hover:text-[#F2A15C] transition-colors flex items-center gap-1"
             >
               Terms & Conditions
-              <ExternalLink className="w-3 h-3 text-slate-600" />
+              <ExternalLink className="w-3 h-3 text-[#8F8D87]" />
             </a>
             <span>•</span>
             <a
               href={FOUNDATION_INFO.donation.privacyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-indigo-400 transition-colors flex items-center gap-1"
+              className="hover:text-[#F2A15C] transition-colors flex items-center gap-1"
             >
               Privacy Policy
-              <ExternalLink className="w-3 h-3 text-slate-600" />
+              <ExternalLink className="w-3 h-3 text-[#8F8D87]" />
             </a>
             <span>•</span>
             <a
               href={FOUNDATION_INFO.donation.refundUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-indigo-400 transition-colors flex items-center gap-1"
+              className="hover:text-[#F2A15C] transition-colors flex items-center gap-1"
             >
               Cancellation & Refund Policy
-              <ExternalLink className="w-3 h-3 text-slate-600" />
+              <ExternalLink className="w-3 h-3 text-[#8F8D87]" />
             </a>
             <span>•</span>
             <button
               type="button"
               onClick={() => onNavigate && onNavigate('admin')}
-              className="hover:text-indigo-400 transition-colors cursor-pointer text-slate-500 hover:text-indigo-300"
+              className="text-[#C7C2B8] hover:text-[#F2A15C] transition-colors cursor-pointer"
             >
               Admin Portal
             </button>

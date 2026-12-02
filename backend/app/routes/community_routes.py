@@ -33,8 +33,10 @@ def member_auth():
     email = (data.get('email') or '').strip().lower()
     name = (data.get('name') or '').strip()
 
-    if not email or not validate_email_address(email):
-        return jsonify({'success': False, 'message': 'A valid email address is required.'}), 400
+    is_valid_email, email_or_err = validate_email_address(email)
+    if not is_valid_email:
+        return jsonify({'success': False, 'message': email_or_err or 'A valid email address is required.'}), 400
+    email = email_or_err
 
     member = CommunityMember.query.filter_by(email=email).first()
 

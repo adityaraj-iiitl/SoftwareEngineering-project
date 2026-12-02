@@ -117,7 +117,7 @@ export default function Navbar({
     if (anchor) {
       window.setTimeout(() => {
         document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 120);
+      }, 180);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }

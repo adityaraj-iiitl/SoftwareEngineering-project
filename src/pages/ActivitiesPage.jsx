@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   Heart, 
   Search, 
@@ -9,8 +9,10 @@ import PageHero from '../components/PageHero';
 import InitiativeDetailModal from '../components/InitiativeDetailModal';
 import TaxCalculator from '../components/TaxCalculator';
 import { ACTIVE_CAMPAIGNS, FOUR_QUOTIENTS } from '../data/foundationData';
+import { apiService } from '../services/api';
 
 function progress(raised, target) {
+  if (!target || target <= 0) return 0;
   return Math.min(100, Math.round((raised / target) * 100));
 }
 
@@ -19,6 +21,22 @@ export default function ActivitiesPage({ onOpenDonate }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedInitiative, setSelectedInitiative] = useState(null);
   const [selectedQuotient, setSelectedQuotient] = useState(null);
+  const [campaigns, setCampaigns] = useState(ACTIVE_CAMPAIGNS);
+
+  useEffect(() => {
+    let mounted = true;
+    apiService
+      .getCampaigns()
+      .then((data) => {
+        if (mounted && Array.isArray(data) && data.length > 0) {
+          setCampaigns(data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   // Flatten initiatives for filtering & searching
   const allInitiatives = FOUR_QUOTIENTS.flatMap((q) =>
@@ -65,11 +83,12 @@ export default function ActivitiesPage({ onOpenDonate }) {
               {/* Filter Pills */}
               <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
                 <button
+                  type="button"
                   onClick={() => setSelectedFilter('all')}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                     selectedFilter === 'all'
-                      ? 'bg-slate-900 text-white shadow-sm'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                      ? 'bg-[#E87532] border-[#E87532] text-[#070808] shadow-sm'
+                      : 'bg-[#181A1C] border-white/10 hover:bg-[#222528] text-[#D3CEC5]'
                   }`}
                 >
                   All Causes ({allInitiatives.length})
@@ -77,11 +96,12 @@ export default function ActivitiesPage({ onOpenDonate }) {
                 {FOUR_QUOTIENTS.map((q) => (
                   <button
                     key={q.id}
+                    type="button"
                     onClick={() => setSelectedFilter(q.id)}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border ${
                       selectedFilter === q.id
-                        ? 'bg-indigo-600 text-white shadow-sm'
-                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                        ? 'bg-[#E87532] border-[#E87532] text-[#070808] shadow-sm'
+                        : 'bg-[#181A1C] border-white/10 hover:bg-[#222528] text-[#D3CEC5]'
                     }`}
                   >
                     <span>{q.shortCode}</span>
@@ -92,13 +112,14 @@ export default function ActivitiesPage({ onOpenDonate }) {
 
               {/* Search Box */}
               <div className="relative w-full md:w-72">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#8F8D87] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
+                  aria-label="Search programs"
                   placeholder="Search programs..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:bg-white"
+                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#0B0C0D] border border-white/14 text-xs font-medium text-[#F5F0E8] placeholder-[#8F8D87] focus:outline-none focus:border-[#E87532]"
                 />
               </div>
             </div>
@@ -165,9 +186,9 @@ export default function ActivitiesPage({ onOpenDonate }) {
                       <button
                         type="button"
                         onClick={() => onOpenDonate(init.title)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-xs font-bold transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E87532]/35 bg-[#E87532]/15 hover:bg-[#E87532] text-[#F2A15C] hover:text-[#070808] text-xs font-bold transition-all cursor-pointer"
                       >
-                        <Heart className="w-3.5 h-3.5 fill-rose-400 text-rose-500" />
+                        <Heart className="w-3.5 h-3.5 fill-current" />
                         <span>Donate</span>
                       </button>
                     </div>
@@ -208,15 +229,15 @@ export default function ActivitiesPage({ onOpenDonate }) {
               <button
                 type="button"
                 onClick={() => onOpenDonate()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer hover:bg-indigo-700 transition-colors shadow-md shadow-indigo-600/20"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E87532] hover:bg-[#F2A15C] text-[#070808] text-xs font-bold cursor-pointer transition-colors shadow-md shadow-[#E87532]/20"
               >
-                <Heart className="w-4 h-4 fill-rose-300 text-rose-300" />
+                <Heart className="w-4 h-4 fill-[#070808] text-[#070808]" />
                 <span>Support Any Drive</span>
               </button>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6">
-              {ACTIVE_CAMPAIGNS.map((campaign) => (
+              {campaigns.map((campaign) => (
                 <article key={campaign.id} className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
                   <div className="relative h-48 w-full">
                     <img src={campaign.image} alt={campaign.title} className="w-full h-full object-cover" />
@@ -256,9 +277,9 @@ export default function ActivitiesPage({ onOpenDonate }) {
                       <button
                         type="button"
                         onClick={() => onOpenDonate(campaign.title)}
-                        className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-600/20 flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                        className="w-full py-2.5 rounded-xl bg-[#E87532] hover:bg-[#F2A15C] text-[#070808] font-bold text-xs shadow-md shadow-[#E87532]/20 flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                       >
-                        <Heart className="w-3.5 h-3.5 fill-rose-300 text-rose-300" />
+                        <Heart className="w-3.5 h-3.5 fill-[#070808] text-[#070808]" />
                         <span>Support This Campaign</span>
                       </button>
                     </div>

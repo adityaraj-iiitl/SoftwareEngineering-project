@@ -74,18 +74,20 @@ export default function QuotientsSection({ onOpenDonate, onNavigate, onOpenDetai
               </p>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
               <button
+                type="button"
                 onClick={() => onOpenDonate(currentQuotient.title)}
-                className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-600/20 flex items-center gap-2 cursor-pointer transition-all"
+                className="px-5 py-2.5 rounded-xl bg-[#E87532] hover:bg-[#F2A15C] text-[#070808] text-xs font-bold shadow-md shadow-[#E87532]/20 flex items-center gap-2 cursor-pointer transition-all"
               >
-                <Heart className="w-3.5 h-3.5 fill-rose-300 text-rose-300" />
+                <Heart className="w-3.5 h-3.5 fill-[#070808] text-[#070808]" />
                 <span>Support {currentQuotient.shortCode} Drives</span>
               </button>
 
               <button
+                type="button"
                 onClick={() => onNavigate('activities')}
-                className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[#181A1C] hover:bg-[#222528] border border-white/12 text-[#D3CEC5] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <span>View All Details</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -98,7 +100,7 @@ export default function QuotientsSection({ onOpenDonate, onNavigate, onOpenDetai
             {currentQuotient.initiatives.map((init, idx) => (
               <div
                 key={idx}
-                className="group bg-slate-50/70 hover:bg-white rounded-2xl border border-slate-200/80 hover:border-indigo-300/80 hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden"
+                className="group bg-[#0B0C0D] hover:bg-[#15181B] rounded-2xl border border-white/10 hover:border-[#E87532]/50 hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden"
               >
                 {/* Image */}
                 <div 

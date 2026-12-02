@@ -56,7 +56,7 @@ export default function VolunteerPage() {
             {error && <p role="alert" className="mt-4 rounded-xl border border-rose-500/30 bg-rose-950/30 px-4 py-3 text-sm text-rose-200">{error}</p>}
             {message && <p role="status" className="mt-4 rounded-xl border border-emerald-500/25 bg-emerald-950/20 px-4 py-3 text-sm text-emerald-200">{message}</p>}
             <button type="submit" disabled={submitting}
-              className="mt-6 rounded-xl bg-[#E87532] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#080909] transition hover:bg-[#F2A15C] disabled:cursor-wait disabled:opacity-60">
+              className="mt-6 rounded-xl bg-[#E87532] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#080909] transition hover:bg-[#F2A15C] disabled:cursor-wait disabled:opacity-60 cursor-pointer">
               {submitting ? 'Updating assignment...' : 'Save response'}
             </button>
           </form>

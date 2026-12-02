@@ -493,7 +493,7 @@ export default function HomePage({ onNavigate, onOpenDonate, onOpenCounseling, o
             <h2 className="mt-3 font-editorial text-4xl font-semibold text-[#F5F0E8]">
               Chapters across Uttar Pradesh
             </h2>
-            <div className="mt-6 h-72 overflow-hidden rounded-3xl border border-white/10 bg-[#111314] shadow-[0_20px_70px_rgba(0,0,0,0.4)] sm:h-80">
+            <div className="relative z-0 isolate mt-6 h-72 overflow-hidden rounded-3xl border border-white/10 bg-[#111314] shadow-[0_20px_70px_rgba(0,0,0,0.4)] sm:h-80">
               <MapContainer
                 center={[26.1, 81.55]}
                 zoom={7}

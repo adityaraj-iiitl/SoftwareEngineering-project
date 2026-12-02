@@ -45,7 +45,7 @@ async function request(endpoint, options = {}) {
       throw error;
     }
 
-    if (!responseData || typeof responseData !== 'object' || Array.isArray(responseData)) {
+    if (!responseData || typeof responseData !== 'object' || (Array.isArray(responseData) && !options.allowArray)) {
       const responseState = rawBody.trim() ? 'invalid JSON' : 'empty';
       const error = new Error(
         `The server returned an ${responseState} response (HTTP ${res.status}, content-type: ${contentType}).`
@@ -126,6 +126,20 @@ export const apiService = {
     });
   },
 
+  async createDonationOrder(data) {
+    return await request('/donations/create-order', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+
+  async verifyDonationPayment(data) {
+    return await request('/donations/verify-payment', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+
   async subscribeNewsletter(email) {
     return await request('/newsletter/subscribe', {
       method: 'POST',
@@ -135,7 +149,7 @@ export const apiService = {
 
   async getCampaigns() {
     try {
-      return await request('/campaigns');
+      return await request('/campaigns', { allowArray: true });
     } catch {
       return null;
     }
@@ -143,7 +157,7 @@ export const apiService = {
 
   async getImpactMetrics() {
     try {
-      return await request('/impact-metrics');
+      return await request('/impact-metrics', { allowArray: true });
     } catch {
       return null;
     }
@@ -260,6 +274,12 @@ export const apiService = {
     });
   },
 
+  async getAdminMe(token) {
+    return await request('/admin/me', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+
   async getAdminStats(token) {
     return await request('/admin/dashboard-stats', {
       headers: { Authorization: `Bearer ${token}` },
@@ -299,9 +319,25 @@ export const apiService = {
     });
   },
 
+  async updateAdminContact(token, msgId, data) {
+    return await request(`/admin/contacts/${msgId}`, {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+  },
+
   async getAdminVolunteers(token, status = '') {
     return await request(`/admin/volunteers${status ? `?status=${status}` : ''}`, {
       headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+
+  async updateAdminVolunteer(token, volId, data) {
+    return await request(`/admin/volunteers/${volId}`, {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
     });
   },
 
@@ -312,10 +348,28 @@ export const apiService = {
     });
   },
 
+  async updateAdminCounseling(token, bookingId, data) {
+    return await request(`/admin/counseling/${bookingId}`, {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+  },
+
   async getAdminDonations(token) {
     return await request('/admin/donations', {
       headers: { Authorization: `Bearer ${token}` },
     });
+  },
+
+  async downloadAdminExport(token, resourceType) {
+    const res = await fetch(`${API_BASE}/admin/export/${resourceType}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) {
+      throw new Error(`Export failed with status ${res.status}`);
+    }
+    return await res.text();
   },
 
   async getAdminSubscribers(token) {

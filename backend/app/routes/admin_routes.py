@@ -113,7 +113,10 @@ def get_dashboard_stats():
     pending_volunteers = VolunteerApplication.query.filter_by(status='pending').count()
 
     total_counseling = CounselingBooking.query.count()
-    urgent_counseling = CounselingBooking.query.filter_by(urgent_help_needed=True, status='urgent').count()
+    urgent_counseling = CounselingBooking.query.filter(
+        CounselingBooking.urgent_help_needed.is_(True),
+        CounselingBooking.status.in_(['pending', 'urgent'])
+    ).count()
     pending_counseling = CounselingBooking.query.filter(CounselingBooking.status.in_(['pending', 'urgent'])).count()
 
     total_donations_count = DonationReceipt.query.count()
@@ -421,8 +424,12 @@ def get_impact_analytics():
     now = datetime.now(timezone.utc)
     twelve_months = {}
     for offset in range(11, -1, -1):
-        month = (now.replace(day=1) - timedelta(days=32 * offset)).replace(day=1)
-        twelve_months[f"{month.year}-{month.month:02d}"] = {'assistance': 0, 'donations': 0.0, 'volunteers': 0}
+        year = now.year
+        month_num = now.month - offset
+        while month_num <= 0:
+            month_num += 12
+            year -= 1
+        twelve_months[f"{year}-{month_num:02d}"] = {'assistance': 0, 'donations': 0.0, 'volunteers': 0}
     for item in AssistanceRequest.query.all():
         if item.created_at:
             key = f"{item.created_at.year}-{item.created_at.month:02d}"

@@ -1,30 +1,23 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  X, 
-  User, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Building, 
-  CheckCircle2, 
-  Bell, 
-  Heart, 
-  Calendar, 
-  ShieldCheck, 
-  LogOut, 
-  Trash2,
-  Sparkles
+import {
+  X,
+  User,
+  CheckCircle2,
+  Bell,
+  Calendar,
+  LogOut,
+  Sparkles,
 } from 'lucide-react';
 import { apiService } from '../services/api';
 import { useToast } from './Toast';
 
 const ALL_INTERESTS = [
-  "Annakshetra & Daily Meals",
-  "Mission Sheet-Rahat & Winter Blankets",
-  "Empowering Education Centers & Tutoring",
-  "Youth Mental Health & Suicide Prevention",
-  "Women Artisan Training & Livelihood",
-  "Mindfulness & Value Education"
+  'Annakshetra & Daily Meals',
+  'Mission Sheet-Rahat & Winter Blankets',
+  'Empowering Education Centers & Tutoring',
+  'Youth Mental Health & Suicide Prevention',
+  'Women Artisan Training & Livelihood',
+  'Mindfulness & Value Education',
 ];
 
 export default function MemberProfileModal({
@@ -38,8 +31,8 @@ export default function MemberProfileModal({
   const { addToast } = useToast();
   const [isAuthMode, setIsAuthMode] = useState(!currentMember);
   const [loading, setLoading] = useState(false);
+  const [confirmOptOut, setConfirmOptOut] = useState(false);
 
-  // Profile fields
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -49,10 +42,11 @@ export default function MemberProfileModal({
     interests: [],
     newsletterOptIn: true,
     eventAlertsOptIn: true,
-    smsOrWhatsappOptIn: false
+    smsOrWhatsappOptIn: false,
   });
 
   useEffect(() => {
+    setConfirmOptOut(false);
     if (currentMember) {
       setFormData({
         name: currentMember.name || '',
@@ -63,7 +57,7 @@ export default function MemberProfileModal({
         interests: currentMember.interests || [],
         newsletterOptIn: currentMember.newsletter_opt_in ?? true,
         eventAlertsOptIn: currentMember.event_alerts_opt_in ?? true,
-        smsOrWhatsappOptIn: currentMember.sms_or_whatsapp_opt_in ?? false
+        smsOrWhatsappOptIn: currentMember.sms_or_whatsapp_opt_in ?? false,
       });
       setIsAuthMode(false);
     } else if (isOpen && currentUser?.email) {
@@ -87,7 +81,7 @@ export default function MemberProfileModal({
     } else {
       setIsAuthMode(true);
     }
-  }, [currentMember, currentUser, isOpen]);
+  }, [currentMember, currentUser, isOpen, onMemberUpdated]);
 
   if (!isOpen) return null;
 
@@ -111,12 +105,16 @@ export default function MemberProfileModal({
 
   const handleUnsubscribe = async () => {
     if (!formData.email) return;
-    if (!confirm('Are you sure you want to opt out of community email updates?')) return;
+    if (!confirmOptOut) {
+      setConfirmOptOut(true);
+      return;
+    }
 
     try {
       await apiService.unsubscribeMember(formData.email);
       const updated = { ...formData, newsletterOptIn: false, eventAlertsOptIn: false };
       setFormData(updated);
+      setConfirmOptOut(false);
       onMemberUpdated({
         ...currentMember,
         newsletter_opt_in: false,
@@ -133,7 +131,7 @@ export default function MemberProfileModal({
     localStorage.removeItem('karunam_member_token');
     onMemberUpdated(null);
     setIsAuthMode(true);
-    addToast('Signed out of member profile.', 'info');
+    addToast('Cleared member profile link.', 'info');
     onClose();
   };
 
@@ -142,28 +140,33 @@ export default function MemberProfileModal({
       const exists = prev.interests.includes(interest);
       return {
         ...prev,
-        interests: exists 
+        interests: exists
           ? prev.interests.filter((i) => i !== interest)
-          : [...prev.interests, interest]
+          : [...prev.interests, interest],
       };
     });
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-      <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-xl max-h-[90vh] overflow-hidden flex flex-col">
-        
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-[65] flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-fadeIn"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-[#111314] text-[#F5F0E8] rounded-3xl shadow-2xl border border-white/15 w-full max-w-xl max-h-[90vh] overflow-hidden flex flex-col"
+      >
         {/* Header */}
-        <div className="bg-[#111313] border-b border-[#E87532]/30 text-white px-6 py-4 flex items-center justify-between">
+        <div className="bg-[#0B0C0D] border-b border-[#E87532]/30 text-white px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-400/30">
+            <div className="w-10 h-10 rounded-2xl bg-[#E87532]/20 text-[#F2A15C] flex items-center justify-center border border-[#E87532]/35">
               <User className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-base tracking-tight text-white">
+              <h3 className="font-extrabold text-base tracking-tight text-[#F5F0E8]">
                 {isAuthMode ? 'Connect Member Profile' : 'Community Member Profile'}
               </h3>
-              <p className="text-xs text-indigo-200">
+              <p className="text-xs text-[#A5A39C]">
                 Karunam Intelligent Community Relationship Manager
               </p>
             </div>
@@ -172,7 +175,8 @@ export default function MemberProfileModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-indigo-200 hover:text-white hover:bg-white/10 transition-colors"
+            aria-label="Close member profile dialog"
+            className="p-1.5 rounded-lg text-[#A5A39C] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -213,73 +217,71 @@ export default function MemberProfileModal({
               </div>
             </div>
           ) : (
-            /* Member Profile & Preferences Form */
             <form onSubmit={handleSaveProfile} className="space-y-6">
-              {/* Member Ref Badge */}
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+              <div className="flex items-center justify-between pb-3 border-b border-white/12">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Member ID</span>
-                  <p className="font-mono text-sm font-extrabold text-indigo-700">{currentMember?.member_ref || 'MEM-2026'}</p>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#8F8D87]">Member ID</span>
+                  <p className="font-mono text-sm font-extrabold text-[#F2A15C]">{currentMember?.member_ref || 'MEM-2026'}</p>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 text-xs text-rose-600 hover:text-rose-800 font-semibold cursor-pointer"
-                >
-                  <LogOut className="w-3.5 h-3.5" />
-                  Sign Out
-                </button>
+                {!currentUser && (
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="inline-flex items-center gap-1.5 text-xs text-rose-400 hover:text-rose-300 font-semibold cursor-pointer"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    Unlink Profile
+                  </button>
+                )}
               </div>
 
-              {/* Personal Details */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Name</label>
+                  <label className="block text-xs font-bold text-[#C7C2B8] uppercase tracking-wider mb-1">Name</label>
                   <input
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                    className="w-full px-3.5 py-2 bg-[#0B0C0D] border border-white/14 rounded-xl text-xs sm:text-sm text-[#F5F0E8] focus:outline-none focus:border-[#E87532]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Phone</label>
+                  <label className="block text-xs font-bold text-[#C7C2B8] uppercase tracking-wider mb-1">Phone</label>
                   <input
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                    className="w-full px-3.5 py-2 bg-[#0B0C0D] border border-white/14 rounded-xl text-xs sm:text-sm text-[#F5F0E8] focus:outline-none focus:border-[#E87532]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">City / Chapter</label>
+                  <label className="block text-xs font-bold text-[#C7C2B8] uppercase tracking-wider mb-1">City / Chapter</label>
                   <input
                     type="text"
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                     placeholder="Kanpur, Varanasi, Prayagraj..."
-                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                    className="w-full px-3.5 py-2 bg-[#0B0C0D] border border-white/14 rounded-xl text-xs sm:text-sm text-[#F5F0E8] focus:outline-none focus:border-[#E87532]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">College or Org</label>
+                  <label className="block text-xs font-bold text-[#C7C2B8] uppercase tracking-wider mb-1">College or Org</label>
                   <input
                     type="text"
                     value={formData.organizationOrCollege}
                     onChange={(e) => setFormData({ ...formData, organizationOrCollege: e.target.value })}
                     placeholder="e.g. IIT Kanpur / TCS"
-                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                    className="w-full px-3.5 py-2 bg-[#0B0C0D] border border-white/14 rounded-xl text-xs sm:text-sm text-[#F5F0E8] focus:outline-none focus:border-[#E87532]"
                   />
                 </div>
               </div>
 
-              {/* Interests & Causes */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                  My Interests & Volunteering Passions
+                <label className="block text-xs font-bold text-[#C7C2B8] uppercase tracking-wider mb-2">
+                  My Interests &amp; Volunteering Passions
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {ALL_INTERESTS.map((interest) => {
@@ -289,10 +291,10 @@ export default function MemberProfileModal({
                         key={interest}
                         type="button"
                         onClick={() => toggleInterest(interest)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 border ${
                           selected
-                            ? 'bg-indigo-600 text-white shadow-xs'
-                            : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                            ? 'bg-[#E87532] border-[#E87532] text-[#070808] shadow-xs'
+                            : 'bg-[#181A1C] hover:bg-[#222528] border-white/12 text-[#D3CEC5]'
                         }`}
                       >
                         {selected && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -303,56 +305,54 @@ export default function MemberProfileModal({
                 </div>
               </div>
 
-              {/* Smart Follow-ups & Communication Preferences */}
-              <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-                <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                  <Bell className="w-4 h-4 text-indigo-600" />
-                  Communication & Notification Preferences
+              <div className="p-4 bg-[#0B0C0D] rounded-2xl border border-white/12 space-y-3">
+                <h4 className="text-xs font-bold text-[#F5F0E8] uppercase tracking-wider flex items-center gap-1.5">
+                  <Bell className="w-4 h-4 text-[#F2A15C]" />
+                  Communication &amp; Notification Preferences
                 </h4>
 
-                <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer">
+                <label className="flex items-center gap-2.5 text-xs text-[#D3CEC5] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={formData.newsletterOptIn}
                     onChange={(e) => setFormData({ ...formData, newsletterOptIn: e.target.checked })}
-                    className="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500"
+                    className="w-4 h-4 rounded border-white/25"
                   />
                   <span>Opt-in to quarterly impact newsletters and transparency reports</span>
                 </label>
 
-                <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer">
+                <label className="flex items-center gap-2.5 text-xs text-[#D3CEC5] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={formData.eventAlertsOptIn}
                     onChange={(e) => setFormData({ ...formData, eventAlertsOptIn: e.target.checked })}
-                    className="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500"
+                    className="w-4 h-4 rounded border-white/25"
                   />
                   <span>Receive reminders for upcoming community meal drives and youth webinars</span>
                 </label>
 
-                <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer">
+                <label className="flex items-center gap-2.5 text-xs text-[#D3CEC5] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={formData.smsOrWhatsappOptIn}
                     onChange={(e) => setFormData({ ...formData, smsOrWhatsappOptIn: e.target.checked })}
-                    className="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500"
+                    className="w-4 h-4 rounded border-white/25"
                   />
                   <span>Receive urgent volunteer drive alerts via WhatsApp</span>
                 </label>
               </div>
 
-              {/* Past Participation History */}
               {currentMember?.participation_history && currentMember.participation_history.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4 text-indigo-600" />
-                    Participation & Registration History
+                  <h4 className="text-xs font-bold text-[#C7C2B8] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <Calendar className="w-4 h-4 text-[#F2A15C]" />
+                    Participation &amp; Registration History
                   </h4>
-                  <div className="space-y-2 max-h-36 overflow-y-auto bg-slate-50 rounded-2xl p-3 border border-slate-200">
+                  <div className="space-y-2 max-h-36 overflow-y-auto bg-[#0B0C0D] rounded-2xl p-3 border border-white/12">
                     {currentMember.participation_history.map((item, idx) => (
-                      <div key={idx} className="text-[11px] text-slate-700 flex items-start justify-between py-1 border-b border-slate-100 last:border-0">
-                        <span className="font-medium capitalize text-slate-900">{item.type?.replace('_', ' ')}</span>
-                        <span className="text-slate-400 text-[10px]">
+                      <div key={idx} className="text-[11px] text-[#D3CEC5] flex items-start justify-between py-1 border-b border-white/10 last:border-0">
+                        <span className="font-medium capitalize text-[#F5F0E8]">{item.type?.replace('_', ' ')}</span>
+                        <span className="text-[#8F8D87] text-[10px]">
                           {item.timestamp ? new Date(item.timestamp).toLocaleDateString() : 'Recent'}
                         </span>
                       </div>
@@ -361,28 +361,40 @@ export default function MemberProfileModal({
                 </div>
               )}
 
-              {/* Action Buttons */}
-              <div className="flex items-center justify-between pt-3 border-t border-slate-200">
-                <button
-                  type="button"
-                  onClick={handleUnsubscribe}
-                  className="text-xs text-slate-500 hover:text-rose-600 underline font-medium cursor-pointer"
-                >
-                  Opt out of all updates
-                </button>
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/12">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleUnsubscribe}
+                    className={`text-xs font-medium cursor-pointer ${
+                      confirmOptOut ? 'text-rose-300 font-bold underline' : 'text-[#A5A39C] hover:text-rose-300 underline'
+                    }`}
+                  >
+                    {confirmOptOut ? 'Click again to confirm opt-out' : 'Opt out of all updates'}
+                  </button>
+                  {confirmOptOut && (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmOptOut(false)}
+                      className="text-xs text-[#8F8D87] hover:text-[#F5F0E8] cursor-pointer"
+                    >
+                      (Cancel)
+                    </button>
+                  )}
+                </div>
 
                 <div className="flex gap-2">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
+                    className="px-4 py-2 rounded-xl text-xs font-semibold text-[#C7C2B8] hover:bg-white/10 cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={loading}
-                    className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+                    className="px-5 py-2 rounded-xl bg-[#E87532] hover:bg-[#F2A15C] text-[#070808] font-bold text-xs shadow-md transition-all active:scale-95 cursor-pointer disabled:opacity-50"
                   >
                     {loading ? 'Saving...' : 'Save Preferences'}
                   </button>

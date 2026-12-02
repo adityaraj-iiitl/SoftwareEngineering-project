@@ -1,15 +1,12 @@
-import { useEffect, useState } from 'react';
-import { 
-  Building2, 
-  Compass, 
-  Heart, 
-  MapPin, 
-  Target, 
-  Users, 
-  ShieldCheck, 
-  GraduationCap, 
-  CheckCircle2, 
-  ExternalLink 
+import { useState } from 'react';
+import {
+  Building2,
+  Compass,
+  Heart,
+  MapPin,
+  Target,
+  Users,
+  CheckCircle2,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import TransparencySection from '../components/TransparencySection';
@@ -25,10 +22,12 @@ const TABS = [
 
 export default function AboutPage({ subTab, onOpenDonate }) {
   const [tab, setTab] = useState(subTab || 'story');
+  const [prevSubTab, setPrevSubTab] = useState(subTab);
 
-  useEffect(() => {
+  if (subTab !== prevSubTab) {
+    setPrevSubTab(subTab);
     if (subTab) setTab(subTab);
-  }, [subTab]);
+  }
 
   return (
     <main>
@@ -40,7 +39,7 @@ export default function AboutPage({ subTab, onOpenDonate }) {
       />
 
       {/* Sticky Tab Navigation */}
-      <div className="bg-white border-b border-slate-200 sticky top-[96px] sm:top-[104px] z-30 shadow-xs">
+      <div className="bg-[#111314] border-b border-white/12 sticky top-[var(--kw-header-height,96px)] z-30 shadow-xs">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex gap-2 overflow-x-auto py-3">
           {TABS.map((item) => (
             <button
@@ -48,9 +47,9 @@ export default function AboutPage({ subTab, onOpenDonate }) {
               type="button"
               onClick={() => setTab(item.id)}
               className={`whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                tab === item.id 
-                  ? 'bg-indigo-600 text-white shadow-sm' 
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                tab === item.id
+                  ? 'bg-[#E87532] text-[#070808] shadow-sm'
+                  : 'bg-[#181A1C] text-[#D3CEC5] border border-white/10 hover:bg-[#222528] hover:text-[#F2A15C]'
               }`}
             >
               {item.label}
@@ -251,9 +250,9 @@ export default function AboutPage({ subTab, onOpenDonate }) {
                 <button
                   type="button"
                   onClick={onOpenDonate}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer shadow-md shadow-indigo-600/20 transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E87532] hover:bg-[#F2A15C] text-[#070808] text-xs font-bold cursor-pointer shadow-md shadow-[#E87532]/20 transition-all"
                 >
-                  <Heart className="w-4 h-4 fill-rose-300 text-rose-300" />
+                  <Heart className="w-4 h-4 fill-[#070808] text-[#070808]" />
                   <span>Support the Founders&apos; Mission</span>
                 </button>
               </div>

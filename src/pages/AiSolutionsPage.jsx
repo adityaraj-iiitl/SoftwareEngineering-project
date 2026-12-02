@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   FileCheck2,
   HeartHandshake,
+  Loader2,
   Lock,
   MessageSquare,
   Sparkles,
@@ -48,6 +49,7 @@ const CATEGORIES = [
   'Emergency assistance',
   'Employment assistance',
   'Shelter assistance',
+  'Other social welfare',
 ];
 
 export default function AiSolutionsPage({ activeTab, onNavigate, requireAuth, onOpenAiChat }) {
@@ -65,6 +67,8 @@ export default function AiSolutionsPage({ activeTab, onNavigate, requireAuth, on
   const [foodData, setFoodData] = useState({ donations: [], demands: [], suggestions: [] });
   const [analytics, setAnalytics] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [tabLoading, setTabLoading] = useState(false);
+  const fileInputRef = useRef(null);
 
   // Forms
   const [assistForm, setAssistForm] = useState({
@@ -77,6 +81,14 @@ export default function AiSolutionsPage({ activeTab, onNavigate, requireAuth, on
   const [docCategory, setDocCategory] = useState('Income / Need Certificate');
   const [docFile, setDocFile] = useState(null);
   const [volCityFilter, setVolCityFilter] = useState('');
+  const [debouncedVolCity, setDebouncedVolCity] = useState('');
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setDebouncedVolCity(volCityFilter.trim());
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [volCityFilter]);
 
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
@@ -89,26 +101,26 @@ export default function AiSolutionsPage({ activeTab, onNavigate, requireAuth, on
     }
   }, [authLoading, isAuthenticated, currentTab, requireAuth, onNavigate]);
 
-  useEffect(() => {
+  const refreshOverview = useCallback(async () => {
     if (!token || !isAuthenticated) return;
-    let active = true;
-    apiService
-      .getAiSolutionsOverview(token)
-      .then((res) => {
-        if (active && res?.summary) setOverview(res.summary);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
+    try {
+      const res = await apiService.getAiSolutionsOverview(token);
+      if (res?.summary) setOverview(res.summary);
+    } catch {
+      // Non-critical overview refresh
+    }
   }, [token, isAuthenticated]);
 
   useEffect(() => {
+    refreshOverview();
+  }, [refreshOverview]);
+
+  useEffect(() => {
     if (!token || !isAuthenticated) return;
     let active = true;
-    setBusy(true);
 
     const loadTab = async () => {
+      setTabLoading(true);
       try {
         if (currentTab === 'assistance') {
           const res = await apiService.getAiSolutionsAssistance(token);
@@ -116,7 +128,7 @@ export default function AiSolutionsPage({ activeTab, onNavigate, requireAuth, on
         } else if (currentTab === 'volunteering') {
           const res = await apiService.getAiSolutionsVolunteering(
             token,
-            volCityFilter ? { city: volCityFilter } : {}
+            debouncedVolCity ? { city: debouncedVolCity } : {}
           );
           if (active) {
             setMatches(res.matches || []);
@@ -147,7 +159,7 @@ export default function AiSolutionsPage({ activeTab, onNavigate, requireAuth, on
       } catch (err) {
         if (active) addToast(err.message || 'Unable to load AI module data.', 'error');
       } finally {
-        if (active) setBusy(false);
+        if (active) setTabLoading(false);
       }
     };
 
@@ -155,7 +167,7 @@ export default function AiSolutionsPage({ activeTab, onNavigate, requireAuth, on
     return () => {
       active = false;
     };
-  }, [token, isAuthenticated, currentTab, volCityFilter]);
+  }, [token, isAuthenticated, currentTab, debouncedVolCity, addToast]);
 
   const handleSubmitAssistance = async (e) => {
     e.preventDefault();
@@ -166,6 +178,7 @@ export default function AiSolutionsPage({ activeTab, onNavigate, requireAuth, on
       if (res?.request) {
         setAssistanceList((prev) => [res.request, ...prev]);
         setAssistForm((prev) => ({ ...prev, description: '' }));
+        refreshOverview();
         addToast(res.message || 'Assistance request created.', 'success');
       }
     } catch (err) {
@@ -187,6 +200,10 @@ export default function AiSolutionsPage({ activeTab, onNavigate, requireAuth, on
       if (res?.document) {
         setDocuments((prev) => [res.document, ...prev]);
         setDocFile(null);
+        if (fileInputRef.current) {
+          fileInputRef.current.value = '';
+        }
+        refreshOverview();
         addToast(res.message || 'Document queued for verification.', 'success');
       }
     } catch (err) {
@@ -287,6 +304,13 @@ export default function AiSolutionsPage({ activeTab, onNavigate, requireAuth, on
             </button>
           )}
         </div>
+
+        {tabLoading && (
+          <div className="mb-6 flex items-center gap-2 rounded-2xl border border-[#E87532]/30 bg-[#101214] px-4 py-3 text-xs text-[#F2A15C]">
+            <Loader2 className="h-4 w-4 animate-spin" />
+            <span>Loading module telemetry...</span>
+          </div>
+        )}
 
         {/* 1. AI SOCIAL ASSISTANCE */}
         {currentTab === 'assistance' && (
@@ -455,6 +479,7 @@ export default function AiSolutionsPage({ activeTab, onNavigate, requireAuth, on
                   Choose File
                 </label>
                 <input
+                  ref={fileInputRef}
                   type="file"
                   accept=".pdf,.jpg,.jpeg,.png"
                   required
@@ -583,18 +608,26 @@ export default function AiSolutionsPage({ activeTab, onNavigate, requireAuth, on
             </div>
 
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {matches.map((m) => (
-                <div key={m.id} className="rounded-2xl border border-white/10 bg-[#090A0B] p-5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-bold text-[#F5F0E8]">{m.name}</span>
-                    <span className="rounded-full bg-[#E87532]/20 px-2.5 py-0.5 font-mono text-xs font-bold text-[#F2A15C]">
-                      {m.matchScore}% match
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-[#A7A39B]">{m.city} · {m.availability}</p>
-                  <p className="mt-2 text-xs text-[#C7C2B8]">{m.interest}</p>
+              {matches.length === 0 ? (
+                <div className="md:col-span-2 lg:col-span-3 rounded-2xl border border-dashed border-white/15 bg-[#090A0B] p-8 text-center text-sm text-[#8F8D87]">
+                  {debouncedVolCity
+                    ? `No matched volunteers found in "${debouncedVolCity}". Clear the city filter to view all matches.`
+                    : 'No approved volunteers matched yet.'}
                 </div>
-              ))}
+              ) : (
+                matches.map((m) => (
+                  <div key={m.id} className="rounded-2xl border border-white/10 bg-[#090A0B] p-5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-bold text-[#F5F0E8]">{m.name}</span>
+                      <span className="rounded-full bg-[#E87532]/20 px-2.5 py-0.5 font-mono text-xs font-bold text-[#F2A15C]">
+                        {m.matchScore}% match
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-[#A7A39B]">{m.city} · {m.availability}</p>
+                    <p className="mt-2 text-xs text-[#C7C2B8]">{m.interest}</p>
+                  </div>
+                ))
+              )}
             </div>
 
             {openNeeds.length > 0 && (

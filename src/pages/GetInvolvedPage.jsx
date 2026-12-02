@@ -1,15 +1,12 @@
 import { useState } from 'react';
-import { 
-  Briefcase, 
-  CheckCircle2, 
-  Heart, 
-  Megaphone, 
-  Users, 
-  Clock, 
-  Sparkles, 
-  GraduationCap, 
-  ShieldCheck,
-  Building
+import {
+  Briefcase,
+  CheckCircle2,
+  Heart,
+  Megaphone,
+  Users,
+  Clock,
+  Building,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { apiService } from '../services/api';
@@ -322,9 +319,9 @@ export default function GetInvolvedPage({ onOpenDonate }) {
                 <button
                   type="button"
                   onClick={() => onOpenDonate()}
-                  className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#E87532] px-5 py-3 text-xs font-bold text-[#080909] transition-colors hover:bg-[#F2A15C] cursor-pointer"
+                  className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#E87532] px-5 py-3 text-xs font-bold text-[#070808] transition-colors hover:bg-[#F2A15C] cursor-pointer"
                 >
-                  <Heart className="w-4 h-4 fill-rose-500 text-rose-500" />
+                  <Heart className="w-4 h-4 fill-[#070808] text-[#070808]" />
                   <span>Open Donation Desk</span>
                 </button>
               </div>
@@ -339,15 +336,21 @@ export default function GetInvolvedPage({ onOpenDonate }) {
                   Are you looking to direct mandatory CSR spend towards verified hunger relief, student mental health clinics, or rural women artisan units in UP?
                 </p>
                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 space-y-1">
-                  <div>✓ Section 80G & 12A Certified NGO</div>
-                  <div>✓ Audited utilization reports & utilization certificates</div>
-                  <div>✓ Co-branded health camps & food stations</div>
+                  <div>✓ Section 80G &amp; 12A Certified NGO</div>
+                  <div>✓ Audited utilization reports &amp; utilization certificates</div>
+                  <div>✓ Co-branded health camps &amp; food stations</div>
                 </div>
                 <a
                   href="mailto:contact@karunamfoundation.org?subject=CSR%20Partnership%20Inquiry%20-%20Karunam"
-                  className="block text-center py-2.5 rounded-xl border border-indigo-600 text-indigo-700 font-bold hover:bg-indigo-50 transition-colors"
+                  className="block text-center py-2.5 rounded-xl border border-[#E87532]/50 text-[#F2A15C] font-bold hover:bg-[#E87532]/15 transition-colors"
                 >
                   Contact CSR Cell
+                </a>
+                <a
+                  href="#/volunteer"
+                  className="block text-center py-2.5 rounded-xl border border-white/15 bg-[#0B0C0D] text-[#D3CEC5] font-semibold hover:border-[#E87532]/50 hover:text-[#F2A15C] transition-colors"
+                >
+                  Existing Volunteer? Update Assignment Status →
                 </a>
               </div>
 

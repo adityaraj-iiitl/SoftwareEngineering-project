@@ -6,12 +6,11 @@ import {
   ShieldAlert, 
   Users, 
   Award,
-  CheckCircle2,
   Building,
   ShieldCheck,
   TrendingUp
 } from 'lucide-react';
-import { IMPACT_METRICS, FOUNDATION_INFO } from '../data/foundationData';
+import { IMPACT_METRICS } from '../data/foundationData';
 import { apiService } from '../services/api';
 
 const iconMap = {
@@ -102,7 +101,7 @@ export default function ImpactStats() {
               return (
                 <div 
                   key={metric.id}
-                  className="p-4 rounded-2xl bg-slate-50/80 hover:bg-indigo-50/40 border border-slate-200/60 hover:border-indigo-200 transition-all duration-200 text-center flex flex-col items-center group"
+                  className="p-4 rounded-2xl bg-[#0B0C0D] hover:bg-[#E87532]/10 border border-white/10 hover:border-[#E87532]/40 transition-all duration-200 text-center flex flex-col items-center group"
                 >
                   <div className="w-10 h-10 rounded-xl bg-white shadow-sm border border-slate-200 flex items-center justify-center text-indigo-600 group-hover:scale-110 group-hover:text-indigo-700 transition-transform mb-3">
                     <IconComponent className="w-5 h-5" />

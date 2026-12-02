@@ -171,6 +171,9 @@ function AppShell() {
           onAuthRequired={(targetRoute, targetSubTab) => requireAuth(targetRoute, targetSubTab)}
           onLogout={async () => {
             await logout();
+            localStorage.removeItem('karunam_member_email');
+            localStorage.removeItem('karunam_member_token');
+            setCurrentMember(null);
             if (route === 'ai-solutions') {
               navigate('home');
             }

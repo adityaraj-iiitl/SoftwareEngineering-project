@@ -271,8 +271,8 @@ export default function ContactPage({ onOpenCounseling }) {
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(FOUNDATION_INFO.address.full)}`}
                 target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-colors shrink-0"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#E87532]/15 border border-[#E87532]/30 hover:bg-[#E87532]/25 text-[#F2A15C] text-xs font-bold transition-colors shrink-0"
               >
                 <span>Open in Google Maps</span>
                 <ExternalLink className="w-3.5 h-3.5" />

@@ -146,6 +146,12 @@ export default function AssistancePage() {
                   <p className="mt-3 text-[11px] text-slate-400">{tracked.history?.length || 0} recorded status updates</p>
                 </div>
               )}
+              <a
+                href="#/beneficiary"
+                className="mt-4 block text-center text-xs font-semibold text-[#F2A15C] hover:underline"
+              >
+                Open Beneficiary Portal for full history &amp; feedback →
+              </a>
             </div>
             <div className="rounded-3xl border border-slate-200 bg-white p-6">
               <ShieldCheck className="w-6 h-6 text-indigo-600" />

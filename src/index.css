@@ -62,13 +62,27 @@
   textarea,
   select {
     color-scheme: dark;
+    color: var(--kw-text-ivory);
+  }
+
+  select option,
+  select optgroup {
+    background-color: #111314;
+    color: #f5f0e8;
+  }
+
+  select option:checked,
+  select option:hover,
+  select option:focus {
+    background-color: #e87532;
+    color: #070808;
   }
 
   input:focus,
   textarea:focus,
   select:focus {
     border-color: #e87532 !important;
-    box-shadow: 0 0 0 3px rgb(232 117 50 / 16%);
+    box-shadow: 0 0 0 3px rgb(232 117 50 / 22%);
   }
 
   input[type='checkbox'],
@@ -78,7 +92,7 @@
 
   input::placeholder,
   textarea::placeholder {
-    color: #6e6d68;
+    color: #8f8d87;
   }
 
   :focus-visible {
@@ -320,8 +334,10 @@
   }
 
   .bg-amber-50,
-  .bg-amber-100 {
-    background-color: rgb(232 117 50 / 12%) !important;
+  .bg-amber-100,
+  [class*="bg-amber-50/"],
+  [class*="bg-amber-100/"] {
+    background-color: rgb(232 117 50 / 14%) !important;
   }
 
   .text-amber-900,
@@ -339,10 +355,14 @@
   }
 
   .bg-emerald-50,
-  .bg-emerald-100 {
+  .bg-emerald-100,
+  .bg-emerald-200,
+  [class*="bg-emerald-50/"],
+  [class*="bg-emerald-100/"] {
     background-color: rgb(74 163 117 / 14%) !important;
   }
 
+  .text-emerald-950,
   .text-emerald-900,
   .text-emerald-800,
   .text-emerald-700,
@@ -356,13 +376,17 @@
   }
 
   .bg-rose-50,
-  .bg-rose-100 {
-    background-color: rgb(196 88 88 / 14%) !important;
+  .bg-rose-100,
+  [class*="bg-rose-50/"],
+  [class*="bg-rose-100/"] {
+    background-color: rgb(196 88 88 / 16%) !important;
   }
 
   .bg-blue-50,
-  .bg-blue-100 {
-    background-color: rgb(95 131 163 / 14%) !important;
+  .bg-blue-100,
+  [class*="bg-blue-50/"],
+  [class*="bg-blue-100/"] {
+    background-color: rgb(95 131 163 / 16%) !important;
   }
 
   .text-blue-900,
@@ -387,6 +411,14 @@
   .border-rose-200,
   .border-rose-300 {
     border-color: rgb(196 88 88 / 34%) !important;
+  }
+
+  .bg-gradient-to-br.from-indigo-50.to-amber-50\/40 {
+    background-image: linear-gradient(135deg, rgb(232 117 50 / 12%), rgb(242 161 92 / 8%)) !important;
+  }
+
+  .text-indigo-700\/80 {
+    color: rgb(242 161 92 / 90%) !important;
   }
 
   .bg-gradient-to-r.from-indigo-950.via-slate-950.to-indigo-950,
@@ -420,6 +452,8 @@
     background: #111314;
     color: #f5f0e8;
     font: inherit;
+    isolation: isolate;
+    z-index: 0;
   }
 
   .leaflet-tile-pane {

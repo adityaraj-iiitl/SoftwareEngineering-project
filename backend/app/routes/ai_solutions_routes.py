@@ -138,7 +138,7 @@ def submit_ai_assistance():
         description=description,
         city=city,
         area=area,
-        urgency=urgency if urgency in ('standard', 'high', 'critical') else 'standard',
+        urgency=urgency if urgency in ('standard', 'high', 'critical', 'crisis') else 'standard',
     )
     db.session.add(item)
     db.session.flush()
@@ -225,7 +225,7 @@ def crisis_intelligence():
     now = datetime.now(timezone.utc)
     recent_window = now - timedelta(days=7)
     urgent_requests = AssistanceRequest.query.filter(
-        AssistanceRequest.urgency.in_(['high', 'critical']),
+        AssistanceRequest.urgency.in_(['high', 'critical', 'crisis']),
         AssistanceRequest.created_at >= recent_window,
     ).count()
 
@@ -373,8 +373,12 @@ def impact_analytics():
     now = datetime.now(timezone.utc)
     months = {}
     for offset in range(5, -1, -1):
-        month = (now.replace(day=1) - timedelta(days=30 * offset)).replace(day=1)
-        months[f"{month.year}-{month.month:02d}"] = {'assistance': 0, 'donations': 0.0, 'volunteers': 0}
+        year = now.year
+        month_num = now.month - offset
+        while month_num <= 0:
+            month_num += 12
+            year -= 1
+        months[f"{year}-{month_num:02d}"] = {'assistance': 0, 'donations': 0.0, 'volunteers': 0}
 
     for item in AssistanceRequest.query.all():
         if item.created_at:

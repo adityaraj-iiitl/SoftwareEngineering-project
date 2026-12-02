@@ -87,9 +87,9 @@ export default function LoginPage({ onNavigate, returnTo }) {
       await apiService.requestPasswordReset(targetEmail);
       setResetSent(true);
       addToast('If an account exists for that address, a reset link has been sent.', 'success');
-    } catch {
-      setResetSent(true);
-      addToast('If an account exists for that address, a reset link has been sent.', 'success');
+    } catch (err) {
+      setResetSent(false);
+      addToast(err.message || 'Could not reach the password reset service. Please try again.', 'error');
     } finally {
       setResetLoading(false);
     }
@@ -186,7 +186,15 @@ export default function LoginPage({ onNavigate, returnTo }) {
                 </label>
                 <button
                   type="button"
-                  onClick={() => setShowResetPanel((v) => !v)}
+                  onClick={() => {
+                    setShowResetPanel((v) => {
+                      const next = !v;
+                      if (next && !resetEmail && email) {
+                        setResetEmail(email);
+                      }
+                      return next;
+                    });
+                  }}
                   className="text-xs font-medium text-[#F2A15C] hover:text-[#E87532] cursor-pointer"
                 >
                   {showResetPanel ? 'Hide reset' : 'Forgot password?'}
@@ -258,7 +266,7 @@ export default function LoginPage({ onNavigate, returnTo }) {
                 <input
                   type="email"
                   required
-                  value={resetEmail || email}
+                  value={resetEmail}
                   onChange={(e) => setResetEmail(e.target.value)}
                   placeholder="name@example.com"
                   className="flex-1 rounded-xl border border-white/12 bg-[#070808] px-3 py-2 text-xs text-[#F5F0E8] outline-none"

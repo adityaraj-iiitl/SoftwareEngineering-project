@@ -5,9 +5,12 @@ export default function InitiativeDetailModal({ initiative, quotient, isOpen, on
   if (!isOpen || !initiative) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-[65] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn"
+    >
       <div 
-        className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col"
+        className="relative w-full max-w-2xl bg-[#111314] rounded-3xl shadow-2xl border border-white/15 overflow-hidden max-h-[92vh] flex flex-col text-[#F5F0E8]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Hero image with overlay */}
@@ -103,22 +106,24 @@ export default function InitiativeDetailModal({ initiative, quotient, isOpen, on
         </div>
 
         {/* Modal actions footer */}
-        <div className="p-5 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-4">
+        <div className="p-5 border-t border-white/10 bg-[#0B0C0D] flex items-center justify-between gap-4">
           <button
+            type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer"
+            className="px-5 py-2.5 rounded-xl border border-white/15 hover:bg-white/10 text-[#D3CEC5] text-xs font-semibold cursor-pointer"
           >
             Close
           </button>
 
           <button
+            type="button"
             onClick={() => {
               onClose();
               onOpenDonate(initiative.title);
             }}
-            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-bold shadow-md shadow-indigo-600/20 flex items-center gap-2 cursor-pointer transition-all"
+            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#E87532] to-[#F2A15C] hover:brightness-110 text-[#070808] text-xs font-bold shadow-md shadow-[#E87532]/20 flex items-center gap-2 cursor-pointer transition-all"
           >
-            <Heart className="w-3.5 h-3.5 fill-rose-300 text-rose-300" />
+            <Heart className="w-3.5 h-3.5 fill-[#070808] text-[#070808]" />
             <span>Support This Cause</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>

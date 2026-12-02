@@ -64,7 +64,10 @@ export default function BeneficiaryPage() {
               <input id="beneficiary-reference" value={reference} onChange={(event) => setReference(event.target.value)}
                 placeholder="REQ-XXXXXXXXXX" required autoComplete="off"
                 className="min-w-0 flex-1 rounded-xl border border-white/15 bg-[#080909] px-4 py-3 text-sm outline-none transition focus:border-[#E87532]" />
-              <button className="rounded-xl bg-[#E87532] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#080909] transition hover:bg-[#F2A15C]">
+              <button
+                type="submit"
+                className="rounded-xl bg-[#E87532] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#080909] transition hover:bg-[#F2A15C] cursor-pointer"
+              >
                 Track request
               </button>
             </div>
@@ -95,7 +98,7 @@ export default function BeneficiaryPage() {
                   </div>
                   {request.status?.toLowerCase().includes('progress') && !request.deliveredConfirmed && (
                     <button type="button" onClick={confirmDelivery}
-                      className="rounded-xl border border-[#E87532]/50 px-4 py-2.5 text-xs font-semibold text-[#F2A15C] transition hover:bg-[#E87532]/10">
+                      className="rounded-xl border border-[#E87532]/50 px-4 py-2.5 text-xs font-semibold text-[#F2A15C] transition hover:bg-[#E87532]/10 cursor-pointer">
                       Confirm delivery
                     </button>
                   )}
@@ -127,7 +130,7 @@ export default function BeneficiaryPage() {
                   <label className="sr-only" htmlFor="beneficiary-feedback">Optional feedback</label>
                   <input id="beneficiary-feedback" value={comment} onChange={(event) => setComment(event.target.value)}
                     placeholder="Optional feedback" className="min-w-0 rounded-xl border border-white/15 bg-[#080909] px-4 py-3 text-sm" />
-                  <button type="button" onClick={sendFeedback} className="rounded-xl bg-[#E87532] px-5 py-3 text-xs font-bold text-[#080909] transition hover:bg-[#F2A15C]">
+                  <button type="button" onClick={sendFeedback} className="rounded-xl bg-[#E87532] px-5 py-3 text-xs font-bold text-[#080909] transition hover:bg-[#F2A15C] cursor-pointer">
                     Submit feedback
                   </button>
                 </div>
